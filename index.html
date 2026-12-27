@@ -1807,20 +1807,6 @@ function searchLibrary() {
 
       const section = db.sections.find(
         s => s.id === verse.section_id
-      );
-
-      if (!section) return;
-
-      currentPath = [{
-        name: section.title || "Section",
-        type: "section",
-        sectionId: section.id
-      }];
-
-      renderCurrent();
-    });
-  });
-}
 
     
 
