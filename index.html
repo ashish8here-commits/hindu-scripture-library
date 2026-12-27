@@ -1,260 +1,283 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#17130f">
+<meta name="theme-color" content="#f8f3e9">
+<title>DharmaJñāna — Hindu Scripture Library</title>
 
-<title>DharmaJñāna — Hindu Scriptures Library</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+  if (!window.supabase) {
+    document.write('<script src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.min.js"><\/script>');
+  }
+</script>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --bg:#f8f5ef;
-  --paper:#fffdf8;
-  --ink:#29251e;
-  --muted:#766e61;
-  --gold:#a47736;
-  --line:#e8dfd1;
-  --dark:#211b14;
+  --bg: #f8f3e9;
+  --paper: #fffdf8;
+  --ink: #35291f;
+  --muted: #827466;
+  --saffron: #b96b26;
+  --maroon: #783c32;
+  --line: #e9ddca;
+  --gold: #b28a4c;
 }
-* { box-sizing:border-box; }
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
 
 body {
-  margin:0;
-  background:var(--bg);
-  color:var(--ink);
-  font-family:Georgia,"Noto Serif",serif;
-  line-height:1.7;
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Inter, sans-serif;
+  line-height: 1.7;
 }
 
 header {
-  background:var(--dark);
-  color:#f8f0df;
-  padding:20px 6%;
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
-nav {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:15px;
+.brand {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--maroon);
+  text-decoration: none;
 }
 
-.logo {
-  font-size:25px;
-  color:#e5bd76;
-  font-weight:bold;
-}
+nav { display: flex; gap: 22px; flex-wrap: wrap; }
 
 nav a {
-  color:#eee1ca;
-  text-decoration:none;
-  margin-left:18px;
-  font-size:14px;
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 13px;
+  transition: color .2s;
 }
 
-button,select,input {
-  font:inherit;
-}
+nav a:hover { color: var(--saffron); }
 
 .hero {
-  padding:65px 8%;
-  text-align:center;
-  background:#eee5d5;
+  text-align: center;
+  padding: 75px 20px 85px;
+  background: linear-gradient(180deg, #f2e8d6, #f8f3e9);
+  border-bottom: 1px solid var(--line);
+}
+
+.om {
+  font-family: "Noto Serif Devanagari", serif;
+  font-size: 64px;
+  color: var(--saffron);
+  margin-bottom: 12px;
+  line-height: 1.2;
 }
 
 .hero h1 {
-  font-size:clamp(30px,5vw,48px);
-  line-height:1.25;
-  margin:10px 0;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(38px, 6vw, 60px);
+  font-weight: 600;
+  margin: 0;
+  color: var(--maroon);
+  line-height: 1.15;
+}
+
+.hero h2 {
+  font-family: "Noto Serif Devanagari", serif;
+  font-size: 23px;
+  font-weight: 400;
+  margin: 12px 0 0;
 }
 
 .hero p {
-  max-width:680px;
-  margin:15px auto;
-  color:#645849;
-}
-
-.hero .om {
-  font-size:45px;
-  color:var(--gold);
-}
-
-main {
-  max-width:1100px;
-  margin:auto;
-  padding:35px 18px;
-}
-
-h2 {
-  font-size:27px;
-  margin-bottom:5px;
-}
-
-.subtitle {
-  color:var(--muted);
-  margin-top:0;
-}
-
-.controls {
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-  margin:25px 0;
-}
-
-input,select {
-  padding:12px;
-  border:1px solid var(--line);
-  border-radius:6px;
-  background:white;
-  color:var(--ink);
-}
-
-#searchInput {
-  flex:1;
-  min-width:200px;
+  max-width: 650px;
+  margin: 20px auto;
+  color: var(--muted);
 }
 
 button {
-  cursor:pointer;
-  border:1px solid var(--gold);
-  background:var(--gold);
-  color:white;
-  padding:10px 17px;
-  border-radius:5px;
+  background: var(--maroon);
+  color: #fff;
+  border: 0;
+  padding: 12px 24px;
+  cursor: pointer;
+  font-size: 14px;
+  border-radius: 3px;
+  transition: background .2s;
 }
 
-button:hover {
-  opacity:.85;
+button:hover { background: var(--saffron); }
+
+main {
+  max-width: 1150px;
+  margin: auto;
+  padding: 50px 22px;
 }
+
+section { margin-bottom: 65px; }
+
+h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 36px;
+  color: var(--maroon);
+  margin-bottom: 5px;
+  line-height: 1.2;
+}
+
+.subtitle { color: var(--muted); margin-top: 0; }
+
+.controls {
+  display: flex;
+  gap: 10px;
+  margin: 25px 0;
+  flex-wrap: wrap;
+}
+
+input, select {
+  padding: 13px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 14px;
+  border-radius: 3px;
+}
+
+input { flex: 1; min-width: 180px; }
+select { min-width: 150px; }
 
 .grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-  gap:17px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
 }
 
 .card {
-  background:var(--paper);
-  border:1px solid var(--line);
-  border-radius:8px;
-  padding:20px;
-  cursor:pointer;
-  transition:.2s;
+  padding: 24px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--gold);
+  cursor: pointer;
+  transition: transform .2s, box-shadow .2s;
 }
 
 .card:hover {
-  border-color:var(--gold);
-  transform:translateY(-3px);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px #35291f12;
 }
 
 .card h3 {
-  margin:5px 0;
-  font-size:21px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 25px;
+  color: var(--maroon);
+  margin: 8px 0;
 }
 
-.category {
-  color:var(--gold);
-  font-size:12px;
-  text-transform:uppercase;
-  letter-spacing:1px;
+.category, .label {
+  color: var(--saffron);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
 }
 
-.card p {
-  color:var(--muted);
-  font-size:14px;
+.muted { color: var(--muted); font-size: 13px; }
+
+#message {
+  margin: 20px 0;
+  color: var(--muted);
+  font-size: 14px;
 }
 
-#details {
-  margin-top:45px;
-  display:none;
-  background:var(--paper);
-  border:1px solid var(--line);
-  border-radius:8px;
-  padding:25px;
+#details { display: none; }
+
+#scriptureDetails {
+  background: var(--paper);
+  padding: clamp(18px, 4vw, 38px);
+  border: 1px solid var(--line);
+  margin-top: 20px;
 }
+
+#scriptureDetails h2 { margin-top: 15px; }
 
 .section {
-  border-top:1px solid var(--line);
-  padding-top:20px;
-  margin-top:25px;
+  border-top: 1px solid var(--line);
+  margin-top: 35px;
+  padding-top: 20px;
 }
 
 .verse {
-  padding:20px 0;
-  border-bottom:1px solid var(--line);
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
 }
 
 .sanskrit {
-  font-size:23px;
-  line-height:2;
-  color:#67451d;
-  white-space:pre-wrap;
+  font-family: "Noto Serif Devanagari", serif;
+  font-size: 23px;
+  line-height: 2;
+  color: var(--maroon);
+  margin: 12px 0;
 }
 
 .transliteration {
-  color:var(--muted);
-  font-style:italic;
-  white-space:pre-wrap;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 19px;
+  color: var(--muted);
+  font-style: italic;
 }
 
-.info {
-  background:#f3ede2;
-  padding:12px 15px;
-  border-radius:5px;
-  margin:12px 0;
+.translation, .commentary, .source, .info {
+  background: #f8f3e9;
+  padding: 16px;
+  margin-top: 14px;
+  border-left: 3px solid var(--gold);
+  overflow-wrap: anywhere;
 }
 
-.translation,.commentary,.source {
-  margin:12px 0;
-  padding:13px;
-  border-left:3px solid var(--gold);
-  background:#faf6ee;
+.word-meanings-list {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
 }
 
-.label {
-  font-size:12px;
-  color:var(--gold);
-  text-transform:uppercase;
-  letter-spacing:1px;
-}
-
-.muted {
-  color:var(--muted);
-  font-size:14px;
-}
-
-#message {
-  text-align:center;
-  padding:20px;
-  color:var(--muted);
+.word-meanings-list li {
+  margin-bottom: 4px;
 }
 
 footer {
-  background:var(--dark);
-  color:#ddd0bb;
-  padding:35px 15px;
-  text-align:center;
-  margin-top:50px;
+  text-align: center;
+  padding: 35px 20px;
+  background: #392b22;
+  color: #f8f3e9;
 }
 
 footer strong {
-  color:#e5bd76;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 27px;
 }
 
-.hidden { display:none; }
+.back { margin-bottom: 15px; }
 
-@media(max-width:600px) {
-  nav { align-items:flex-start; }
-  nav a { margin-left:0; margin-right:12px; }
-  .hero { padding:45px 18px; }
-  #details { padding:16px; }
-  .sanskrit { font-size:20px; }
+@media(max-width: 600px) {
+  header { padding: 15px 5%; }
+  .brand { font-size: 25px; }
+  nav { gap: 13px; }
+  nav a { font-size: 12px; }
+  .hero { padding: 55px 18px; }
+  main { padding: 35px 16px; }
+  .controls { flex-direction: column; }
+  .controls input, .controls select { width: 100%; }
+  .sanskrit { font-size: 21px; }
 }
 </style>
 </head>
@@ -262,17 +285,15 @@ footer strong {
 <body>
 
 <header>
-<nav>
-  <div class="logo">DharmaJñāna</div>
-  <div>
-    <a href="#library">Scripture Library</a>
-    <a href="#details">Verse Study</a>
+  <a href="#home" class="brand" onclick="closeDetails()">DharmaJñāna</a>
+  <nav>
+    <a href="#home" onclick="closeDetails()">Home</a>
+    <a href="#library" onclick="closeDetails()">Scriptures</a>
     <a href="#approach">Our Approach</a>
-  </div>
-</nav>
+  </nav>
 </header>
 
-<section class="hero">
+<section class="hero" id="home">
   <div class="om">ॐ</div>
   <h1>A Digital Library of Indian Thought</h1>
   <h2>भारतीय ज्ञान-परंपरा का डिजिटल अध्ययन</h2>
@@ -280,7 +301,7 @@ footer strong {
     Explore Hindu scriptures through original texts,
     translations, commentaries and philosophical traditions.
   </p>
-  <button onclick="document.getElementById('library').scrollIntoView({behavior:'smooth'})">
+  <button onclick="openLibraryView()">
     Explore the Library
   </button>
 </section>
@@ -292,14 +313,11 @@ footer strong {
   <p class="subtitle">Explore texts across different traditions.</p>
 
   <div class="controls">
-    <input id="searchInput"
-      type="search"
+    <input id="searchInput" type="search"
       placeholder="Search scriptures, verses or keywords...">
-
     <select id="categoryFilter">
       <option value="">All traditions</option>
     </select>
-
     <button onclick="loadLibrary()">Search</button>
   </div>
 
@@ -308,11 +326,11 @@ footer strong {
 </section>
 
 <section id="details">
-  <button onclick="closeDetails()">← Back to library</button>
+  <button class="back" onclick="closeDetails()">← Back to library</button>
   <div id="scriptureDetails"></div>
 </section>
 
-<section id="approach" style="margin-top:60px">
+<section id="approach">
   <h2>Our Approach</h2>
   <p class="subtitle">Read carefully. Compare fairly.</p>
 
@@ -342,26 +360,15 @@ footer strong {
 </footer>
 
 <script>
-// ======================================
-// 1. SUPABASE CONNECTION
-// ======================================
+"use strict";
 
-const SUPABASE_URL =
-"https://kkwhudsghnyfwotyyjiy.supabase.co";
+// SUPABASE CONNECTION
+const SUPABASE_URL = "https://kkwhudsghnyfwotyyjiy.supabase.co";
+const SUPABASE_KEY = "sb_publishable_l_D_xbYG3qgO9oYWs7GhMA_MVwyrH42";
 
-const SUPABASE_KEY =
-"sb_publishable_l_D_xbYG3qgO9oYWs7GhMA_MVwyrH42";
+let db = null;
 
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
-
-// ======================================
-// 2. DATABASE STORAGE
-// ======================================
-
+// DATABASE DATA
 let scriptures = [];
 let sections = [];
 let verses = [];
@@ -370,82 +377,50 @@ let commentaries = [];
 let sources = [];
 let verseSources = [];
 
-
-// ======================================
-// 3. SAFE HTML OUTPUT
-// ======================================
-
 function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  })[char]);
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[c]);
 }
 
 function showMessage(message) {
   document.getElementById("message").textContent = message;
 }
 
-
-// ======================================
-// 4. LOAD DATABASE
-// ======================================
-
+// LOAD DATABASE
 async function loadDatabase() {
-
   showMessage("Loading scriptures from Supabase...");
 
   try {
+    const tables = [
+      ["scriptures", db.from("scriptures")
+        .select("*").eq("published", true).order("title")],
 
-    const results = await Promise.all([
+      ["text_sections", db.from("text_sections")
+        .select("*").order("sequence_number")],
 
-      db.from("scriptures")
-        .select("*")
-        .eq("published", true)
-        .order("title"),
+      ["verses", db.from("verses")
+        .select("*").eq("status", "published").order("verse_number")],
 
-      db.from("text_sections")
-        .select("*")
-        .order("sequence_number"),
+      ["translations", db.from("translations").select("*")],
 
-      db.from("verses")
-        .select("*")
-        .eq("status", "published")
-        .order("verse_number"),
+      ["commentaries", db.from("commentaries")
+        .select("*").eq("published", true)],
 
-      db.from("translations")
-        .select("*"),
+      ["sources", db.from("sources").select("*")],
 
-      db.from("commentaries")
-        .select("*")
-        .eq("published", true),
-
-      db.from("sources")
-        .select("*"),
-
-      db.from("verse_sources")
-        .select("*")
-
-    ]);
-
-    const tableNames = [
-      "scriptures",
-      "text_sections",
-      "verses",
-      "translations",
-      "commentaries",
-      "sources",
-      "verse_sources"
+      ["verse_sources", db.from("verse_sources").select("*")]
     ];
+
+    const results = await Promise.all(tables.map(item => item[1]));
 
     for (let i = 0; i < results.length; i++) {
       if (results[i].error) {
-        throw new Error(
-          tableNames[i] + ": " + results[i].error.message
-        );
+        throw new Error(tables[i][0] + ": " + results[i].error.message);
       }
     }
 
@@ -460,160 +435,104 @@ async function loadDatabase() {
     createCategoryOptions();
     loadLibrary();
 
-    showMessage(
-      scriptures.length + " scriptures loaded successfully."
-    );
-
-  } catch(error) {
-
+  } catch (error) {
     console.error("Supabase error:", error);
-
-    showMessage(
-      "Database error: " + error.message
-    );
+    showMessage("Database error: " + error.message);
   }
 }
 
-
-// ======================================
-// 5. CATEGORY FILTER
-// ======================================
-
+// CATEGORY FILTER
 function createCategoryOptions() {
-
   const select = document.getElementById("categoryFilter");
+  const categories = [...new Set(
+    scriptures.map(s => s.category).filter(Boolean)
+  )];
 
-  const categories = [
-    ...new Set(
-      scriptures
-        .map(item => item.category)
-        .filter(Boolean)
-    )
-  ];
-
-  select.innerHTML =
-    '<option value="">All traditions</option>';
+  select.innerHTML = '<option value="">All traditions</option>';
 
   categories.forEach(category => {
-
     const option = document.createElement("option");
-
     option.value = category;
     option.textContent = category;
-
     select.appendChild(option);
   });
 }
 
-
-// ======================================
-// 6. SCRIPTURE LIBRARY
-// ======================================
-
+// SEARCH
 function loadLibrary() {
-
   const grid = document.getElementById("scriptureGrid");
-
-  const query = document.getElementById("searchInput")
-    .value.trim().toLowerCase();
-
-  const category = document.getElementById("categoryFilter")
-    .value;
+  const query = document.getElementById("searchInput").value.trim().toLowerCase();
+  const category = document.getElementById("categoryFilter").value;
 
   const filtered = scriptures.filter(item => {
+    if (category && item.category !== category) return false;
 
-    const matchesCategory =
-      !category || item.category === category;
+    const relatedSections = sections.filter(s => s.scripture_id === item.id);
+    const sectionIds = relatedSections.map(s => s.id);
+    const relatedVerses = verses.filter(v => sectionIds.includes(v.section_id));
 
-    const sectionIds = sections
-      .filter(s => s.scripture_id === item.id)
-      .map(s => s.id);
-
-    const verseIds = verses
-      .filter(v => sectionIds.includes(v.section_id));
-
-    const searchableText = [
-
+    const searchable = [
       item.title,
       item.title_hindi,
       item.category,
       item.description,
       item.description_hindi,
-
-      ...verseIds.map(v =>
-        v.sanskrit + " " + v.transliteration
-      )
-
+      ...relatedSections.flatMap(s => [
+        s.title, s.title_hindi, s.rishi, s.devata
+      ]),
+      ...relatedVerses.flatMap(v => [
+        v.sanskrit,
+        v.transliteration,
+        ...translations
+          .filter(t => t.verse_id === v.id)
+          .map(t => t.translation)
+      ])
     ].join(" ").toLowerCase();
 
-    return matchesCategory &&
-      searchableText.includes(query);
+    return searchable.includes(query);
   });
 
   if (!filtered.length) {
-
     grid.innerHTML = "";
     showMessage("No matching scriptures found.");
-
     return;
   }
 
-  grid.innerHTML = filtered.map(item => `
+  grid.innerHTML = filtered.map(item => {
+    const sectionCount = sections.filter(s => s.scripture_id === item.id).length;
 
-    <article class="card"
-      onclick="openScripture('${item.id}')">
+    return `
+      <article class="card" onclick="openScripture('${escapeHTML(item.id)}')">
+        <div class="category">${escapeHTML(item.category || "Scripture")}</div>
+        <h3>${escapeHTML(item.title)}</h3>
+        <div>${escapeHTML(item.title_hindi || "")}</div>
+        <p>${escapeHTML(item.description || "")}</p>
+        <p class="muted">${sectionCount} text sections</p>
+        <span class="category">Explore text →</span>
+      </article>
+    `;
+  }).join("");
 
-      <div class="category">
-        ${escapeHTML(item.category || "Scripture")}
-      </div>
-
-      <h3>${escapeHTML(item.title)}</h3>
-
-      <h3>${escapeHTML(item.title_hindi || "")}</h3>
-
-      <p>${escapeHTML(item.description || "")}</p>
-
-      <span class="muted">Explore text →</span>
-
-    </article>
-
-  `).join("");
-
-  showMessage(
-    filtered.length + " scriptures found."
-  );
+  showMessage(filtered.length + " scriptures found.");
 }
 
-
-// ======================================
-// 7. OPEN SCRIPTURE
-// ======================================
-
+// OPEN SCRIPTURE
 function openScripture(id) {
-
   const scripture = scriptures.find(s => s.id === id);
-
   if (!scripture) return;
 
-  const relatedSections = sections.filter(
-    s => s.scripture_id === id
-  );
+  const relatedSections = sections
+    .filter(s => s.scripture_id === id)
+    .sort((a, b) => (a.sequence_number || 0) - (b.sequence_number || 0));
 
   let html = `
-
     <h2>${escapeHTML(scripture.title)}</h2>
-
-    <h2>${escapeHTML(scripture.title_hindi || "")}</h2>
-
+    ${scripture.title_hindi ? `<h2>${escapeHTML(scripture.title_hindi)}</h2>` : ""}
     <p>${escapeHTML(scripture.description || "")}</p>
-
-    <p>${escapeHTML(scripture.description_hindi || "")}</p>
-
+    ${scripture.description_hindi ? `<p>${escapeHTML(scripture.description_hindi)}</p>` : ""}
     <div class="info">
-      <strong>Category:</strong>
-      ${escapeHTML(scripture.category || "Not specified")}
+      <strong>Category:</strong> ${escapeHTML(scripture.category || "Not specified")}
     </div>
-
   `;
 
   if (!relatedSections.length) {
@@ -621,281 +540,188 @@ function openScripture(id) {
   }
 
   relatedSections.forEach(section => {
-
-    const sectionVerses = verses.filter(
-      v => v.section_id === section.id
-    );
+    const sectionVerses = verses
+      .filter(v => v.section_id === section.id)
+      .sort((a, b) =>
+        String(a.verse_number || "").localeCompare(
+          String(b.verse_number || ""), undefined, { numeric: true }
+        )
+      );
 
     html += `
-
       <div class="section">
+        <h2>${escapeHTML(
+          section.title ||
+          ((section.section_type || "Section") + " " + (section.section_number || ""))
+        )}</h2>
 
-        <h2>
-          ${escapeHTML(section.title ||
-            (section.section_type || "Section") +
-            " " + (section.section_number || ""))}
-        </h2>
-
-        <p>${escapeHTML(section.title_hindi || "")}</p>
+        ${section.title_hindi ? `<p>${escapeHTML(section.title_hindi)}</p>` : ""}
 
         <div class="info">
-
-          <p><strong>Rishi:</strong>
-          ${escapeHTML(section.rishi || "Not specified")}</p>
-
-          <p><strong>Devata:</strong>
-          ${escapeHTML(section.devata || "Not specified")}</p>
-
-          <p><strong>Chandas:</strong>
-          ${escapeHTML(section.chandas || "Not specified")}</p>
-
+          <p><strong>Rishi:</strong> ${escapeHTML(section.rishi || "Not specified")}</p>
+          <p><strong>Devata:</strong> ${escapeHTML(section.devata || "Not specified")}</p>
+          <p><strong>Chandas:</strong> ${escapeHTML(section.chandas || "Not specified")}</p>
         </div>
-
     `;
 
     sectionVerses.forEach(verse => {
-
       html += renderVerse(verse);
-
     });
 
     html += "</div>";
   });
 
   document.getElementById("scriptureDetails").innerHTML = html;
-
   document.getElementById("details").style.display = "block";
-
-  document.getElementById("details")
-    .scrollIntoView({behavior:"smooth"});
+  document.getElementById("library").style.display = "none";
+  document.getElementById("details").scrollIntoView({ behavior: "smooth" });
 }
 
-
-// ======================================
-// 8. RENDER VERSES
-// ======================================
-
+// RENDER VERSES
 function renderVerse(verse) {
-
-  const verseTranslations = translations.filter(
-    t => t.verse_id === verse.id
-  );
-
-  const verseCommentaries = commentaries.filter(
-    c => c.verse_id === verse.id
-  );
-
-  const linkedSources = verseSources.filter(
-    s => s.verse_id === verse.id
-  );
+  const verseTranslations = translations.filter(t => t.verse_id === verse.id);
+  const verseCommentaries = commentaries.filter(c => c.verse_id === verse.id);
+  const linkedSources = verseSources.filter(s => s.verse_id === verse.id);
 
   let html = `
-
     <div class="verse">
-
-      <div class="label">
-        Verse ${escapeHTML(verse.verse_number)}
-      </div>
-
-      <div class="sanskrit">
-        ${escapeHTML(verse.sanskrit)}
-      </div>
-
-      <div class="transliteration">
-        ${escapeHTML(verse.transliteration || "")}
-      </div>
-
+      <div class="label">Verse ${escapeHTML(verse.verse_number)}</div>
+      <div class="sanskrit">${escapeHTML(verse.sanskrit)}</div>
+      <div class="transliteration">${escapeHTML(verse.transliteration || "")}</div>
   `;
 
-  // WORD MEANINGS
-
   if (verse.word_meanings) {
-
     let meanings = verse.word_meanings;
 
     if (typeof meanings === "string") {
-      try {
-        meanings = JSON.parse(meanings);
-      } catch(e) {}
+      try { meanings = JSON.parse(meanings); } catch (e) {}
     }
 
-    html += `
+    if (typeof meanings === "object" && meanings !== null) {
+      const items = Object.entries(meanings)
+        .map(([word, meaning]) =>
+          `<li><strong>${escapeHTML(word)}:</strong> ${escapeHTML(meaning)}</li>`
+        )
+        .join("");
 
-      <div class="info">
-        <strong>Word Meanings · शब्दार्थ</strong>
-        <p>${escapeHTML(
-          typeof meanings === "object"
-            ? JSON.stringify(meanings, null, 2)
-            : meanings
-        )}</p>
-      </div>
-
-    `;
+      html += `
+        <div class="info">
+          <strong>Word Meanings · शब्दार्थ</strong>
+          <ul class="word-meanings-list">${items}</ul>
+        </div>
+      `;
+    } else {
+      html += `
+        <div class="info">
+          <strong>Word Meanings · शब्दार्थ</strong>
+          <p>${escapeHTML(meanings)}</p>
+        </div>
+      `;
+    }
   }
 
-  // TRANSLATIONS
-
   verseTranslations.forEach(t => {
-
     html += `
-
       <div class="translation">
-
-        <div class="label">
-          ${escapeHTML(t.language || "Translation")}
-        </div>
-
+        <div class="label">${escapeHTML(t.language || "Translation")}</div>
         <p>${escapeHTML(t.translation)}</p>
-
         <p class="muted">
           ${escapeHTML(t.translator || "")}
-          ${t.attribution
-            ? " · " + escapeHTML(t.attribution)
-            : ""}
+          ${t.attribution ? " · " + escapeHTML(t.attribution) : ""}
         </p>
-
       </div>
-
     `;
   });
-
-  // COMMENTARIES
 
   verseCommentaries.forEach(c => {
-
     html += `
-
       <div class="commentary">
-
         <div class="label">
-          Commentary ·
-          ${escapeHTML(c.philosophical_school || "General")}
+          Commentary · ${escapeHTML(c.philosophical_school || "General")}
         </div>
-
         <p>${escapeHTML(c.interpretation)}</p>
-
         <p class="muted">
           ${escapeHTML(c.author || "")}
-          ${c.attribution
-            ? " · " + escapeHTML(c.attribution)
-            : ""}
+          ${c.attribution ? " · " + escapeHTML(c.attribution) : ""}
         </p>
-
       </div>
-
     `;
   });
 
-  // SOURCES
-
   linkedSources.forEach(link => {
-
-    const source = sources.find(
-      s => s.id === link.source_id
-    );
-
+    const source = sources.find(s => s.id === link.source_id);
     if (!source) return;
 
     html += `
-
       <div class="source">
-
         <div class="label">Source</div>
-
         <strong>${escapeHTML(source.title)}</strong>
-
         <p>
           ${escapeHTML(source.author || "")}
-          ${source.editor
-            ? " · Editor: " + escapeHTML(source.editor)
-            : ""}
-          ${source.publisher
-            ? " · " + escapeHTML(source.publisher)
-            : ""}
-          ${source.publication_year
-            ? " · " + escapeHTML(source.publication_year)
-            : ""}
+          ${source.editor ? " · Editor: " + escapeHTML(source.editor) : ""}
+          ${source.publisher ? " · " + escapeHTML(source.publisher) : ""}
+          ${source.publication_year ? " · " + escapeHTML(source.publication_year) : ""}
         </p>
-
         <p>${escapeHTML(link.reference_details || "")}</p>
-
         ${
           source.source_url
-            ? `<a href="${safeURL(source.source_url)}"
-                 target="_blank"
-                 rel="noopener noreferrer">
-                 View source
-               </a>`
+            ? `<a href="${safeURL(source.source_url)}" target="_blank" rel="noopener noreferrer">View source</a>`
             : ""
         }
-
       </div>
-
     `;
   });
 
   html += "</div>";
-
   return html;
 }
 
-
-// ======================================
-// 9. SAFE SOURCE URL
-// ======================================
-
+// SAFE SOURCE URL
 function safeURL(value) {
-
   try {
-
     const url = new URL(value);
-
-    if (url.protocol === "https:" ||
-        url.protocol === "http:") {
+    if (url.protocol === "https:" || url.protocol === "http:") {
       return escapeHTML(url.href);
     }
-
-  } catch(e) {}
+  } catch (e) {}
 
   return "#";
 }
 
-
-// ======================================
-// 10. CLOSE SCRIPTURE
-// ======================================
-
-function closeDetails() {
-
+// VIEW CONTROLS
+function openLibraryView() {
   document.getElementById("details").style.display = "none";
-
-  document.getElementById("library")
-    .scrollIntoView({behavior:"smooth"});
+  document.getElementById("library").style.display = "block";
+  document.getElementById("library").scrollIntoView({ behavior: "smooth" });
 }
 
+function closeDetails() {
+  document.getElementById("details").style.display = "none";
+  document.getElementById("library").style.display = "block";
+}
 
-// ======================================
-// 11. SEARCH EVENTS
-// ======================================
+// SEARCH EVENTS
+document.getElementById("searchInput").addEventListener("input", loadLibrary);
+document.getElementById("categoryFilter").addEventListener("change", loadLibrary);
 
-document.getElementById("searchInput")
-  .addEventListener("input", loadLibrary);
+// START WEBSITE WITH RETRY
+function startApp(attempt = 0) {
+  if (window.supabase && typeof window.supabase.createClient === "function") {
+    db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    loadDatabase();
+    return;
+  }
 
-document.getElementById("categoryFilter")
-  .addEventListener("change", loadLibrary);
+  if (attempt < 20) {
+    setTimeout(() => startApp(attempt + 1), 150);
+    return;
+  }
 
+  showMessage("Supabase library failed to load. Check your connection, ad blocker, or CDN access.");
+}
 
-// ======================================
-// 12. START WEBSITE
-// ======================================
-
-loadDatabase();
-
+window.addEventListener("DOMContentLoaded", () => startApp());
 </script>
 
 </body>
 </html>
-
-
-    
-
