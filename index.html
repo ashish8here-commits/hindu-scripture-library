@@ -994,116 +994,315 @@ function bindBreadcrumbs() {
   });
 }
 
+
 function searchLibrary() {
-  const input = document.getElementById("searchInput");
-  const results = document.getElementById("searchResults");
+  const query = document.getElementById("searchInput").value.trim();
+  if (!query) return;
 
-  if (!input || !results) return;
+  closeMenu();
+  hero.style.display = "block";
 
-  const query = input.value.trim().toLowerCase();
-
-  if (!query) {
-    results.innerHTML = "";
-    return;
-  }
-
+  // Normalize words, spaces and punctuation
   const normalize = value =>
-    String(value ?? "").toLowerCase();
+    String(value ?? "")
+      .normalize("NFKD")
+      .toLowerCase()
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]/g, "");
 
-  const matches = (value) =>
-    normalize(value).includes(query);
+  const terms = query.toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter(Boolean);
 
-  // 1. Search the website's existing catalogue
-  const catalogueMatches = catalogue.filter(item =>
-    matches(item.title) ||
-    matches(item.name) ||
-    matches(item.description) ||
-    matches(item.slug) ||
-    matches(item.category)
-  );
+  const matches = value => {
+    const text = normalize(value);
+    return terms.every(term => text.includes(normalize(term)));
+  };
 
-  // 2. Search scriptures stored in Supabase
-  const scriptureMatches = db.scriptures.filter(item =>
-    matches(item.title) ||
-    matches(item.title_hindi) ||
-    matches(item.slug) ||
-    matches(item.description)
-  );
+  // Build the complete context of a database section
+  function getSectionContext(section) {
+    if (!section) return "";
 
-  // 3. Search database sections
-  const sectionMatches = db.sections.filter(item =>
-    matches(item.title) ||
-    matches(item.section_type) ||
-    matches(item.section_number)
-  );
+    const parts = [
+      section.title,
+      section.section_type,
+      section.section_number
+    ];
 
-  // 4. Search database verses
-  const verseMatches = db.verses.filter(item =>
-    matches(item.sanskrit) ||
-    matches(item.transliteration) ||
-    matches(item.verse_number) ||
-    matches(JSON.stringify(item.word_meanings || ""))
-  );
+    let parentId = section.parent_section_id;
+    let safety = 0;
 
-  // 5. Search translations
-  const translationMatches = db.translations.filter(item =>
-    matches(item.translation)
-  );
+    while (parentId && safety++ < 20) {
+      const parent = db.sections.find(s => s.id === parentId);
+      if (!parent) break;
 
-  const total =
-    catalogueMatches.length +
-    scriptureMatches.length +
-    sectionMatches.length +
-    verseMatches.length +
-    translationMatches.length;
+      parts.push(
+        parent.title,
+        parent.section_type,
+        parent.section_number
+      );
 
-  if (!total) {
-    results.innerHTML = "<p>No matching results found.</p>";
-    return;
+      parentId = parent.parent_section_id;
+    }
+
+    const scripture = db.scriptures.find(
+      s => s.id === section.scripture_id
+    );
+
+    if (scripture) {
+      parts.push(
+        scripture.title,
+        scripture.title_hindi,
+        scripture.slug,
+        scripture.description
+      );
+    }
+
+    return parts.join(" ");
   }
 
-  results.innerHTML = `
-    <div class="search-results-list">
+  // Search the complete nested website catalogue
+  const catalogueMatches = [];
 
-      ${catalogueMatches.map(item => `
-        <div class="search-result">
-          <strong>${escapeHTML(item.title || item.name || "")}</strong>
-          <p>Website catalogue</p>
-        </div>
-      `).join("")}
+  function searchCatalogue(items, path = []) {
+    items.forEach(item => {
+      const currentPath = [...path, item.name];
 
-      ${scriptureMatches.map(item => `
-        <div class="search-result">
-          <strong>${escapeHTML(item.title || "")}</strong>
-          <p>Scripture</p>
-        </div>
-      `).join("")}
+      const searchable = [
+        ...currentPath,
+        item.description,
+        item.type,
+        item.number
+      ].join(" ");
 
-      ${sectionMatches.map(item => `
-        <div class="search-result">
-          <strong>${escapeHTML(item.title || item.section_type || "")}</strong>
-          <p>Scripture section</p>
-        </div>
-      `).join("")}
+      if (matches(searchable)) {
+        catalogueMatches.push({
+          item,
+          path: currentPath
+        });
+      }
 
-      ${verseMatches.map(item => `
-        <div class="search-result">
-          <strong>${escapeHTML(item.sanskrit || item.transliteration || "")}</strong>
-          <p>Verse ${escapeHTML(item.verse_number || "")}</p>
-        </div>
-      `).join("")}
+      if (item.children?.length) {
+        searchCatalogue(item.children, currentPath);
+      }
+    });
+  }
 
-      ${translationMatches.map(item => `
-        <div class="search-result">
-          <strong>${escapeHTML(item.translation || "")}</strong>
-          <p>Translation</p>
-        </div>
-      `).join("")}
+  searchCatalogue(catalogue);
 
+  // Search database scriptures
+  const scriptureMatches = db.scriptures.filter(s =>
+    matches([
+      s.title,
+      s.title_hindi,
+      s.slug,
+      s.description
+    ].join(" "))
+  );
+
+  // Search sections using their parent and scripture context
+  const sectionMatches = db.sections.filter(section =>
+    matches(getSectionContext(section))
+  );
+
+  // Search verses using their section, scripture and translations
+  const verseMatches = db.verses.filter(verse => {
+    const section = db.sections.find(
+      s => s.id === verse.section_id
+    );
+
+    const translations = db.translations
+      .filter(t => t.verse_id === verse.id)
+      .map(t => t.translation)
+      .join(" ");
+
+    const searchable = [
+      verse.sanskrit,
+      verse.transliteration,
+      verse.verse_number,
+      JSON.stringify(verse.word_meanings || ""),
+      translations,
+      getSectionContext(section)
+    ].join(" ");
+
+    return matches(searchable);
+  });
+
+  let results = "";
+
+  // Catalogue results
+  if (catalogueMatches.length) {
+    results += `
+      <div class="section-heading">
+        <h2>Scripture Catalogue</h2>
+      </div>
+      <div class="item-list">
+        ${catalogueMatches.map((match, index) => `
+          <button class="item-card" data-catalogue-result="${index}">
+            <span>
+              <strong>${escapeHTML(match.item.name)}</strong>
+              <small>${escapeHTML(match.path.slice(0, -1).join(" › ") || "Main Category")}</small>
+            </span>
+            <span class="item-arrow">›</span>
+          </button>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  // Database scripture results
+  if (scriptureMatches.length) {
+    results += `
+      <div class="section-heading">
+        <h2>Scriptures in Database</h2>
+      </div>
+      <div class="item-list">
+        ${scriptureMatches.map(s => `
+          <div class="item-card">
+            <span>
+              <strong>${escapeHTML(s.title)}</strong>
+              <small>Database Scripture</small>
+            </span>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  // Database section results
+  if (sectionMatches.length) {
+    results += `
+      <div class="section-heading">
+        <h2>Scripture Sections</h2>
+      </div>
+      <div class="item-list">
+        ${sectionMatches.map((s, index) => `
+          <button class="item-card" data-section-result="${index}">
+            <span>
+              <strong>${escapeHTML(s.title || "Section " + s.section_number)}</strong>
+              <small>${escapeHTML(getSectionContext(s))}</small>
+            </span>
+            <span class="item-arrow">›</span>
+          </button>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  // Verse results
+  if (verseMatches.length) {
+    results += `
+      <div class="section-heading">
+        <h2>Verses and Translations</h2>
+      </div>
+      ${verseMatches.map((v, index) => {
+        const section = db.sections.find(
+          s => s.id === v.section_id
+        );
+
+        const scripture = section
+          ? db.scriptures.find(s => s.id === section.scripture_id)
+          : null;
+
+        return `
+          <button class="verse-card"
+            data-verse-result="${index}"
+            style="width:100%;text-align:left;cursor:pointer">
+            <strong>${escapeHTML(scripture?.title || "Scripture")}</strong>
+            <div class="verse-number">
+              ${escapeHTML(section?.title || "")}
+              · Verse ${escapeHTML(v.verse_number)}
+            </div>
+            <div class="sanskrit">${escapeHTML(v.sanskrit)}</div>
+            <p class="transliteration">
+              ${escapeHTML(v.transliteration || "")}
+            </p>
+          </button>
+        `;
+      }).join("")}
+    `;
+  }
+
+  main.innerHTML = `
+    <div class="section-heading">
+      <h2>Search Results</h2>
+      <p>Results for "${escapeHTML(query)}"</p>
     </div>
+
+    ${results || `
+      <div class="empty-state">
+        <h3>No matching content found</h3>
+        <p>Try another search.</p>
+      </div>
+    `}
   `;
+
+  // Open catalogue results
+  main.querySelectorAll("[data-catalogue-result]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const match = catalogueMatches[
+        Number(btn.dataset.catalogueResult)
+      ];
+
+      currentPath = [];
+      let items = catalogue;
+
+      for (const name of match.path) {
+        const found = items.find(item => item.name === name);
+        if (!found) return;
+
+        currentPath.push(found);
+        items = found.children || [];
+      }
+
+      renderCurrent();
+    });
+  });
+
+  // Open database sections
+  main.querySelectorAll("[data-section-result]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const section = sectionMatches[
+        Number(btn.dataset.sectionResult)
+      ];
+
+      currentPath = [{
+        name: section.title || "Section",
+        type: "section",
+        sectionId: section.id
+      }];
+
+      renderCurrent();
+    });
+  });
+
+  // Open the section containing a verse
+  main.querySelectorAll("[data-verse-result]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const verse = verseMatches[
+        Number(btn.dataset.verseResult)
+      ];
+
+      const section = db.sections.find(
+        s => s.id === verse.section_id
+      );
+
+      if (!section) return;
+
+      currentPath = [{
+        name: section.title || "Section",
+        type: "section",
+        sectionId: section.id
+      }];
+
+      renderCurrent();
+    });
+  });
 }
-  
+
+    
+
+
 function showAbout() {
   closeMenu();
   hero.style.display = "none";
