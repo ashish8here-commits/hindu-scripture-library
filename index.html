@@ -996,60 +996,163 @@ function bindBreadcrumbs() {
 
 function searchLibrary() {
   const query = document.getElementById("searchInput").value.trim();
+
   if (!query) return;
 
   closeMenu();
   hero.style.display = "block";
-  const q = query.toLowerCase();
 
+  const normalize = value =>
+    String(value ?? "")
+      .normalize("NFC")
+      .toLowerCase()
+      .trim();
+
+  const q = normalize(query);
+
+  const contains = value => normalize(value).includes(q);
+
+  // Search scriptures
   const scriptureMatches = db.scriptures.filter(s =>
-    [s.title, s.title_hindi, s.slug, s.description].some(v => (v || "").toLowerCase().includes(q))
+    [s.title, s.title_hindi, s.slug, s.description]
+      .some(contains)
   );
 
-  const verseIdsFromTranslations = new Set(
-    db.translations
-      .filter(t => (t.translation || "").toLowerCase().includes(q))
-      .map(t => t.verse_id)
+  // Search sections
+  const sectionMatches = db.sections.filter(s =>
+    [s.title, s.section_type, s.section_number]
+      .some(contains)
   );
 
+  // Search translations
+  const matchingTranslations = db.translations.filter(t =>
+    contains(t.translation)
+  );
+
+  const translatedVerseIds = new Set(
+    matchingTranslations.map(t => String(t.verse_id))
+  );
+
+  // Search verses and word meanings
   const verseMatches = db.verses.filter(v =>
-    verseIdsFromTranslations.has(v.id) ||
-    [v.sanskrit, v.transliteration, v.verse_number].some(value => (value || "").toLowerCase().includes(q))
+    translatedVerseIds.has(String(v.id)) ||
+    [
+      v.sanskrit,
+      v.transliteration,
+      v.verse_number,
+      typeof v.word_meanings === "string"
+        ? v.word_meanings
+        : JSON.stringify(v.word_meanings || "")
+    ].some(contains)
   );
 
-  const cards = [
-    ...scriptureMatches.map(s => `
+  const resultCards = [];
+
+  // Scripture results
+  scriptureMatches.forEach(s => {
+    resultCards.push(`
       <div class="item-card">
-        <span><strong>${escapeHTML(s.title)}</strong><small>Scripture</small></span>
+        <span>
+          <strong>${escapeHTML(s.title)}</strong>
+          <small>Scripture</small>
+        </span>
       </div>
-    `),
-    ...verseMatches.map(v => {
-      const section = db.sections.find(s => s.id === v.section_id);
-      const scripture = section ? db.scriptures.find(s => s.id === section.scripture_id) : null;
-      return `
-        <article class="verse-card">
+    `);
+  });
+
+  // Section results
+  sectionMatches.forEach(s => {
+    const scripture = db.scriptures.find(
+      x => String(x.id) === String(s.scripture_id)
+    );
+
+    resultCards.push(`
+      <button class="item-card" data-search-section="${escapeHTML(s.id)}">
+        <span>
+          <strong>${escapeHTML(s.title || "Section")}</strong>
+          <small>${escapeHTML(scripture?.title || "Scripture")} ·
+          ${escapeHTML(s.section_type || "Section")}</small>
+        </span>
+        <span class="item-arrow">›</span>
+      </button>
+    `);
+  });
+
+  // Verse results
+  verseMatches.forEach(v => {
+    const section = db.sections.find(
+      s => String(s.id) === String(v.section_id)
+    );
+
+    const scripture = section
+      ? db.scriptures.find(
+          s => String(s.id) === String(section.scripture_id)
+        )
+      : null;
+
+    resultCards.push(`
+      <button class="item-card" data-search-section="${escapeHTML(section?.id || "")}"
+        ${section ? "" : "disabled"}>
+        <span>
           <strong>${escapeHTML(scripture?.title || "Scripture")}</strong>
-          <small> ${escapeHTML(section?.title || "")} · Verse ${escapeHTML(v.verse_number)}</small>
-          <div class="sanskrit">${escapeHTML(v.sanskrit)}</div>
-          <p class="transliteration">${escapeHTML(v.transliteration || "")}</p>
-        </article>
-      `;
-    })
-  ];
+          <small>
+            ${escapeHTML(section?.title || "")} ·
+            Verse ${escapeHTML(v.verse_number)}
+          </small>
+          <div class="sanskrit">
+            ${escapeHTML(v.sanskrit || "")}
+          </div>
+          <div class="transliteration">
+            ${escapeHTML(v.transliteration || "")}
+          </div>
+        </span>
+        <span class="item-arrow">›</span>
+      </button>
+    `);
+  });
 
   main.innerHTML = `
     <div class="section-heading">
       <h2>Search Results</h2>
       <p>Results for "${escapeHTML(query)}"</p>
+      <p>${resultCards.length} matching results found.</p>
     </div>
-    ${cards.length ? cards.join("") : `
-      <div class="empty-state">
-        <h3>No matching content found</h3>
-        <p>Try another scripture name, Sanskrit word, translation, or verse.</p>
-      </div>
-    `}
+
+    ${resultCards.length
+      ? `<div class="item-list">${resultCards.join("")}</div>`
+      : `
+        <div class="empty-state">
+          <h3>No matching content found</h3>
+          <p>Try another scripture name, Sanskrit word,
+          translation, or verse.</p>
+        </div>
+      `
+    }
   `;
-}
+
+  // Open the relevant section when a result is clicked
+  main.querySelectorAll("[data-search-section]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const sectionId = btn.dataset.searchSection;
+
+      if (!sectionId) return;
+
+      const section = db.sections.find(
+        s => String(s.id) === String(sectionId)
+      );
+
+      if (!section) return;
+
+      currentPath = [{
+        name: section.title || "Section",
+        type: "section",
+        sectionId: section.id
+      }];
+
+      renderCurrent();
+    });
+  });
+    }
 
 function showAbout() {
   closeMenu();
