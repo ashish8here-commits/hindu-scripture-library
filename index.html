@@ -1,0 +1,611 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Veda Library | Hindu Scripture Digital Library</title>
+
+<meta name="description" content="Explore Hindu scriptures, Sanskrit verses, translations, word meanings and philosophical commentaries.">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: #ffffff;
+    color: #302c28;
+    line-height: 1.6;
+}
+
+/* HEADER */
+
+header {
+    width: 100%;
+    padding: 20px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    border-bottom: 1px solid #eeeae4;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #692f2a;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #b18a50;
+}
+
+nav {
+    display: flex;
+    gap: 27px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #514b45;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #9a713a;
+}
+
+/* HERO */
+
+.hero {
+    background: #fcfbf9;
+    padding: 95px 20px 85px;
+    text-align: center;
+}
+
+.om {
+    font-size: 42px;
+    color: #a98045;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 5vw, 47px);
+    color: #572b27;
+    font-weight: normal;
+    line-height: 1.25;
+    margin-bottom: 22px;
+}
+
+.hero p {
+    max-width: 650px;
+    margin: auto;
+    color: #777068;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.hero-buttons {
+    margin-top: 32px;
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 12px 25px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: #713b32;
+    color: white;
+}
+
+.btn-secondary {
+    border: 1px solid #d9c8ac;
+    color: #713b32;
+    background: white;
+}
+
+/* SEARCH */
+
+.search-section {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.search-box {
+    max-width: 650px;
+    margin: auto;
+    display: flex;
+    border: 1px solid #e5dfd6;
+    border-radius: 5px;
+    overflow: hidden;
+    background: white;
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    padding: 16px;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.search-box button {
+    background: #a98045;
+    color: white;
+    border: none;
+    padding: 0 25px;
+    cursor: pointer;
+}
+
+/* COMMON SECTIONS */
+
+section {
+    padding: 70px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 42px;
+}
+
+.section-heading h2 {
+    font-size: 30px;
+    font-weight: normal;
+    color: #572b27;
+    margin-bottom: 10px;
+}
+
+.section-heading p {
+    font-size: 14px;
+    color: #898078;
+}
+
+/* SCRIPTURES */
+
+.scripture-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 22px;
+}
+
+.scripture-card {
+    background: #ffffff;
+    border: 1px solid #eee9e1;
+    border-radius: 6px;
+    padding: 32px 22px;
+    text-align: center;
+    transition: 0.25s;
+}
+
+.scripture-card:hover {
+    border-color: #c9aa7b;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(60,40,20,0.05);
+}
+
+.scripture-symbol {
+    font-size: 34px;
+    color: #a98045;
+    margin-bottom: 15px;
+}
+
+.scripture-card h3 {
+    color: #63332d;
+    font-size: 20px;
+    margin-bottom: 12px;
+    font-weight: normal;
+}
+
+.scripture-card p {
+    font-size: 14px;
+    color: #817970;
+    line-height: 1.8;
+}
+
+/* FEATURED VERSE */
+
+.featured {
+    background: #fcfbf9;
+    text-align: center;
+}
+
+.featured-label {
+    color: #a98045;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.featured h2 {
+    color: #572b27;
+    font-weight: normal;
+    font-size: 29px;
+    margin: 12px 0 22px;
+}
+
+.verse {
+    color: #63332d;
+    font-size: 27px;
+    line-height: 1.9;
+    margin: 25px auto;
+}
+
+.verse-reference {
+    color: #a98045;
+    font-size: 14px;
+}
+
+.featured-description {
+    max-width: 600px;
+    margin: 18px auto 0;
+    color: #777068;
+    font-size: 15px;
+}
+
+/* ABOUT */
+
+.about {
+    text-align: center;
+}
+
+.about-content {
+    max-width: 750px;
+    margin: auto;
+    color: #777068;
+    font-size: 15px;
+    line-height: 2;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 40px 20px;
+    text-align: center;
+    border-top: 1px solid #eee9e1;
+    background: #ffffff;
+}
+
+footer h3 {
+    color: #692f2a;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+footer p {
+    color: #898078;
+    font-size: 13px;
+}
+
+/* MOBILE */
+
+@media(max-width:650px) {
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 17px 12px;
+    }
+
+    nav {
+        gap: 17px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    .hero {
+        padding: 70px 20px;
+    }
+
+    section {
+        padding: 55px 6%;
+    }
+
+    .scripture-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .scripture-card {
+        padding: 25px 12px;
+    }
+
+    .scripture-card h3 {
+        font-size: 17px;
+    }
+
+    .scripture-card p {
+        font-size: 12px;
+    }
+
+    .verse {
+        font-size: 21px;
+    }
+}
+
+@media(max-width:360px) {
+    .scripture-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+    <div class="logo">वेद <span>|</span> VEDA LIBRARY</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#scriptures">Scriptures</a>
+        <a href="#featured">Featured</a>
+        <a href="#about">About</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+
+<main>
+
+<div class="hero" id="home">
+
+    <div class="om">ॐ</div>
+
+    <h1>
+        Explore the Wisdom<br>
+        of Hindu Scriptures
+    </h1>
+
+    <p>
+        Discover the ancient texts, philosophical ideas
+        and intellectual traditions of India through
+        Sanskrit verses, translations and commentaries.
+    </p>
+
+    <div class="hero-buttons">
+        <a href="#scriptures" class="btn btn-primary">
+            Explore Scriptures
+        </a>
+
+        <a href="#about" class="btn btn-secondary">
+            About the Library
+        </a>
+    </div>
+
+</div>
+
+<!-- SEARCH -->
+
+<div class="search-section">
+
+    <div class="search-box">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search scriptures, verses and texts..."
+        >
+
+        <button onclick="searchScriptures()">
+            Search
+        </button>
+    </div>
+
+    <p id="searchMessage" style="margin-top:12px;color:#817970;font-size:13px;"></p>
+
+</div>
+
+<!-- SCRIPTURES -->
+
+<section id="scriptures">
+
+    <div class="section-heading">
+        <h2>Explore the Scriptures</h2>
+        <p>Explore the foundational texts of Indian knowledge traditions.</p>
+    </div>
+
+    <div class="scripture-grid" id="scriptureGrid">
+
+        <div class="scripture-card" data-search="vedas rigveda samaveda yajurveda atharvaveda">
+            <div class="scripture-symbol">ॐ</div>
+            <h3>The Vedas</h3>
+            <p>
+                Rigveda, Samaveda, Yajurveda
+                and Atharvaveda.
+            </p>
+        </div>
+
+        <div class="scripture-card" data-search="upanishads philosophy brahman atman">
+            <div class="scripture-symbol">ब्रह्म</div>
+            <h3>Upanishads</h3>
+            <p>
+                Philosophical inquiries into
+                reality, self and consciousness.
+            </p>
+        </div>
+
+        <div class="scripture-card" data-search="bhagavad gita krishna arjuna">
+            <div class="scripture-symbol">गीता</div>
+            <h3>Bhagavad Gita</h3>
+            <p>
+                A dialogue exploring duty,
+                knowledge, action and liberation.
+            </p>
+        </div>
+
+        <div class="scripture-card" data-search="ramayana valmiki epic">
+            <div class="scripture-symbol">रामायण</div>
+            <h3>Ramayana</h3>
+            <p>
+                The classical epic attributed
+                to Maharishi Valmiki.
+            </p>
+        </div>
+
+        <div class="scripture-card" data-search="mahabharata epic history">
+            <div class="scripture-symbol">भारत</div>
+            <h3>Mahabharata</h3>
+            <p>
+                The great Indian epic exploring
+                dharma, society and human life.
+            </p>
+        </div>
+
+        <div class="scripture-card" data-search="darshana philosophy nyaya vaisheshika samkhya yoga mimamsa vedanta">
+            <div class="scripture-symbol">दर्शन</div>
+            <h3>Darshanas</h3>
+            <p>
+                The classical schools of
+                Indian philosophical thought.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FEATURED TEXT -->
+
+<section class="featured" id="featured">
+
+    <div class="featured-label">
+        Featured Scripture
+    </div>
+
+    <h2>The Nasadiya Sukta</h2>
+
+    <div class="verse">
+        नासदासीन्नो सदासीत्तदानीम् ।
+    </div>
+
+    <div class="verse-reference">
+        Rigveda 10.129.1
+    </div>
+
+    <p class="featured-description">
+        One of the most remarkable philosophical hymns
+        of the Rigveda, exploring the mystery of existence
+        and the origin of the universe.
+    </p>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+    <div class="section-heading">
+        <h2>About the Library</h2>
+    </div>
+
+    <div class="about-content">
+        Veda Library is a digital initiative dedicated to
+        the preservation, study and exploration of Hindu
+        scriptures and Indian philosophical traditions.
+
+        <br><br>
+
+        The library aims to bring together original Sanskrit
+        texts, transliterations, translations, word meanings,
+        traditional commentaries and scholarly references
+        in one accessible platform.
+    </div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h3>वेद | VEDA LIBRARY</h3>
+
+    <p>
+        Preserving and exploring India's scriptural heritage.
+    </p>
+
+    <p style="margin-top:12px;">
+        © 2026 Veda Library
+    </p>
+
+</footer>
+
+<script>
+function searchScriptures() {
+
+    const input = document
+        .getElementById("searchInput")
+        .value.trim()
+        .toLowerCase();
+
+    const cards = document.querySelectorAll(".scripture-card");
+    const message = document.getElementById("searchMessage");
+
+    let found = 0;
+
+    cards.forEach(card => {
+
+        const text = (
+            card.innerText + " " +
+            card.dataset.search
+        ).toLowerCase();
+
+        if (text.includes(input)) {
+            card.style.display = "";
+            found++;
+        } else {
+            card.style.display = "none";
+        }
+
+    });
+
+    if (input === "") {
+        cards.forEach(card => card.style.display = "");
+        message.textContent = "";
+        return;
+    }
+
+    message.textContent = found
+        ? found + " matching categories found."
+        : "No matching categories found.";
+}
+
+document.getElementById("searchInput")
+    .addEventListener("keydown", function(event) {
+        if (event.key === "Enter") {
+            searchScriptures();
+        }
+    });
+</script>
+
+</body>
+</html>
