@@ -977,6 +977,7 @@ function renderCurrent() {
 }
 
 
+
 function renderMandala(item) {
   const scripture = findScripture("Rigveda");
   const sections = scripture ? db.sections.filter(s => s.scripture_id === scripture.id) : [];
@@ -984,12 +985,20 @@ function renderMandala(item) {
 
   const matching = sections.filter(section => {
     const type = (section.section_type || "").toLowerCase();
+
     if (section.parent_section_id) {
       const parent = sections.find(s => s.id === section.parent_section_id);
       return parent && Number(parent.section_number) === mandalaNumber;
     }
-    return mandalaNumber === 10 && type === "sukta" && Number(section.section_number) === 129;
+
+    return mandalaNumber === 10 && type === "sukta" &&
+      Number(section.section_number) === 129;
   });
+
+  // Sort Suktas numerically: 1, 2, 3 ... 10, 11 ...
+  matching.sort((a, b) =>
+    Number(a.section_number) - Number(b.section_number)
+  );
 
   main.innerHTML = `
     ${renderBreadcrumb()}
@@ -1021,10 +1030,15 @@ function renderMandala(item) {
   main.querySelectorAll("[data-mandalasec]").forEach(btn => {
     btn.addEventListener("click", () => {
       const sec = matching[Number(btn.dataset.mandalasec)];
-      openItem({ name: sec.title || "Section " + sec.section_number, type: "section", sectionId: sec.id });
+      openItem({
+        name: sec.title || "Section " + sec.section_number,
+        type: "section",
+        sectionId: sec.id
+      });
     });
   });
 }
+
 
 function renderSection(item) {
   const section = db.sections.find(s => s.id === item.sectionId);
