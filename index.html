@@ -673,34 +673,98 @@ async function fetchAllRows(table, filter = q => q) {
   return allRows;
 }
 
+
 async function loadDatabase() {
   try {
+
+    // Fetch every row, including records beyond Supabase's
+    // default 1,000-row response limit.
+    async function fetchAllRows(table, filters = []) {
+      const pageSize = 1000;
+      let allRows = [];
+      let from = 0;
+
+      while (true) {
+        let query = supabase
+          .from(table)
+          .select("*")
+          .order("id", { ascending: true })
+          .range(from, from + pageSize - 1);
+
+        for (const filter of filters) {
+          query = query.eq(filter.column, filter.value);
+        }
+
+        const { data, error } = await query;
+
+        if (error) throw error;
+
+        if (!data || data.length === 0) break;
+
+        allRows.push(...data);
+
+        if (data.length < pageSize) break;
+
+        from += pageSize;
+      }
+
+      return allRows;
+    }
+
+    // Load all four tables with pagination.
     const [
       scriptures,
       sections,
       verses,
       translations
     ] = await Promise.all([
-      fetchAllRows("scriptures", q => q.eq("published", true)),
+
+      fetchAllRows("scriptures", [
+        { column: "published", value: true }
+      ]),
+
       fetchAllRows("text_sections"),
-      fetchAllRows("verses", q => q.eq("status", "published")),
+
+      fetchAllRows("verses", [
+        { column: "status", value: "published" }
+      ]),
+
       fetchAllRows("translations")
+
     ]);
 
+    // Update the website database.
     db.scriptures = scriptures;
     db.sections = sections;
     db.verses = verses;
     db.translations = translations;
 
     setDbStatus(
-      `Connected · ${db.scriptures.length} scriptures, ${db.verses.length} verses`
+      `Connected · ${db.scriptures.length} scriptures, ` +
+      `${db.sections.length} sections, ` +
+      `${db.verses.length} verses, ` +
+      `${db.translations.length} translations`
     );
 
+    console.log("DharmaJnana database loaded:", {
+      scriptures: db.scriptures.length,
+      sections: db.sections.length,
+      verses: db.verses.length,
+      translations: db.translations.length
+    });
+
   } catch (err) {
-    console.error("Database error:", err);
-    setDbStatus("Database loading failed. Check console.", true);
+
+    console.error("Supabase connection error:", err);
+
+    setDbStatus(
+      "Database loading failed: " + err.message,
+      true
+    );
+
   }
-  }
+}
+
 
 function goHome() {
   closeMenu();
