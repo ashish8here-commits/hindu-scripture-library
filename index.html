@@ -675,7 +675,12 @@ async function fetchAllRows(table, filter = q => q) {
 
 
 
+
+
+        
 async function loadDatabase() {
+  dbStatus.textContent = "Connecting to scripture library...";
+
   try {
     async function fetchAllRows(table, filters = []) {
       const pageSize = 1000;
@@ -686,7 +691,6 @@ async function loadDatabase() {
         let query = supabase
           .from(table)
           .select("*")
-          .order("id", { ascending: true })
           .range(from, from + pageSize - 1);
 
         for (const filter of filters) {
@@ -695,20 +699,23 @@ async function loadDatabase() {
 
         const { data, error } = await query;
 
-        if (error) throw error;
+        if (error) {
+          throw new Error(`${table}: ${error.message}`);
+        }
 
         if (!data || data.length === 0) break;
 
         allRows.push(...data);
 
         if (data.length < pageSize) break;
+
         from += pageSize;
       }
 
       return allRows;
     }
 
-    // Load only the data required for navigation.
+    // Load navigation data only.
     const [scriptures, sections] = await Promise.all([
       fetchAllRows("scriptures", [
         { column: "published", value: true }
@@ -716,26 +723,26 @@ async function loadDatabase() {
       fetchAllRows("text_sections")
     ]);
 
-    db.scriptures = scriptures;
-    db.sections = sections;
+    db.scriptures = scriptures || [];
+    db.sections = sections || [];
 
-    // Verses and translations will be loaded when needed.
+    // Content will be fetched when a section is opened.
     db.verses = [];
     db.translations = [];
 
-    setDbStatus(
-      `Connected · ${scriptures.length} scriptures, ` +
-      `${sections.length} sections · Content loads on demand`
-    );
+    dbStatus.textContent =
+      `Connected · ${db.scriptures.length} scriptures · ` +
+      `${db.sections.length} sections`;
 
-    console.log("DharmaJnana navigation data loaded:", {
-      scriptures: scriptures.length,
-      sections: sections.length
-    });
+    console.log("Database connected successfully.");
+    console.log("Scriptures:", db.scriptures.length);
+    console.log("Sections:", db.sections.length);
 
-  } catch (err) {
-    console.error("Supabase connection error:", err);
-    setDbStatus("Database loading failed: " + err.message, true);
+  } catch (error) {
+    console.error("Database connection failed:", error);
+
+    dbStatus.textContent =
+      "Connection failed: " + error.message;
   }
 }
 
