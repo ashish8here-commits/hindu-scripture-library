@@ -674,11 +674,9 @@ async function fetchAllRows(table, filter = q => q) {
 }
 
 
+
 async function loadDatabase() {
   try {
-
-    // Fetch every row, including records beyond Supabase's
-    // default 1,000-row response limit.
     async function fetchAllRows(table, filters = []) {
       const pageSize = 1000;
       let allRows = [];
@@ -704,67 +702,44 @@ async function loadDatabase() {
         allRows.push(...data);
 
         if (data.length < pageSize) break;
-
         from += pageSize;
       }
 
       return allRows;
     }
 
-    // Load all four tables with pagination.
-    const [
-      scriptures,
-      sections,
-      verses,
-      translations
-    ] = await Promise.all([
-
+    // Load only the data required for navigation.
+    const [scriptures, sections] = await Promise.all([
       fetchAllRows("scriptures", [
         { column: "published", value: true }
       ]),
-
-      fetchAllRows("text_sections"),
-
-      fetchAllRows("verses", [
-        { column: "status", value: "published" }
-      ]),
-
-      fetchAllRows("translations")
-
+      fetchAllRows("text_sections")
     ]);
 
-    // Update the website database.
     db.scriptures = scriptures;
     db.sections = sections;
-    db.verses = verses;
-    db.translations = translations;
+
+    // Verses and translations will be loaded when needed.
+    db.verses = [];
+    db.translations = [];
 
     setDbStatus(
-      `Connected · ${db.scriptures.length} scriptures, ` +
-      `${db.sections.length} sections, ` +
-      `${db.verses.length} verses, ` +
-      `${db.translations.length} translations`
+      `Connected · ${scriptures.length} scriptures, ` +
+      `${sections.length} sections · Content loads on demand`
     );
 
-    console.log("DharmaJnana database loaded:", {
-      scriptures: db.scriptures.length,
-      sections: db.sections.length,
-      verses: db.verses.length,
-      translations: db.translations.length
+    console.log("DharmaJnana navigation data loaded:", {
+      scriptures: scriptures.length,
+      sections: sections.length
     });
 
   } catch (err) {
-
     console.error("Supabase connection error:", err);
-
-    setDbStatus(
-      "Database loading failed: " + err.message,
-      true
-    );
-
+    setDbStatus("Database loading failed: " + err.message, true);
   }
 }
 
+      
 
 function goHome() {
   closeMenu();
