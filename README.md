@@ -1,2 +1,2 @@
 # hindu-scripture-library
-Library of hindu sc6
+Library of hindu scriptures 
