@@ -849,23 +849,64 @@ function getScriptureForCurrentPath() {
   return null;
 }
 
+
+    
 function renderCurrent() {
   hero.style.display = "none";
+
   const item = currentPath[currentPath.length - 1];
+
   if (!item) return renderHome();
   if (item.type === "mandala") return renderMandala(item);
   if (item.type === "section") return renderSection(item);
 
   const children = item.children || [];
   const scripture = getScriptureForCurrentPath();
-  const dbSections = (!children.length && scripture)
-    ? db.sections.filter(s => s.scripture_id === scripture.id && (
+
+  let dbSections = [];
+
+  // Special handling for Atharvaveda Kandas.
+  const kandaMatch = item.name.match(/^Kanda\s+(\d+)$/i);
+
+  if (
+    kandaMatch &&
+    scripture &&
+    (scripture.slug === "atharvaveda" ||
+     scripture.title.toLowerCase() === "atharvaveda")
+  ) {
+    const kandaNumber = Number(kandaMatch[1]);
+
+    const kandaSection = db.sections.find(s =>
+      s.scripture_id === scripture.id &&
+      (s.section_type || "").toLowerCase() === "kanda" &&
+      Number(s.section_number) === kandaNumber
+    );
+
+    if (kandaSection) {
+      dbSections = db.sections
+        .filter(s =>
+          s.parent_section_id === kandaSection.id &&
+          (s.section_type || "").toLowerCase() === "sukta"
+        )
+        .sort((a, b) =>
+          Number(a.section_number) - Number(b.section_number)
+        );
+    }
+  }
+
+  // Existing section lookup for other collections.
+  if (!children.length && !dbSections.length && scripture) {
+    dbSections = db.sections.filter(s =>
+      s.scripture_id === scripture.id &&
+      (
         (s.title || "").toLowerCase().includes(item.name.toLowerCase()) ||
         item.name.toLowerCase().includes((s.title || "").toLowerCase())
-      ))
-    : [];
+      )
+    );
+  }
 
   let listHtml = "";
+
   if (children.length) {
     listHtml = `
       <div class="item-list">
@@ -886,7 +927,9 @@ function renderCurrent() {
         ${dbSections.map((sec, i) => `
           <button class="item-card" data-dbsec="${i}">
             <span>
-              <strong>${escapeHTML(sec.title || "Section " + sec.section_number)}</strong>
+              <strong>${escapeHTML(
+                sec.title || "Sukta " + sec.section_number
+              )}</strong>
               <small>${escapeHTML(sec.section_type || "Section")}</small>
             </span>
             <span class="item-arrow">›</span>
@@ -913,16 +956,26 @@ function renderCurrent() {
   `;
 
   bindBreadcrumbs();
+
   main.querySelectorAll("[data-child]").forEach(btn => {
-    btn.addEventListener("click", () => openItem(children[Number(btn.dataset.child)]));
+    btn.addEventListener("click", () =>
+      openItem(children[Number(btn.dataset.child)])
+    );
   });
+
   main.querySelectorAll("[data-dbsec]").forEach(btn => {
     btn.addEventListener("click", () => {
       const sec = dbSections[Number(btn.dataset.dbsec)];
-      openItem({ name: sec.title || "Section", type: "section", sectionId: sec.id });
+
+      openItem({
+        name: sec.title || "Sukta " + sec.section_number,
+        type: "section",
+        sectionId: sec.id
+      });
     });
   });
 }
+
 
 function renderMandala(item) {
   const scripture = findScripture("Rigveda");
