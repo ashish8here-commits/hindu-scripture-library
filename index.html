@@ -651,30 +651,56 @@ function setDbStatus(msg, isError = false) {
 
 function closeMenu() { nav.classList.remove("open"); }
 
+async function fetchAllRows(table, filter = q => q) {
+  let allRows = [];
+  let offset = 0;
+  const pageSize = 500;
+
+  while (true) {
+    const { data, error } = await filter(
+      supabase.from(table).select("*")
+    ).range(offset, offset + pageSize - 1);
+
+    if (error) throw error;
+
+    allRows = allRows.concat(data || []);
+
+    if (!data || data.length < pageSize) break;
+
+    offset += pageSize;
+  }
+
+  return allRows;
+}
+
 async function loadDatabase() {
   try {
-    const [scripturesRes, sectionsRes, versesRes, translationsRes] = await Promise.all([
-      supabase.from("scriptures").select("*").eq("published", true),
-      supabase.from("text_sections").select("*"),
-      supabase.from("verses").select("*").eq("status", "published"),
-      supabase.from("translations").select("*")
+    const [
+      scriptures,
+      sections,
+      verses,
+      translations
+    ] = await Promise.all([
+      fetchAllRows("scriptures", q => q.eq("published", true)),
+      fetchAllRows("text_sections"),
+      fetchAllRows("verses", q => q.eq("status", "published")),
+      fetchAllRows("translations")
     ]);
 
-    for (const res of [scripturesRes, sectionsRes, versesRes, translationsRes]) {
-      if (res.error) throw res.error;
-    }
+    db.scriptures = scriptures;
+    db.sections = sections;
+    db.verses = verses;
+    db.translations = translations;
 
-    db.scriptures = scripturesRes.data || [];
-    db.sections = sectionsRes.data || [];
-    db.verses = versesRes.data || [];
-    db.translations = translationsRes.data || [];
+    setDbStatus(
+      `Connected · ${db.scriptures.length} scriptures, ${db.verses.length} verses`
+    );
 
-    setDbStatus(`Connected · ${db.scriptures.length} scriptures, ${db.verses.length} verses`);
   } catch (err) {
-    console.error("Supabase connection error:", err);
-    setDbStatus("Database connection failed. Check Supabase URL, key, and RLS policies.", true);
+    console.error("Database error:", err);
+    setDbStatus("Database loading failed. Check console.", true);
   }
-}
+  }
 
 function goHome() {
   closeMenu();
