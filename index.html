@@ -1,338 +1,456 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f8f5ed">
 <title>DharmaJnana | Digital Library of Hindu Scriptures</title>
-<meta name="description" content="Explore the Vedas, Upanishads, Bhagavad Gita, Epics, Puranas and other Indian scriptures.">
+<meta name="description" content="Explore Hindu scriptures, Vedas, Upanishads, Epics and Puranas.">
 
 <style>
 :root {
-  --cream:#f8f5ed;
-  --paper:#fffdf8;
-  --red:#812d27;
-  --dark:#30251e;
-  --gold:#b18a45;
-  --muted:#786e61;
-  --border:#e7dece;
+  --gold: #b58a38;
+  --gold-light: #e5d2a5;
+  --saffron: #d97724;
+  --red: #8c2929;
+  --black: #211d19;
+  --muted: #716b62;
+  --paper: #fffefa;
+  --cream: #f7f4ec;
+  --border: #e9e0cf;
 }
-* { box-sizing:border-box; }
+
+* { box-sizing: border-box; }
+
 body {
-  margin:0;
-  background:var(--cream);
-  color:var(--dark);
-  font-family:Georgia,"Times New Roman",serif;
+  margin: 0;
+  font-family: Georgia, "Noto Serif", serif;
+  color: var(--black);
+  background: var(--paper);
 }
-button,input { font:inherit; }
-button { cursor:pointer; }
+
+button, input { font: inherit; }
+button { cursor: pointer; }
+
 header {
-  background:var(--paper);
-  border-bottom:1px solid var(--border);
-  position:sticky;
-  top:0;
-  z-index:10;
+  background: white;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 20;
 }
+
 .header-inner {
-  max-width:1150px;
-  margin:auto;
-  padding:15px 22px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
+  max-width: 1200px;
+  margin: auto;
+  padding: 15px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
 }
+
 .brand {
-  display:flex;
-  align-items:center;
-  gap:12px;
-  cursor:pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
 }
-.logo {
-  width:45px;
-  height:45px;
-  border:1px solid var(--gold);
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  color:var(--red);
-  font-size:27px;
+
+.brand-symbol {
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--gold);
+  color: var(--red);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 27px;
 }
+
 .brand-name {
-  color:var(--red);
-  font-size:24px;
-  font-weight:bold;
+  color: var(--black);
+  font-size: 23px;
+  letter-spacing: 2px;
+  font-weight: bold;
 }
+
 .brand-subtitle {
-  color:var(--muted);
-  font-size:11px;
-  letter-spacing:2px;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 1.4px;
+  margin-top: 3px;
 }
+
 nav {
-  display:flex;
-  gap:22px;
-  align-items:center;
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
 }
+
 nav button {
-  border:0;
-  background:none;
-  color:var(--dark);
-  font-size:14px;
+  border: 0;
+  background: transparent;
+  padding: 10px 13px;
+  color: var(--black);
+  font-family: Arial, sans-serif;
+  font-size: 14px;
 }
-nav button:hover { color:var(--red); }
-.menu-button {
-  display:none;
-  background:none;
-  border:1px solid var(--border);
-  padding:8px 12px;
-}
-main {
-  max-width:1150px;
-  margin:auto;
-  padding:0 22px 65px;
-}
+
+nav button:hover { color: var(--saffron); }
+
+.mobile-menu { display: none; }
+
 .hero {
-  text-align:center;
-  padding:65px 15px 45px;
+  text-align: center;
+  padding: 65px 20px 55px;
+  background:
+    radial-gradient(ellipse at top, #f5ead5 0%, transparent 68%),
+    var(--cream);
+  border-bottom: 1px solid var(--border);
 }
-.om {
-  color:var(--gold);
-  font-size:48px;
-  margin-bottom:12px;
+
+.hero-ornament {
+  color: var(--gold);
+  font-size: 24px;
+  margin-bottom: 12px;
 }
+
 .hero h1 {
-  color:var(--red);
-  font-size:clamp(32px,6vw,52px);
-  margin:0 0 13px;
-  font-weight:normal;
+  font-size: clamp(34px, 6vw, 55px);
+  letter-spacing: 3px;
+  margin: 0;
+  color: var(--red);
 }
+
 .hero p {
-  max-width:650px;
-  margin:0 auto 28px;
-  color:var(--muted);
-  line-height:1.8;
-  font-size:16px;
+  color: var(--muted);
+  font-size: 16px;
+  margin: 15px 0 28px;
 }
-.search {
-  max-width:610px;
-  margin:auto;
-  display:flex;
-  background:white;
-  border:1px solid var(--border);
-  border-radius:5px;
-  overflow:hidden;
+
+.search-wrap {
+  max-width: 650px;
+  margin: auto;
+  display: flex;
+  background: white;
+  border: 1px solid var(--gold-light);
+  border-radius: 5px;
+  padding: 5px;
+  box-shadow: 0 5px 20px #5e452010;
 }
-.search input {
-  flex:1;
-  min-width:0;
-  padding:15px;
-  border:0;
-  outline:none;
-  background:transparent;
-  font-size:15px;
+
+.search-wrap input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  padding: 13px;
+  font-family: Arial, sans-serif;
+  font-size: 15px;
 }
-.search button {
-  border:0;
-  background:var(--red);
-  color:white;
-  padding:0 23px;
+
+.search-wrap button, .primary-btn {
+  background: var(--red);
+  color: white;
+  border: 0;
+  border-radius: 3px;
+  padding: 12px 22px;
 }
+
+.search-wrap button:hover, .primary-btn:hover {
+  background: #682020;
+}
+
+.container {
+  max-width: 1160px;
+  margin: auto;
+  padding: 35px 22px 65px;
+}
+
 .section-heading {
-  text-align:center;
-  margin:30px 0;
+  text-align: center;
+  margin: 15px 0 30px;
 }
+
 .section-heading h2 {
-  font-weight:normal;
-  color:var(--red);
-  font-size:30px;
-  margin:0 0 9px;
+  font-size: 29px;
+  margin: 0 0 9px;
+  color: var(--red);
 }
+
 .section-heading p {
-  color:var(--muted);
-  font-size:14px;
-  margin:0;
+  color: var(--muted);
+  margin: 0;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
 }
-.gold-line {
-  width:65px;
-  height:2px;
-  background:var(--gold);
-  margin:15px auto;
-}
+
 .category-grid {
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:18px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
 }
+
 .category-card {
-  background:var(--paper);
-  border:1px solid var(--border);
-  border-radius:5px;
-  padding:25px 20px;
-  min-height:145px;
-  cursor:pointer;
-  transition:.2s;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 23px 20px;
+  min-height: 135px;
+  text-align: left;
+  position: relative;
+  transition: .2s;
+  overflow: hidden;
 }
+
+.category-card::after {
+  content: "ॐ";
+  position: absolute;
+  right: 15px;
+  bottom: -12px;
+  color: #b58a3817;
+  font-size: 75px;
+}
+
 .category-card:hover {
-  border-color:var(--gold);
-  transform:translateY(-3px);
+  border-color: var(--gold);
+  transform: translateY(-3px);
+  box-shadow: 0 7px 20px #49320d12;
 }
-.category-icon {
-  font-size:27px;
-  color:var(--gold);
-  margin-bottom:12px;
+
+.category-card .symbol {
+  font-size: 24px;
+  color: var(--gold);
+  margin-bottom: 9px;
 }
+
 .category-card h3 {
-  color:var(--red);
-  font-size:20px;
-  font-weight:normal;
-  margin:0 0 8px;
+  font-size: 20px;
+  color: var(--red);
+  margin: 0 0 7px;
 }
+
 .category-card p {
-  color:var(--muted);
-  font-family:Arial,sans-serif;
-  font-size:12px;
-  line-height:1.6;
-  margin:0;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
 }
-.page {
-  padding-top:35px;
-  min-height:65vh;
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 25px;
 }
-.back {
-  border:0;
-  background:none;
-  color:var(--red);
-  padding:8px 0;
-  margin-bottom:20px;
-  font-size:14px;
+
+.breadcrumb button {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--red);
 }
-.page-title {
-  color:var(--red);
-  font-weight:normal;
-  font-size:34px;
-  margin:0 0 10px;
+
+.browse-title {
+  border-bottom: 1px solid var(--gold-light);
+  padding-bottom: 18px;
+  margin-bottom: 25px;
 }
-.page-description {
-  color:var(--muted);
-  line-height:1.7;
-  margin-bottom:25px;
+
+.browse-title h1 {
+  color: var(--red);
+  font-size: 32px;
+  margin: 0 0 8px;
 }
+
+.browse-title p {
+  color: var(--muted);
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+}
+
 .item-list {
-  display:grid;
-  gap:12px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 13px;
 }
-.scripture-item {
-  background:var(--paper);
-  border:1px solid var(--border);
-  border-radius:4px;
-  padding:17px 20px;
-  cursor:pointer;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
+
+.item-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  border: 1px solid var(--border);
+  background: white;
+  border-radius: 4px;
+  padding: 18px;
+  text-align: left;
+  color: var(--black);
+  transition: .2s;
+  width: 100%;
 }
-.scripture-item:hover { border-color:var(--gold); }
-.item-name {
-  color:var(--dark);
-  font-size:18px;
+
+.item-card:hover {
+  border-color: var(--gold);
+  background: #fffdf8;
 }
-.item-meta {
-  color:var(--muted);
-  font-family:Arial,sans-serif;
-  font-size:12px;
-  margin-top:5px;
+
+.item-card strong {
+  color: var(--red);
+  font-size: 17px;
 }
-.arrow { color:var(--gold); font-size:20px; }
-.text-card {
-  background:var(--paper);
-  border:1px solid var(--border);
-  padding:24px;
-  margin:15px 0;
-  border-radius:4px;
+
+.item-card small {
+  display: block;
+  color: var(--muted);
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  margin-top: 6px;
 }
-.text-card h3 {
-  color:var(--red);
-  font-weight:normal;
-  margin:0 0 15px;
+
+.item-arrow { color: var(--gold); font-size: 20px; }
+
+.verse-card {
+  border: 1px solid var(--border);
+  background: white;
+  border-radius: 5px;
+  padding: 23px;
+  margin-bottom: 18px;
 }
+
+.verse-number {
+  color: var(--gold);
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
 .sanskrit {
-  font-size:22px;
-  line-height:2;
-  white-space:pre-wrap;
-  color:#382a20;
+  font-size: 24px;
+  line-height: 2;
+  color: var(--red);
+  white-space: pre-line;
+  margin-bottom: 16px;
 }
+
+.verse-detail {
+  border-top: 1px solid var(--border);
+  padding-top: 13px;
+  margin-top: 13px;
+}
+
+.verse-detail h4 {
+  color: var(--gold);
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin: 0 0 8px;
+}
+
+.verse-detail p {
+  line-height: 1.8;
+  margin: 0;
+  white-space: pre-wrap;
+}
+
 .transliteration {
-  color:#76634d;
-  font-style:italic;
-  line-height:1.8;
-  white-space:pre-wrap;
+  font-style: italic;
+  line-height: 1.8;
+  color: #514b43;
 }
-.translation {
-  line-height:1.8;
-  white-space:pre-wrap;
+
+.empty-state {
+  text-align: center;
+  background: var(--cream);
+  padding: 40px 20px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
 }
-.word-meanings {
-  line-height:1.8;
-  color:var(--muted);
-  white-space:pre-wrap;
+
+.empty-state h3 { color: var(--red); }
+
+.empty-state p {
+  color: var(--muted);
+  font-family: Arial, sans-serif;
+  font-size: 14px;
 }
-.notice {
-  padding:17px;
-  border:1px solid var(--border);
-  background:var(--paper);
-  color:var(--muted);
-  line-height:1.7;
-  border-radius:4px;
-}
+
 .status {
-  text-align:center;
-  padding:12px;
-  color:var(--muted);
-  font-family:Arial,sans-serif;
-  font-size:13px;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  padding: 10px;
 }
-.status.error { color:#a12b24; }
+
+.status.error { color: #f2b8b5; }
+
+.about-content {
+  max-width: 760px;
+  margin: auto;
+  text-align: center;
+  line-height: 1.9;
+  color: #514b43;
+}
+
 footer {
-  background:#30251e;
-  color:#e9ddc9;
-  text-align:center;
-  padding:35px 20px;
-  line-height:1.8;
-  font-size:13px;
+  background: #211d19;
+  color: #e9dfcd;
+  text-align: center;
+  padding: 30px 15px;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
 }
+
 footer strong {
-  color:#d5b578;
-  font-size:20px;
-  font-weight:normal;
+  display: block;
+  color: #e2bd70;
+  font-family: Georgia, serif;
+  font-size: 19px;
+  letter-spacing: 2px;
+  margin-bottom: 9px;
 }
-.hidden { display:none !important; }
+
 @media(max-width:750px) {
-  .header-inner { flex-wrap:wrap; }
-  nav {
-    display:none;
-    width:100%;
-    flex-direction:column;
-    align-items:flex-start;
-    gap:0;
+  .header-inner { padding: 12px 15px; }
+  .brand-name { font-size: 18px; }
+  .brand-symbol { width: 39px; height: 39px; }
+  nav { display: none; }
+  nav.open {
+    display: flex;
+    position: absolute;
+    top: 67px;
+    left: 0;
+    right: 0;
+    background: white;
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+    flex-direction: column;
   }
-  nav.open { display:flex; }
-  nav button {
-    width:100%;
-    text-align:left;
-    padding:13px 0;
-    border-top:1px solid var(--border);
+  .mobile-menu {
+    display: block;
+    background: white;
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+    color: var(--red);
   }
-  .menu-button { display:block; }
-  .category-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .hero { padding-top:45px; }
+  .category-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .category-card { padding: 17px 13px; min-height: 125px; }
+  .category-card h3 { font-size: 16px; }
+  .item-list { grid-template-columns: 1fr; }
+  .hero { padding: 48px 15px; }
+  .sanskrit { font-size: 21px; }
 }
-@media(max-width:430px) {
-  .category-grid { grid-template-columns:1fr; }
-  .brand-name { font-size:21px; }
-  .hero h1 { font-size:34px; }
-  .search button { padding:0 14px; }
+
+@media(max-width:390px) {
+  .category-grid { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -341,524 +459,611 @@ footer strong {
 
 <header>
   <div class="header-inner">
-    <div class="brand" data-action="home">
-      <div class="logo">ॐ</div>
+    <div class="brand" id="brandHome">
+      <div class="brand-symbol">ॐ</div>
       <div>
-        <div class="brand-name">DharmaJnana</div>
+        <div class="brand-name">DHARMAJNANA</div>
         <div class="brand-subtitle">DIGITAL SCRIPTURE LIBRARY</div>
       </div>
     </div>
 
-    <button class="menu-button" id="menuButton">☰</button>
+    <button class="mobile-menu" id="menuBtn" aria-label="Toggle menu">☰</button>
 
     <nav id="navigation">
-      <button data-action="home">Home</button>
-      <button data-action="scriptures">Scriptures</button>
-      <button data-action="about">About</button>
+      <button data-nav="home">Home</button>
+      <button data-nav="scriptures">Scriptures</button>
+      <button data-nav="about">About</button>
+      <button data-nav="contact">Contact</button>
     </nav>
   </div>
 </header>
 
-<main>
-  <section id="homePage">
-    <div class="hero">
-      <div class="om">ॐ</div>
-      <h1>Explore the Wisdom of India</h1>
-      <p>
-        A digital library dedicated to preserving and exploring the
-        sacred scriptures, philosophical traditions and timeless
-        knowledge of India.
-      </p>
-      <div class="search">
-        <input id="searchInput" type="search"
-          placeholder="Search scriptures, texts and categories...">
-        <button id="searchButton">Search</button>
-      </div>
-    </div>
+<section class="hero" id="hero">
+  <div class="hero-ornament">✦ ॐ ✦</div>
+  <h1>DharmaJnana</h1>
+  <p>A Digital Library of Hindu Scriptures and Indian Knowledge Traditions</p>
+  <div class="search-wrap">
+    <input id="searchInput" type="search"
+      placeholder="Search scriptures, Sanskrit words, translations or verses...">
+    <button id="searchBtn">Search</button>
+  </div>
+</section>
 
-    <div class="section-heading">
-      <h2>Explore the Scriptures</h2>
-      <div class="gold-line"></div>
-      <p>Discover the diverse traditions of Indian knowledge.</p>
-    </div>
-
-    <div id="categoryGrid" class="category-grid"></div>
-    <div id="searchResults" class="page hidden"></div>
-  </section>
-
-  <section id="contentPage" class="page hidden">
-    <button class="back" id="backButton">← Back</button>
-    <h1 class="page-title" id="contentTitle"></h1>
-    <p class="page-description" id="contentDescription"></p>
-    <div id="contentList" class="item-list"></div>
-  </section>
-
-  <section id="aboutPage" class="page hidden">
-    <button class="back" data-action="home">← Home</button>
-    <h1 class="page-title">About DharmaJnana</h1>
-    <div class="gold-line" style="margin-left:0"></div>
-    <p class="page-description">
-      DharmaJnana is a digital library intended to make the
-      scriptures and intellectual traditions of India accessible
-      through a structured and searchable collection.
-    </p>
-    <div class="notice">
-      The library is designed to include the Vedas, Upanishads,
-      Itihasas, Puranas, philosophical works and other important
-      textual traditions. Its collection can be expanded as
-      additional texts and translations are added to the database.
-    </div>
-  </section>
-
-  <div id="databaseStatus" class="status">Connecting to the library...</div>
+<main class="container" id="mainContent">
+  <div class="status">Connecting to scripture library...</div>
 </main>
 
 <footer>
-  <strong>DharmaJnana</strong>
-  <div>A Digital Library of Indian Scriptures and Knowledge</div>
-  <div style="margin-top:10px">ॐ सर्वे भवन्तु सुखिनः</div>
+  <strong>DHARMAJNANA</strong>
+  A digital library of Hindu scriptures.
+  <p>Preserving and exploring India's textual heritage.</p>
+  <div class="status" id="dbStatus">Connecting...</div>
+  <p>© 2026 DharmaJnana</p>
 </footer>
 
 <script type="module">
-import { createClient } from
-  "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
-/* SUPABASE CONNECTION */
 const SUPABASE_URL = "https://kkwhudsghnyfwotyyjiy.supabase.co";
 const SUPABASE_KEY = "sb_publishable_l_D_xbYG3qgO9oYWs7GhMA_MVwyrH42";
-
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
-/* DATABASE DATA */
-let scriptures = [];
-let sections = [];
-let verses = [];
-let translations = [];
-
-let currentHistory = [];
-let currentScripture = null;
-
-/* SCRIPTURE CATALOGUE */
 const catalogue = [
   {
-    name:"Vedas",
-    icon:"ॐ",
-    description:"The four foundational Vedic collections.",
-    children:[
-      {name:"Rigveda",description:"Hymns and mantras of the Rigveda."},
-      {name:"Samaveda",description:"The Vedic tradition of sacred chants."},
-      {name:"Yajurveda",description:"Ritual formulas and sacrificial traditions."},
-      {name:"Atharvaveda",description:"Hymns, prayers and knowledge traditions."}
+    name: "Vedas",
+    description: "The four Vedas and their textual traditions.",
+    children: [
+      {
+        name: "Rigveda",
+        description: "The Rigveda Samhita",
+        children: Array.from({ length: 10 }, (_, i) => ({
+          name: "Mandala " + (i + 1),
+          description: "Rigveda Mandala " + (i + 1),
+          type: "mandala",
+          number: String(i + 1),
+          children: []
+        }))
+      },
+      {
+        name: "Yajurveda",
+        description: "Shukla and Krishna Yajurveda",
+        children: [
+          { name: "Shukla Yajurveda", children: [
+            { name: "Vajasaneyi Madhyandina Samhita" },
+            { name: "Vajasaneyi Kanva Samhita" }
+          ]},
+          { name: "Krishna Yajurveda", children: [
+            { name: "Taittiriya Samhita" },
+            { name: "Maitrayani Samhita" },
+            { name: "Kathaka Samhita" },
+            { name: "Kapisthala-Katha Samhita" }
+          ]}
+        ]
+      },
+      {
+        name: "Samaveda",
+        description: "The Samaveda Samhita",
+        children: [
+          { name: "Kauthuma Shakha", children: [{ name: "Purvarchika" }, { name: "Uttararchika" }] },
+          { name: "Ranayaniya Shakha" },
+          { name: "Jaiminiya Shakha" }
+        ]
+      },
+      {
+        name: "Atharvaveda",
+        description: "The Atharvaveda Samhita",
+        children: [
+          { name: "Shaunaka Shakha", children: Array.from({ length: 20 }, (_, i) => ({ name: "Kanda " + (i + 1) })) },
+          { name: "Paippalada Shakha" }
+        ]
+      }
     ]
   },
   {
-    name:"Upanishads",
-    icon:"◈",
-    description:"Philosophical teachings concerning Brahman and Atman."
-  },
-  {
-    name:"Itihasas and Epics",
-    icon:"✥",
-    description:"The great Indian epics and historical traditions.",
-    children:[
-      {name:"Ramayana"},
-      {name:"Mahabharata"},
-      {name:"Bhagavad Gita"}
+    name: "Upanishads",
+    description: "Principal and other Upanishads.",
+    children: [
+      { name: "Principal Upanishads", children: [
+        "Isha Upanishad", "Kena Upanishad", "Katha Upanishad", "Prashna Upanishad",
+        "Mundaka Upanishad", "Mandukya Upanishad", "Taittiriya Upanishad", "Aitareya Upanishad",
+        "Chandogya Upanishad", "Brihadaranyaka Upanishad", "Shvetashvatara Upanishad",
+        "Kaushitaki Upanishad", "Maitri Upanishad"
+      ].map(name => ({ name })) },
+      { name: "Other Upanishads", children: [
+        "Yoga Upanishads", "Sannyasa Upanishads", "Shaiva Upanishads",
+        "Vaishnava Upanishads", "Shakta Upanishads", "Other Upanishads"
+      ].map(name => ({ name })) }
     ]
   },
   {
-    name:"Puranas",
-    icon:"❖",
-    description:"Traditional narratives, cosmology and religious knowledge."
-  },
-  {
-    name:"Vedangas",
-    icon:"✧",
-    description:"The six auxiliary disciplines of Vedic learning."
-  },
-  {
-    name:"Upavedas",
-    icon:"✦",
-    description:"Traditional applied knowledge systems."
-  },
-  {
-    name:"Darshanas",
-    icon:"◉",
-    description:"The major schools of Indian philosophy.",
-    children:[
-      {name:"Nyaya"},
-      {name:"Vaisheshika"},
-      {name:"Samkhya"},
-      {name:"Yoga"},
-      {name:"Mimamsa"},
-      {name:"Vedanta"}
+    name: "Epics (Itihasa)",
+    description: "The two great Sanskrit epics.",
+    children: [
+      { name: "Ramayana", children: [
+        "Bala Kanda", "Ayodhya Kanda", "Aranya Kanda", "Kishkindha Kanda",
+        "Sundara Kanda", "Yuddha Kanda", "Uttara Kanda"
+      ].map(name => ({ name })) },
+      { name: "Mahabharata", children: [
+        "Adi Parva", "Sabha Parva", "Vana Parva", "Virata Parva", "Udyoga Parva",
+        "Bhishma Parva", "Drona Parva", "Karna Parva", "Shalya Parva", "Sauptika Parva",
+        "Stri Parva", "Shanti Parva", "Anushasana Parva", "Ashvamedhika Parva",
+        "Ashramavasika Parva", "Mausala Parva", "Mahaprasthanika Parva", "Svargarohana Parva"
+      ].map(name => ({ name })) }
     ]
   },
   {
-    name:"Dharmashastras",
-    icon:"⚖",
-    description:"Texts concerning dharma, law and social duties."
+    name: "Bhagavad Gita",
+    description: "The eighteen chapters of the Bhagavad Gita.",
+    children: [
+      "Chapter 1 – Arjuna Vishada Yoga", "Chapter 2 – Sankhya Yoga", "Chapter 3 – Karma Yoga",
+      "Chapter 4 – Jnana Karma Sannyasa Yoga", "Chapter 5 – Karma Sannyasa Yoga",
+      "Chapter 6 – Dhyana Yoga", "Chapter 7 – Jnana Vijnana Yoga", "Chapter 8 – Akshara Brahma Yoga",
+      "Chapter 9 – Raja Vidya Raja Guhya Yoga", "Chapter 10 – Vibhuti Yoga",
+      "Chapter 11 – Vishvarupa Darshana Yoga", "Chapter 12 – Bhakti Yoga",
+      "Chapter 13 – Kshetra Kshetrajna Vibhaga Yoga", "Chapter 14 – Gunatraya Vibhaga Yoga",
+      "Chapter 15 – Purushottama Yoga", "Chapter 16 – Daivasura Sampad Vibhaga Yoga",
+      "Chapter 17 – Shraddhatraya Vibhaga Yoga", "Chapter 18 – Moksha Sannyasa Yoga"
+    ].map(name => ({ name }))
   },
   {
-    name:"Agamas and Tantras",
-    icon:"✺",
-    description:"Traditions of worship, ritual and spiritual practice."
+    name: "Puranas",
+    description: "The eighteen Mahapuranas and Upapuranas.",
+    children: [
+      { name: "Mahapuranas", children: [
+        "Brahma Purana", "Padma Purana", "Vishnu Purana", "Shiva Purana", "Bhagavata Purana",
+        "Narada Purana", "Markandeya Purana", "Agni Purana", "Bhavishya Purana",
+        "Brahmavaivarta Purana", "Linga Purana", "Varaha Purana", "Skanda Purana",
+        "Vamana Purana", "Kurma Purana", "Matsya Purana", "Garuda Purana", "Brahmanda Purana"
+      ].map(name => ({ name })) },
+      { name: "Upapuranas", children: [{ name: "Major Upapuranas" }, { name: "Other Upapuranas" }] }
+    ]
   },
-  {
-    name:"Yoga Literature",
-    icon:"◌",
-    description:"Classical texts on yoga and spiritual discipline."
-  },
-  {
-    name:"Stotras and Bhakti Literature",
-    icon:"❀",
-    description:"Devotional hymns and compositions."
-  },
-  {
-    name:"Buddhist, Jain and Sikh Texts",
-    icon:"✧",
-    description:"Other major Indian religious and philosophical traditions."
-  }
+  { name: "Vedangas", description: "The six auxiliary disciplines of Vedic study.", children: ["Shiksha", "Vyakarana", "Chandas", "Nirukta", "Jyotisha", "Kalpa"].map(name => ({ name })) },
+  { name: "Upavedas", description: "Traditional auxiliary knowledge systems.", children: ["Ayurveda", "Dhanurveda", "Gandharvaveda", "Sthapatyaveda"].map(name => ({ name })) },
+  { name: "Shrauta and Grihya Sutras", description: "Vedic ritual and domestic traditions.", children: ["Shrauta Sutras", "Grihya Sutras", "Dharma Sutras", "Shulba Sutras"].map(name => ({ name })) },
+  { name: "Dharmashastras and Smritis", description: "Texts on dharma, law and social duties.", children: ["Manusmriti", "Yajnavalkya Smriti", "Narada Smriti", "Parashara Smriti", "Other Smritis"].map(name => ({ name })) },
+  { name: "Agamas and Tantras", description: "Shaiva, Vaishnava and Shakta traditions.", children: ["Shaiva Agamas", "Vaishnava Pancharatra Agamas", "Vaikhanasa Agamas", "Shakta Tantras"].map(name => ({ name })) },
+  { name: "Darshanas", description: "The classical Indian philosophical systems.", children: ["Nyaya", "Vaisheshika", "Samkhya", "Yoga", "Purva Mimamsa", "Vedanta"].map(name => ({ name })) },
+  { name: "Yoga and Vedanta Texts", description: "Major works of yoga and Vedantic philosophy.", children: ["Yoga Sutras of Patanjali", "Brahma Sutras", "Vedanta Prakarana Texts", "Hatha Yoga Texts", "Other Yoga Texts"].map(name => ({ name })) },
+  { name: "Stotras and Devotional Literature", description: "Hymns, prayers and devotional compositions.", children: ["Vedic Suktas", "Stotras", "Sahasranamas", "Bhajans and Other Devotional Texts"].map(name => ({ name })) },
+  { name: "Regional Hindu Literary Traditions", description: "Hindu literary works in regional languages.", children: ["Tamil Traditions", "Telugu Traditions", "Kannada Traditions", "Malayalam Traditions", "Bengali Traditions", "Marathi Traditions", "Odia Traditions", "Other Regional Traditions"].map(name => ({ name })) },
+  { name: "Other Indian Traditions", description: "Separate collections of other Indian knowledge traditions.", children: ["Buddhist Texts", "Jain Texts", "Sikh Texts"].map(name => ({ name })) }
 ];
 
-/* HELPERS */
-function valueOf(row, names) {
-  if (!row) return null;
-  for (const name of names) {
-    if (row[name] !== undefined && row[name] !== null && row[name] !== "") {
-      return row[name];
-    }
-  }
-  return null;
-}
+let currentPath = [];
+let db = { scriptures: [], sections: [], verses: [], translations: [] };
 
-function idOf(row) {
-  return valueOf(row, ["id","uuid","section_id","verse_id"]);
-}
-
-function titleOf(row) {
-  return valueOf(row, [
-    "title","name","title_english","title_en",
-    "title_hindi","section_name","sukta_name",
-    "chapter_name","display_name"
-  ]) || "Untitled";
-}
-
-function numberOf(row) {
-  return valueOf(row, [
-    "number","section_number","sequence_number",
-    "verse_number","sukta_number","mandala_number",
-    "chapter_number","serial_number"
-  ]);
-}
-
-function typeOf(row) {
-  return String(valueOf(row, [
-    "section_type","type","category","level","content_type"
-  ]) || "").toLowerCase();
-}
-
-function parentOf(row) {
-  return valueOf(row, [
-    "parent_section_id","parent_id","parent"
-  ]);
-}
-
-function scriptureIdOf(row) {
-  return valueOf(row, [
-    "scripture_id","scriptureId","text_id","book_id"
-  ]);
-}
-
-function sectionIdOf(row) {
-  return valueOf(row, [
-    "section_id","text_section_id","parent_section_id"
-  ]);
-}
+const main = document.getElementById("mainContent");
+const hero = document.getElementById("hero");
+const nav = document.getElementById("navigation");
+const dbStatus = document.getElementById("dbStatus");
 
 function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  })[char]);
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[c]);
 }
 
-function displayNumber(row) {
-  const n = numberOf(row);
-  return n !== null ? "No. " + escapeHTML(n) : "";
+function setDbStatus(msg, isError = false) {
+  dbStatus.textContent = msg;
+  dbStatus.className = isError ? "status error" : "status";
 }
 
-function setStatus(message, error=false) {
-  const el = document.getElementById("databaseStatus");
-  el.textContent = message;
-  el.className = error ? "status error" : "status";
-}
+function closeMenu() { nav.classList.remove("open"); }
 
-/* PAGE NAVIGATION */
-function showOnly(page) {
-  document.getElementById("homePage").classList.add("hidden");
-  document.getElementById("contentPage").classList.add("hidden");
-  document.getElementById("aboutPage").classList.add("hidden");
-
-  if (page) document.getElementById(page).classList.remove("hidden");
-  document.getElementById("navigation").classList.remove("open");
-}
-
-function goHome() {
-  currentHistory = [];
-  currentScripture = null;
-  showOnly("homePage");
-  document.getElementById("searchResults").classList.add("hidden");
-}
-
-function goAbout() {
-  showOnly("aboutPage");
-}
-
-function showContent(title, description="", html="") {
-  showOnly("contentPage");
-  document.getElementById("contentTitle").textContent = title;
-  document.getElementById("contentDescription").textContent = description;
-  document.getElementById("contentList").innerHTML = html;
-}
-
-function goBack() {
-  if (currentHistory.length) {
-    const previous = currentHistory.pop();
-    if (previous.type === "scripture") {
-      openScripture(previous.item, false);
-    } else if (previous.type === "section") {
-      openSection(previous.item, false);
-    } else {
-      goHome();
-    }
-  } else {
-    goHome();
-  }
-}
-
-/* HOME CATEGORIES */
-function renderCategories() {
-  const grid = document.getElementById("categoryGrid");
-
-  grid.innerHTML = catalogue.map((item,index) => `
-    <article class="category-card" data-category="${index}">
-      <div class="category-icon">${item.icon}</div>
-      <h3>${escapeHTML(item.name)}</h3>
-      <p>${escapeHTML(item.description)}</p>
-    </article>
-  `).join("");
-}
-
-/* DATABASE CONNECTION AND LOADING */
 async function loadDatabase() {
-  setStatus("Connecting to the library...");
-
   try {
-    const results = await Promise.all([
-      supabase.from("scriptures").select("*"),
+    const [scripturesRes, sectionsRes, versesRes, translationsRes] = await Promise.all([
+      supabase.from("scriptures").select("*").eq("published", true),
       supabase.from("text_sections").select("*"),
-      supabase.from("verses").select("*"),
+      supabase.from("verses").select("*").eq("status", "published"),
       supabase.from("translations").select("*")
     ]);
 
-    const errors = results.filter(result => result.error);
-
-    if (errors.length) {
-      console.error("Supabase errors:", errors);
-      setStatus(
-        "Database connection or table access error: " +
-        errors.map(item => item.error.message).join(" | "),
-        true
-      );
-      return;
+    for (const res of [scripturesRes, sectionsRes, versesRes, translationsRes]) {
+      if (res.error) throw res.error;
     }
 
-    scriptures = results[0].data || [];
-    sections = results[1].data || [];
-    verses = results[2].data || [];
-    translations = results[3].data || [];
+    db.scriptures = scripturesRes.data || [];
+    db.sections = sectionsRes.data || [];
+    db.verses = versesRes.data || [];
+    db.translations = translationsRes.data || [];
 
-    setStatus(
-      "Database connected. " +
-      scriptures.length + " scriptures, " +
-      sections.length + " sections and " +
-      verses.length + " verses loaded."
-    );
-
-  } catch (error) {
-    console.error(error);
-    setStatus("Could not connect to the database: " + error.message, true);
+    setDbStatus(`Connected · ${db.scriptures.length} scriptures, ${db.verses.length} verses`);
+  } catch (err) {
+    console.error("Supabase connection error:", err);
+    setDbStatus("Database connection failed. Check Supabase URL, key, and RLS policies.", true);
   }
 }
 
-/* FIND SCRIPTURE */
-function findScripture(name) {
-  const target = name.toLowerCase();
+function goHome() {
+  closeMenu();
+  currentPath = [];
+  hero.style.display = "block";
+  renderHome();
+}
 
-  return scriptures.find(row => {
-    const title = titleOf(row).toLowerCase();
-    return title === target || title.includes(target);
+function renderHome() {
+  main.innerHTML = `
+    <div class="section-heading">
+      <h2>Explore the Scriptures</h2>
+      <p>Explore the great textual traditions of India.</p>
+    </div>
+    <div class="category-grid">
+      ${catalogue.map((item, i) => `
+        <button class="category-card" data-cat="${i}">
+          <div class="symbol">✧</div>
+          <h3>${escapeHTML(item.name)}</h3>
+          <p>${escapeHTML(item.description)}</p>
+        </button>
+      `).join("")}
+    </div>
+    <div style="height:50px"></div>
+    <div class="section-heading">
+      <h2>Explore Knowledge Traditions</h2>
+      <p>Discover texts, philosophy and ancient wisdom.</p>
+    </div>
+    <div class="about-content">
+      DharmaJnana is a growing digital library dedicated to the
+      preservation, study and exploration of India's textual heritage.
+    </div>
+  `;
+
+  main.querySelectorAll("[data-cat]").forEach(btn => {
+    btn.addEventListener("click", () => openItem(catalogue[Number(btn.dataset.cat)]));
   });
 }
 
-/* CATEGORY NAVIGATION */
-function openCategory(index) {
-  const category = catalogue[index];
-  if (!category) return;
-
-  currentHistory = [];
-
-  if (category.name === "Vedas") {
-    showContent(
-      "The Four Vedas",
-      "Explore the four Vedic collections.",
-      catalogue[0].children.map(item => `
-        <div class="scripture-item" data-scripture-name="${escapeHTML(item.name)}">
-          <div>
-            <div class="item-name">${escapeHTML(item.name)}</div>
-            <div class="item-meta">${escapeHTML(item.description)}</div>
-          </div>
-          <span class="arrow">›</span>
-        </div>
-      `).join("")
-    );
-    return;
-  }
-
-  if (category.children) {
-    showContent(
-      category.name,
-      category.description,
-      category.children.map(item => `
-        <div class="scripture-item" data-subcategory="${escapeHTML(item.name)}">
-          <div class="item-name">${escapeHTML(item.name)}</div>
-          <span class="arrow">›</span>
-        </div>
-      `).join("")
-    );
-    return;
-  }
-
-  const matching = scriptures.filter(row => {
-    const name = titleOf(row).toLowerCase();
-    return name.includes(category.name.toLowerCase());
-  });
-
-  if (matching.length) {
-    showScriptureList(category.name, matching);
-  } else {
-    showContent(
-      category.name,
-      category.description,
-      `<div class="notice">This category is ready for additional texts. Its contents will appear here when they are added to the database.</div>`
-    );
-  }
+function showCategories() {
+  closeMenu();
+  hero.style.display = "none";
+  currentPath = [];
+  renderHome();
 }
 
-/* SCRIPTURE LIST */
-function showScriptureList(title, rows) {
-  showContent(
-    title,
-    "Select a text to explore its contents.",
-    rows.map(row => `
-      <div class="scripture-item" data-db-scripture="${escapeHTML(idOf(row))}">
-        <div class="item-name">${escapeHTML(titleOf(row))}</div>
-        <span class="arrow">›</span>
-      </div>
-    `).join("")
-  );
+function openItem(item) {
+  currentPath.push(item);
+  renderCurrent();
 }
 
-/* OPEN SCRIPTURE */
-function openScripture(scripture, saveHistory=true) {
-  if (!scripture) return;
-
-  if (saveHistory) {
-    currentHistory.push({type:"home"});
-  }
-
-  currentScripture = scripture;
-
-  const scriptureId = idOf(scripture);
-  const related = sections.filter(section =>
-    String(scriptureIdOf(section)) === String(scriptureId)
-  );
-
-  const roots = related.filter(section => !parentOf(section));
-
-  const availableRoots = roots.length
-    ? roots
-    : sections.filter(section => !parentOf(section));
-
-  const title = titleOf(scripture);
-
-  showContent(
-    title,
-    "Explore the sections of this scripture.",
-    availableRoots.length
-      ? availableRoots.map(section => sectionHTML(section)).join("")
-      : `<div class="notice">No sections are currently available for this scripture in the database.</div>`
-  );
-}
-
-/* SECTION CARD */
-function sectionHTML(section) {
+function renderBreadcrumb() {
   return `
-    <div class="scripture-item" data-section-id="${escapeHTML(idOf(section))}">
-      <div>
-        <div class="item-name">${escapeHTML(titleOf(section))}</div>
-        <div class="item-meta">${escapeHTML(typeOf(section))} ${displayNumber(section)}</div>
-      </div>
-      <span class="arrow">›</span>
+    <div class="breadcrumb">
+      <button data-crumb="home">Home</button>
+      <span>›</span>
+      <button data-crumb="categories">Scriptures</button>
+      ${currentPath.map((item, i) => `
+        <span>›</span>
+        <button data-crumb="${i}">${escapeHTML(item.name)}</button>
+      `).join("")}
     </div>
   `;
 }
 
-/* OPEN SECTION */
-function openSection(section, saveHistory=true) {
-  if (!section) return;
-
-  if (saveHistory) {
-    currentHistory.push({type:"scripture",item:currentScripture});
-  }
-
-  const sectionId = idOf(section);
-
-  const children = sections.filter(row =>
-    String(parentOf(row)) === String(sectionId)
-  );
-
-  const relatedVerses = verses.filter(verse =>
-    String(sectionIdOf(verse)) === String(sectionId)
-  );
-
-  let html = "";
-
-  if (children.length) {
-    html += children.map(item => sectionHTML(item)).join("");
-  }
-
-  if (relatedVerses.length) {
-    html += relatedVerses.map(verse => verseHTML(verse)).join("");
-  }
-
-  if (!html) {
-    html = `<div class="notice">No content is currently available in this section.</div>`;
-  }
-
-  showContent(
-    titleOf(section),
-    "Explore the available subsections and verses.",
-    html
+function findScripture(name) {
+  const target = (name || "").toLowerCase().replace(/\s+/g, " ").trim();
+  return db.scriptures.find(s =>
+    (s.title || "").toLowerCase().trim() === target ||
+    (s.slug || "").toLowerCase().trim() === target
+  ) || db.scriptures.find(s =>
+    (s.title || "").toLowerCase().includes(target) ||
+    (target && target.includes((s.title || "").toLowerCase()))
   );
 }
 
-/* VERSE DISPLAY */
-function verseHTML(verse) {
-  const verseId = idOf(verse);
+function getScriptureForCurrentPath() {
+  for (let i = currentPath.length - 1; i >= 0; i--) {
+    const match = findScripture(currentPath[i].name);
+    if (match) return match;
+  }
+  return null;
+}
 
-  const sanskrit = valueOf(verse, [
+function renderCurrent() {
+  hero.style.display = "none";
+  const item = currentPath[currentPath.length - 1];
+  if (!item) return renderHome();
+  if (item.type === "mandala") return renderMandala(item);
+  if (item.type === "section") return renderSection(item);
+
+  const children = item.children || [];
+  const scripture = getScriptureForCurrentPath();
+  const dbSections = (!children.length && scripture)
+    ? db.sections.filter(s => s.scripture_id === scripture.id && (
+        (s.title || "").toLowerCase().includes(item.name.toLowerCase()) ||
+        item.name.toLowerCase().includes((s.title || "").toLowerCase())
+      ))
+    : [];
+
+  let listHtml = "";
+  if (children.length) {
+    listHtml = `
+      <div class="item-list">
+        ${children.map((child, i) => `
+          <button class="item-card" data-child="${i}">
+            <span>
+              <strong>${escapeHTML(child.name)}</strong>
+              <small>${escapeHTML(child.description || "Explore this collection")}</small>
+            </span>
+            <span class="item-arrow">›</span>
+          </button>
+        `).join("")}
+      </div>
+    `;
+  } else if (dbSections.length) {
+    listHtml = `
+      <div class="item-list">
+        ${dbSections.map((sec, i) => `
+          <button class="item-card" data-dbsec="${i}">
+            <span>
+              <strong>${escapeHTML(sec.title || "Section " + sec.section_number)}</strong>
+              <small>${escapeHTML(sec.section_type || "Section")}</small>
+            </span>
+            <span class="item-arrow">›</span>
+          </button>
+        `).join("")}
+      </div>
+    `;
+  } else {
+    listHtml = `
+      <div class="empty-state">
+        <h3>${escapeHTML(item.name)}</h3>
+        <p>This collection is listed in the library. Its text content will appear here as it is added to the database.</p>
+      </div>
+    `;
+  }
+
+  main.innerHTML = `
+    ${renderBreadcrumb()}
+    <div class="browse-title">
+      <h1>${escapeHTML(item.name)}</h1>
+      <p>${escapeHTML(item.description || "Explore this collection.")}</p>
+    </div>
+    ${listHtml}
+  `;
+
+  bindBreadcrumbs();
+  main.querySelectorAll("[data-child]").forEach(btn => {
+    btn.addEventListener("click", () => openItem(children[Number(btn.dataset.child)]));
+  });
+  main.querySelectorAll("[data-dbsec]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const sec = dbSections[Number(btn.dataset.dbsec)];
+      openItem({ name: sec.title || "Section", type: "section", sectionId: sec.id });
+    });
+  });
+}
+
+function renderMandala(item) {
+  const scripture = findScripture("Rigveda");
+  const sections = scripture ? db.sections.filter(s => s.scripture_id === scripture.id) : [];
+  const mandalaNumber = Number(item.number);
+
+  const matching = sections.filter(section => {
+    const type = (section.section_type || "").toLowerCase();
+    if (section.parent_section_id) {
+      const parent = sections.find(s => s.id === section.parent_section_id);
+      return parent && Number(parent.section_number) === mandalaNumber;
+    }
+    return mandalaNumber === 10 && type === "sukta" && Number(section.section_number) === 129;
+  });
+
+  main.innerHTML = `
+    ${renderBreadcrumb()}
+    <div class="browse-title">
+      <h1>${escapeHTML(item.name)}</h1>
+      <p>Rigveda · Explore the Suktas of this Mandala.</p>
+    </div>
+    ${matching.length ? `
+      <div class="item-list">
+        ${matching.map((sec, i) => `
+          <button class="item-card" data-mandalasec="${i}">
+            <span>
+              <strong>${escapeHTML(sec.title || "Sukta " + sec.section_number)}</strong>
+              <small>${escapeHTML(sec.section_type || "Section")} ${escapeHTML(sec.section_number || "")}</small>
+            </span>
+            <span class="item-arrow">›</span>
+          </button>
+        `).join("")}
+      </div>
+    ` : `
+      <div class="empty-state">
+        <h3>No Suktas added yet</h3>
+        <p>This Mandala is part of the complete catalogue. Its Suktas will appear here when added to Supabase.</p>
+      </div>
+    `}
+  `;
+
+  bindBreadcrumbs();
+  main.querySelectorAll("[data-mandalasec]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const sec = matching[Number(btn.dataset.mandalasec)];
+      openItem({ name: sec.title || "Section " + sec.section_number, type: "section", sectionId: sec.id });
+    });
+  });
+}
+
+function renderSection(item) {
+  const section = db.sections.find(s => s.id === item.sectionId);
+  if (!section) return showEmpty(item.name);
+
+  const verses = db.verses
+    .filter(v => v.section_id === section.id)
+    .sort((a, b) => String(a.verse_number).localeCompare(String(b.verse_number), undefined, { numeric: true }));
+
+  if (!verses.length) return showEmpty(item.name);
+
+  const cards = verses.map(verse => {
+    const translations = db.translations.filter(t => t.verse_id === verse.id);
+    const hindi = translations.filter(t => ["hi", "hindi"].includes((t.language || "").toLowerCase()));
+    const english = translations.filter(t => ["en", "english"].includes((t.language || "").toLowerCase()));
+
+    return `
+      <article class="verse-card">
+        <div class="verse-number">VERSE ${escapeHTML(verse.verse_number)}</div>
+        <div class="verse-detail" style="border:0;padding:0;margin:0">
+          <h4>Sanskrit Original</h4>
+          <div class="sanskrit">${escapeHTML(verse.sanskrit)}</div>
+        </div>
+        ${verse.transliteration ? `
+          <div class="verse-detail">
+            <h4>English Transliteration</h4>
+            <p class="transliteration">${escapeHTML(verse.transliteration)}</p>
+          </div>` : ""}
+        ${hindi.map(t => `<div class="verse-detail"><h4>Hindi Translation</h4><p>${escapeHTML(t.translation)}</p></div>`).join("")}
+        ${english.map(t => `<div class="verse-detail"><h4>English Translation</h4><p>${escapeHTML(t.translation)}</p></div>`).join("")}
+        ${verse.word_meanings ? `
+          <div class="verse-detail">
+            <h4>Word-by-word Meaning (Padartha)</h4>
+            <p>${formatWordMeanings(verse.word_meanings)}</p>
+          </div>` : ""}
+      </article>
+    `;
+  }).join("");
+
+  main.innerHTML = `
+    ${renderBreadcrumb()}
+    <div class="browse-title">
+      <h1>${escapeHTML(item.name)}</h1>
+      <p>${escapeHTML(section.section_type || "Scripture section")}</p>
+    </div>
+    ${cards}
+  `;
+  bindBreadcrumbs();
+}
+
+function formatWordMeanings(data) {
+  if (Array.isArray(data)) {
+    return data.map(item => typeof item === "object" && item !== null
+      ? Object.entries(item).map(([k, v]) => `${escapeHTML(k)}: ${escapeHTML(v)}`).join(" — ")
+      : escapeHTML(item)).join("\n");
+  }
+  if (typeof data === "object" && data !== null) {
+    return Object.entries(data).map(([k, v]) => `${escapeHTML(k)}: ${escapeHTML(v)}`).join("\n");
+  }
+  return escapeHTML(data);
+}
+
+function showEmpty(name) {
+  main.innerHTML = `
+    ${renderBreadcrumb()}
+    <div class="browse-title"><h1>${escapeHTML(name)}</h1></div>
+    <div class="empty-state">
+      <h3>Content coming soon</h3>
+      <p>This section is already part of the DharmaJnana catalogue. Its verses and translations will appear here when added to the database.</p>
+    </div>
+  `;
+  bindBreadcrumbs();
+}
+
+function bindBreadcrumbs() {
+  main.querySelectorAll("[data-crumb]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const val = btn.dataset.crumb;
+      if (val === "home") return goHome();
+      if (val === "categories") return showCategories();
+      currentPath = currentPath.slice(0, Number(val) + 1);
+      renderCurrent();
+    });
+  });
+}
+
+function searchLibrary() {
+  const query = document.getElementById("searchInput").value.trim();
+  if (!query) return;
+
+  closeMenu();
+  hero.style.display = "block";
+  const q = query.toLowerCase();
+
+  const scriptureMatches = db.scriptures.filter(s =>
+    [s.title, s.title_hindi, s.slug, s.description].some(v => (v || "").toLowerCase().includes(q))
+  );
+
+  const verseIdsFromTranslations = new Set(
+    db.translations
+      .filter(t => (t.translation || "").toLowerCase().includes(q))
+      .map(t => t.verse_id)
+  );
+
+  const verseMatches = db.verses.filter(v =>
+    verseIdsFromTranslations.has(v.id) ||
+    [v.sanskrit, v.transliteration, v.verse_number].some(value => (value || "").toLowerCase().includes(q))
+  );
+
+  const cards = [
+    ...scriptureMatches.map(s => `
+      <div class="item-card">
+        <span><strong>${escapeHTML(s.title)}</strong><small>Scripture</small></span>
+      </div>
+    `),
+    ...verseMatches.map(v => {
+      const section = db.sections.find(s => s.id === v.section_id);
+      const scripture = section ? db.scriptures.find(s => s.id === section.scripture_id) : null;
+      return `
+        <article class="verse-card">
+          <strong>${escapeHTML(scripture?.title || "Scripture")}</strong>
+          <small> ${escapeHTML(section?.title || "")} · Verse ${escapeHTML(v.verse_number)}</small>
+          <div class="sanskrit">${escapeHTML(v.sanskrit)}</div>
+          <p class="transliteration">${escapeHTML(v.transliteration || "")}</p>
+        </article>
+      `;
+    })
+  ];
+
+  main.innerHTML = `
+    <div class="section-heading">
+      <h2>Search Results</h2>
+      <p>Results for "${escapeHTML(query)}"</p>
+    </div>
+    ${cards.length ? cards.join("") : `
+      <div class="empty-state">
+        <h3>No matching content found</h3>
+        <p>Try another scripture name, Sanskrit word, translation, or verse.</p>
+      </div>
+    `}
+  `;
+}
+
+function showAbout() {
+  closeMenu();
+  hero.style.display = "none";
+  main.innerHTML = `
+    <div class="section-heading"><h2>About DharmaJnana</h2></div>
+    <div class="about-content">
+      <p>DharmaJnana is a digital library dedicated to the preservation, organisation and study of Hindu scriptures and Indian knowledge traditions.</p>
+      <p>Its purpose is to make traditional texts accessible through Sanskrit originals, transliteration, Hindi translations, English translations and word-by-word meanings.</p>
+    </div>
+  `;
+}
+
+function showContact() {
+  closeMenu();
+  hero.style.display = "none";
+  main.innerHTML = `
+    <div class="section-heading"><h2>Contact</h2><p>For enquiries and contributions to DharmaJnana.</p></div>
+    <div class="about-content"><p>Contact information will be added here.</p></div>
+  `;
+}
+
+document.getElementById("brandHome").addEventListener("click", goHome);
+document.getElementById("menuBtn").addEventListener("click", () => nav.classList.toggle("open"));
+document.getElementById("searchBtn").addEventListener("click", searchLibrary);
+document.getElementById("searchInput").addEventListener("keydown", e => {
+  if (e.key === "Enter") searchLibrary();
+});
+nav.querySelectorAll("[data-nav]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const target = btn.dataset.nav;
+    if (target === "home") goHome();
+    if (target === "scriptures") showCategories();
+    if (target === "about") showAbout();
+    if (target === "contact") showContact();
+  });
+});
+
+await loadDatabase();
+renderHome();
+</script>
+</body>
+</html>
