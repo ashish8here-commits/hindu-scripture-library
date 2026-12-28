@@ -799,23 +799,50 @@ footer strong {
 .brand-symbol {
   animation: omGoldenGlow 4s ease-in-out infinite;
 }
-  .brand {
+.brand {
   position: relative;
   isolation: isolate;
+  z-index: 1;
 }
 
 .brand::before {
   content: "";
   position: absolute;
-  inset: -35px -25px;
+  width: 230px;
+  height: 190px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
   background-image: url("./1798456853651.png");
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;
-  opacity: 0.28;
+  opacity: 0;
   z-index: -1;
   pointer-events: none;
+  animation: banyanGrow 3s ease-out forwards;
 }
+
+@keyframes banyanGrow {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.15);
+    filter: drop-shadow(0 0 0px #d6a640);
+  }
+
+  70% {
+    opacity: 0.30;
+    transform: translate(-50%, -50%) scale(1.08);
+    filter: drop-shadow(0 0 18px #d6a640);
+  }
+
+  100% {
+    opacity: 0.30;
+    transform: translate(-50%, -50%) scale(1);
+    filter: drop-shadow(0 0 10px #d6a640);
+  }
+}
+
 </style>
 
 
