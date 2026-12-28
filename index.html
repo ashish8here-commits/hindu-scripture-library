@@ -862,28 +862,27 @@ footer strong {
       drop-shadow(0 0 80px #d69a24);
   }
 }
-/* Narad Muni below search bar */
-.hero {
+/* Position Narad Muni relative to the search bar */
+.search-wrap {
   position: relative;
-  overflow: visible !important;
+  margin-bottom: 160px !important;
 }
 
-.hero::after {
+.search-wrap::after {
   content: "";
   position: absolute;
-  display: block;
   width: 135px;
   height: 158px;
-  left: calc(50% - 230px);
-  top: 100%;
-  margin-top: -5px;
+  left: 0;
+  top: calc(100% + 3px);
   background-image: url("./1798458656151.png");
   background-repeat: no-repeat;
-  background-position: center;
+  background-position: left top;
   background-size: contain;
   z-index: 10;
   pointer-events: none;
-}
+  }
+
 
 </style>
 
