@@ -758,17 +758,36 @@ function goHome() {
 
 function renderHome() {
   main.innerHTML = `
-    <audio
-      id="tanpuraBackground"
-      loop
-      preload="auto"
-    >
-      <source
-        src="./ethnicsoundscapes-indian-tanpura-313494.mp3"
-        type="audio/mpeg"
+    <div style="text-align:center; margin:25px 0 35px;">
+      <button
+        id="templeMusicButton"
+        style="
+          background:linear-gradient(135deg,#6b2638,#421522);
+          color:#f5dfaa;
+          border:1px solid #c5a45b;
+          border-radius:40px;
+          padding:15px 28px;
+          font-family:inherit;
+          font-size:15px;
+          letter-spacing:0.5px;
+          cursor:pointer;
+          box-shadow:0 4px 14px rgba(80,30,35,0.2);
+        "
       >
-    </audio>
-autoplay
+        ✧ Enter the Sacred Atmosphere ✧
+      </button>
+      <audio
+        id="tanpuraBackground"
+        loop
+        preload="auto"
+      >
+        <source
+          src="./ethnicsoundscapes-indian-tanpura-313494.mp3"
+          type="audio/mpeg"
+        >
+      </audio>
+    </div>
+
     <div class="section-heading">
       <h2>Explore the Scriptures</h2>
       <p>Explore the great textual traditions of India.</p>
@@ -797,14 +816,19 @@ autoplay
     </div>
   `;
 
+  const musicButton = document.getElementById("templeMusicButton");
   const tanpura = document.getElementById("tanpuraBackground");
 
-  // Start background music after the visitor's first interaction.
-  main.addEventListener("pointerdown", () => {
-    tanpura.play().catch(error => {
-      console.log("Tanpura playback could not start:", error);
-    });
-  }, { once: true });
+  musicButton.addEventListener("click", async () => {
+    try {
+      await tanpura.play();
+      musicButton.textContent = "✧ Sacred Atmosphere Awakened ✧";
+      musicButton.style.background =
+        "linear-gradient(135deg,#8a3548,#57202e)";
+    } catch (error) {
+      console.error("Tanpura playback failed:", error);
+    }
+  });
 
   main.querySelectorAll("[data-cat]").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -812,6 +836,9 @@ autoplay
     });
   });
 }
+
+
+    
 
 function showCategories() {
   closeMenu();
