@@ -799,47 +799,67 @@ footer strong {
 .brand-symbol {
   animation: omGoldenGlow 4s ease-in-out infinite;
 }
-.brand {
+/* Golden Banyan Tree */
+.hero {
   position: relative;
   isolation: isolate;
-  z-index: 1;
+  overflow: hidden;
 }
 
-.brand::before {
+.hero::before {
   content: "";
   position: absolute;
-  width: 230px;
-  height: 190px;
+  width: 380px;
+  height: 380px;
   left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
+  top: 45%;
+  transform: translate(-50%, -50%) scale(0);
+  transform-origin: center;
   background-image: url("./1798456853651.png");
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;
   opacity: 0;
-  z-index: -1;
+  filter:
+    drop-shadow(0 0 8px #e5b63e)
+    drop-shadow(0 0 18px #d6a02e);
   pointer-events: none;
-  animation: banyanGrow 3s ease-out forwards;
+  z-index: -1;
+  animation:
+    banyanGrow 4s cubic-bezier(0.2, 0.8, 0.2, 1) forwards,
+    banyanGlow 2s ease-in-out 4s infinite alternate;
 }
 
 @keyframes banyanGrow {
   0% {
     opacity: 0;
-    transform: translate(-50%, -50%) scale(0.15);
-    filter: drop-shadow(0 0 0px #d6a640);
-  }
-
-  70% {
-    opacity: 0.30;
-    transform: translate(-50%, -50%) scale(1.08);
-    filter: drop-shadow(0 0 18px #d6a640);
+    transform: translate(-50%, -50%) scale(0);
+    filter: drop-shadow(0 0 0px #e5b63e);
   }
 
   100% {
-    opacity: 0.30;
+    opacity: 0.45;
     transform: translate(-50%, -50%) scale(1);
-    filter: drop-shadow(0 0 10px #d6a640);
+    filter:
+      drop-shadow(0 0 15px #e5b63e)
+      drop-shadow(0 0 30px #d6a02e);
+  }
+}
+
+@keyframes banyanGlow {
+  from {
+    opacity: 0.35;
+    filter:
+      drop-shadow(0 0 15px #e5b63e)
+      drop-shadow(0 0 25px #d6a02e);
+  }
+
+  to {
+    opacity: 0.65;
+    filter:
+      drop-shadow(0 0 25px #ffda70)
+      drop-shadow(0 0 55px #e5ad32)
+      drop-shadow(0 0 80px #d69a24);
   }
 }
 
