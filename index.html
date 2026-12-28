@@ -891,10 +891,12 @@ function getScriptureForCurrentPath() {
     
 function renderCurrent() {
   hero.style.display = "none";
+const item = currentPath[currentPath.length - 1];
 
-  const item = currentPath[currentPath.length - 1];
+if (!item) return renderHome();
 
-  if (!item) return renderHome();
+renderMusicControl();
+  
   if (item.type === "mandala") return renderMandala(item);
   if (item.type === "section") return renderSection(item);
 
