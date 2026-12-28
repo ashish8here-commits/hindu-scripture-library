@@ -696,47 +696,40 @@ footer strong {
   outline-offset: -10px;
   box-sizing: border-box;
 }
-
-body::before {
-  content: "";
+#goldEmbroideryFrame {
   position: fixed;
-  inset: 9px;
-  z-index: 999999;
-  pointer-events: none;
-  border: 2px solid #b58a38;
-  outline: 1px solid #e5d2a5;
-  outline-offset: 4px;
-
-  background:
-    radial-gradient(circle, #b58a38 2px, transparent 3px)
-      0 0 / 18px 18px,
-    radial-gradient(circle, #b58a38 2px, transparent 3px)
-      100% 0 / 18px 18px,
-    radial-gradient(circle, #b58a38 2px, transparent 3px)
-      0 100% / 18px 18px,
-    radial-gradient(circle, #b58a38 2px, transparent 3px)
-      100% 100% / 18px 18px;
-  background-repeat: no-repeat;
-
-  box-shadow:
-    inset 0 0 0 5px rgba(181, 138, 56, 0.12),
-    0 0 8px rgba(181, 138, 56, 0.12);
-}
-
-body::after {
-  content: "❧  ✥  ❧";
-  position: fixed;
-  top: 7px;
-  left: 50%;
-  transform: translateX(-50%);
-  color: #a77a2e;
-  background: #fffefa;
-  padding: 0 14px;
-  font-size: 22px;
-  letter-spacing: 5px;
-  z-index: 1000000;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 999998;
   pointer-events: none;
 }
+
+#goldEmbroideryFrame .frame-line {
+  fill: none;
+  stroke: #b58a38;
+  stroke-width: 1.5;
+}
+
+#goldEmbroideryFrame .vine {
+  fill: none;
+  stroke: #b58a38;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+#goldEmbroideryFrame .leaf {
+  fill: #d9b66b;
+  stroke: #98702d;
+  stroke-width: 1;
+}
+
+#goldEmbroideryFrame .flower {
+  fill: #d9b66b;
+  stroke: #98702d;
+  stroke-width: 1;
+}
+
 </style>
 
 
