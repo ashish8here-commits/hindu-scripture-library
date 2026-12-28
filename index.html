@@ -766,6 +766,7 @@ function goHome() {
 
 
 function renderHome() {
+  document.getElementById("musicControl")?.remove();
   main.innerHTML = `
     <div style="text-align:center; margin:25px 0 35px;">
       <button
@@ -838,7 +839,6 @@ function renderHome() {
       openItem(catalogue[Number(btn.dataset.cat)]);
     });
   });
-  renderMusicControl();
 }
 
 
