@@ -1347,8 +1347,12 @@ function bindBreadcrumbs() {
     btn.addEventListener("click", () => {
       const val = btn.dataset.crumb;
 
-      if (val === "home" || val === "categories") {
+      if (val === "home") {
         return goHome();
+      }
+
+      if (val === "categories") {
+        return showCategories();
       }
 
       const targetDepth = Number(val) + 1;
