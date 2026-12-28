@@ -781,6 +781,24 @@ footer strong {
     animation: none;
   }
 }
+  @keyframes omGoldenGlow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(181, 138, 56, 0.25),
+                0 0 10px rgba(181, 138, 56, 0.15);
+    text-shadow: 0 0 3px #e5d2a5;
+  }
+
+  50% {
+    box-shadow: 0 0 14px rgba(181, 138, 56, 0.65),
+                0 0 26px rgba(181, 138, 56, 0.3);
+    text-shadow: 0 0 10px #e5d2a5,
+                 0 0 18px #b58a38;
+  }
+}
+
+.brand-symbol {
+  animation: omGoldenGlow 4s ease-in-out infinite;
+}
 </style>
 
 
