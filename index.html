@@ -632,7 +632,15 @@ const catalogue = [
 
 let currentPath = [];
 let db = { scriptures: [], sections: [], verses: [], translations: [] };
+// DharmaJnana global background music
+const tanpura = new Audio(
+  "./ethnicsoundscapes-indian-tanpura-313494.mp3"
+);
 
+tanpura.loop = true;
+tanpura.preload = "auto";
+
+let tanpuraPlaying = false;
 const main = document.getElementById("mainContent");
 const hero = document.getElementById("hero");
 const nav = document.getElementById("navigation");
