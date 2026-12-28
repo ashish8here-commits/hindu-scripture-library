@@ -1384,7 +1384,41 @@ renderMusicControl();
   const scripture = getScriptureForCurrentPath();
 
   let dbSections = [];
+// Valmiki Ramayana: load Sargas inside each Kanda.
+const ramayanaKandas = {
+  "Bala Kanda": "1",
+  "Ayodhya Kanda": "2",
+  "Aranya Kanda": "3",
+  "Kishkindha Kanda": "4",
+  "Sundara Kanda": "5",
+  "Yuddha Kanda": "6",
+  "Uttara Kanda": "7"
+};
 
+const ramayanaKandaNumber = ramayanaKandas[item.name];
+
+if (
+  scripture &&
+  scripture.slug === "valmiki-ramayana" &&
+  ramayanaKandaNumber
+) {
+  const kandaSection = db.sections.find(s =>
+    s.scripture_id === scripture.id &&
+    s.section_type === "kanda" &&
+    s.section_number === ramayanaKandaNumber
+  );
+
+  if (kandaSection) {
+    dbSections = db.sections
+      .filter(s =>
+        s.parent_section_id === kandaSection.id &&
+        s.section_type === "sarga"
+      )
+      .sort((a, b) =>
+        Number(a.section_number) - Number(b.section_number)
+      );
+  }
+    }
   // Special handling for Atharvaveda Kandas.
   const kandaMatch = item.name.match(/^Kanda\s+(\d+)$/i);
 
