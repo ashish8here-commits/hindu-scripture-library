@@ -799,6 +799,23 @@ footer strong {
 .brand-symbol {
   animation: omGoldenGlow 4s ease-in-out infinite;
 }
+  .brand {
+  position: relative;
+  isolation: isolate;
+}
+
+.brand::before {
+  content: "";
+  position: absolute;
+  inset: -35px -25px;
+  background-image: url("./1798456853651.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  opacity: 0.28;
+  z-index: -1;
+  pointer-events: none;
+}
 </style>
 
 
