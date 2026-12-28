@@ -862,23 +862,26 @@ footer strong {
       drop-shadow(0 0 80px #d69a24);
   }
 }
-/* Narad Muni below the left corner of search bar */
+/* Narad Muni below search bar */
 .hero {
   position: relative;
+  overflow: visible !important;
 }
 
 .hero::after {
   content: "";
   position: absolute;
+  display: block;
   width: 135px;
-  height: 157.5px;
+  height: 158px;
   left: calc(50% - 230px);
-  top: calc(100% - 5px);
+  top: 100%;
+  margin-top: -5px;
   background-image: url("./1798458656151.png");
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;
-  z-index: 2;
+  z-index: 10;
   pointer-events: none;
 }
 
