@@ -631,6 +631,19 @@ const catalogue = [
 ];
 
 let currentPath = [];
+  // DharmaJnana browser navigation history
+history.replaceState(
+  { dharmaJnana: true, path: [] },
+  "",
+  location.href
+);
+
+window.addEventListener("popstate", (event) => {
+  if (event.state && event.state.dharmaJnana) {
+    currentPath = event.state.path || [];
+    renderCurrent();
+  }
+});
 let db = { scriptures: [], sections: [], verses: [], translations: [] };
 // DharmaJnana global background music
 const tanpura = new Audio(
@@ -758,11 +771,13 @@ async function loadDatabase() {
 
 function goHome() {
   closeMenu();
-  currentPath = [];
-  hero.style.display = "block";
-  renderHome();
-}
 
+  if (currentPath.length > 0) {
+    history.go(-currentPath.length);
+  } else {
+    renderHome();
+  }
+}
 
 
 function renderHome() {
@@ -853,13 +868,20 @@ function renderHome() {
 
 function showCategories() {
   closeMenu();
-  hero.style.display = "none";
-  currentPath = [];
-  renderHome();
+  goHome();
 }
-
 function openItem(item) {
   currentPath.push(item);
+
+  history.pushState(
+    {
+      dharmaJnana: true,
+      path: [...currentPath]
+    },
+    "",
+    location.href
+  );
+
   renderCurrent();
 }
 
@@ -1324,14 +1346,20 @@ function bindBreadcrumbs() {
   main.querySelectorAll("[data-crumb]").forEach(btn => {
     btn.addEventListener("click", () => {
       const val = btn.dataset.crumb;
-      if (val === "home") return goHome();
-      if (val === "categories") return showCategories();
-      currentPath = currentPath.slice(0, Number(val) + 1);
-      renderCurrent();
+
+      if (val === "home" || val === "categories") {
+        return goHome();
+      }
+
+      const targetDepth = Number(val) + 1;
+      const stepsBack = currentPath.length - targetDepth;
+
+      if (stepsBack > 0) {
+        history.go(-stepsBack);
+      }
     });
   });
 }
-
 
 
 function searchLibrary() {
