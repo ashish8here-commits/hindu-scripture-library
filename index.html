@@ -838,6 +838,7 @@ function renderHome() {
       openItem(catalogue[Number(btn.dataset.cat)]);
     });
   });
+  renderMusicControl();
 }
 
 
@@ -1014,50 +1015,59 @@ function renderCurrent() {
 }
 
 
-function renderMusicControl() {
-  const oldControl = document.getElementById("musicControl");
-  if (oldControl) oldControl.remove();
 
-  const button = document.createElement("button");
+function renderMusicControl() {
+  let button = document.getElementById("musicControl");
+
+  if (button) return;
+
+  button = document.createElement("button");
   button.id = "musicControl";
-  button.textContent = tanpuraPlaying ? "Ⅱ Pause Music" : "▶ Play Music";
 
   button.style.cssText = `
     position:fixed;
     bottom:20px;
     right:18px;
-    z-index:9999;
+    z-index:99999;
     background:linear-gradient(135deg,#6b2638,#421522);
     color:#f5dfaa;
     border:1px solid #c5a45b;
     border-radius:30px;
-    padding:10px 17px;
+    padding:11px 18px;
     font-family:inherit;
     font-size:13px;
     cursor:pointer;
-    box-shadow:0 3px 12px rgba(0,0,0,0.2);
+    box-shadow:0 4px 14px rgba(80,30,35,0.25);
   `;
 
-  button.addEventListener("click", async () => {
-    if (tanpuraPlaying) {
-      tanpura.pause();
-      tanpuraPlaying = false;
-    } else {
-      try {
-        await tanpura.play();
-        tanpuraPlaying = true;
-      } catch (error) {
-        console.error("Tanpura playback failed:", error);
-      }
-    }
+  function updateButton() {
+    button.textContent = tanpura.paused
+      ? "▶ Play Music"
+      : "Ⅱ Pause Music";
+  }
 
-    button.textContent = tanpuraPlaying
-      ? "Ⅱ Pause Music"
-      : "▶ Play Music";
+  button.addEventListener("click", async () => {
+    try {
+      if (tanpura.paused) {
+        await tanpura.play();
+      } else {
+        tanpura.pause();
+      }
+
+      updateButton();
+    } catch (error) {
+      console.error("Music control error:", error);
+    }
   });
 
+  tanpura.addEventListener("play", updateButton);
+  tanpura.addEventListener("pause", updateButton);
+
   document.body.appendChild(button);
+
+  updateButton();
 }
+
 
 
 function renderMandala(item) {
