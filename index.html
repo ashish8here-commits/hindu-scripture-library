@@ -641,7 +641,13 @@ history.replaceState(
 window.addEventListener("popstate", (event) => {
   if (event.state && event.state.dharmaJnana) {
     currentPath = event.state.path || [];
-    renderCurrent();
+
+    if (currentPath.length === 0) {
+      hero.style.display = "block";
+      renderHome();
+    } else {
+      renderCurrent();
+    }
   }
 });
 let db = { scriptures: [], sections: [], verses: [], translations: [] };
@@ -771,12 +777,16 @@ async function loadDatabase() {
 
 function goHome() {
   closeMenu();
+  currentPath = [];
 
-  if (currentPath.length > 0) {
-    history.go(-currentPath.length);
-  } else {
-    renderHome();
-  }
+  hero.style.display = "block";
+  renderHome();
+
+  history.replaceState(
+    { dharmaJnana: true, path: [] },
+    "",
+    location.href
+  );
 }
 
 
@@ -868,7 +878,9 @@ function renderHome() {
 
 function showCategories() {
   closeMenu();
-  goHome();
+  currentPath = [];
+  hero.style.display = "none";
+  renderHome();
 }
 function openItem(item) {
   currentPath.push(item);
