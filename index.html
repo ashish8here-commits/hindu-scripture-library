@@ -739,7 +739,86 @@ footer strong {
 </head>
 
 <body>
+<svg id="goldEmbroideryFrame"
+     viewBox="0 0 1000 1000"
+     preserveAspectRatio="none"
+     xmlns="http://www.w3.org/2000/svg">
 
+  <defs>
+    <g id="goldLeaf">
+      <path class="leaf"
+        d="M0 0 Q-17 -17 -30 0 Q-15 17 0 0Z"/>
+    </g>
+
+    <g id="goldFlower">
+      <circle class="flower" cx="0" cy="-12" r="7"/>
+      <circle class="flower" cx="12" cy="0" r="7"/>
+      <circle class="flower" cx="0" cy="12" r="7"/>
+      <circle class="flower" cx="-12" cy="0" r="7"/>
+      <circle fill="#8c2929" cx="0" cy="0" r="5"/>
+    </g>
+  </defs>
+
+  <!-- Outer double frame -->
+  <rect class="frame-line" x="8" y="8"
+        width="984" height="984"/>
+  <rect class="frame-line" x="17" y="17"
+        width="966" height="966"/>
+
+  <!-- Floral vines: top -->
+  <path class="vine"
+    d="M65 35 Q110 5 155 35 T245 35 T335 35
+       T425 35 T515 35 T605 35 T695 35
+       T785 35 T875 35 T935 35"/>
+
+  <!-- Floral vines: bottom -->
+  <path class="vine"
+    d="M65 965 Q110 935 155 965 T245 965 T335 965
+       T425 965 T515 965 T605 965 T695 965
+       T785 965 T875 965 T935 965"/>
+
+  <!-- Floral vines: left -->
+  <path class="vine"
+    d="M35 65 Q5 110 35 155 T35 245 T35 335
+       T35 425 T35 515 T35 605 T35 695
+       T35 785 T35 875 T35 935"/>
+
+  <!-- Floral vines: right -->
+  <path class="vine"
+    d="M965 65 Q935 110 965 155 T965 245 T965 335
+       T965 425 T965 515 T965 605 T965 695
+       T965 785 T965 875 T965 935"/>
+
+  <!-- Repeating leaves -->
+  <g>
+    <use href="#goldLeaf" transform="translate(120 22) rotate(30)"/>
+    <use href="#goldLeaf" transform="translate(210 22) rotate(210)"/>
+    <use href="#goldLeaf" transform="translate(300 22) rotate(30)"/>
+    <use href="#goldLeaf" transform="translate(390 22) rotate(210)"/>
+    <use href="#goldLeaf" transform="translate(480 22) rotate(30)"/>
+    <use href="#goldLeaf" transform="translate(570 22) rotate(210)"/>
+    <use href="#goldLeaf" transform="translate(660 22) rotate(30)"/>
+    <use href="#goldLeaf" transform="translate(750 22) rotate(210)"/>
+    <use href="#goldLeaf" transform="translate(840 22) rotate(30)"/>
+
+    <use href="#goldLeaf" transform="translate(120 978) rotate(210)"/>
+    <use href="#goldLeaf" transform="translate(210 978) rotate(30)"/>
+    <use href="#goldLeaf" transform="translate(300 978) rotate(210)"/>
+    <use href="#goldLeaf" transform="translate(390 978) rotate(30)"/>
+    <use href="#goldLeaf" transform="translate(480 978) rotate(210)"/>
+    <use href="#goldLeaf" transform="translate(570 978) rotate(30)"/>
+    <use href="#goldLeaf" transform="translate(660 978) rotate(210)"/>
+    <use href="#goldLeaf" transform="translate(750 978) rotate(30)"/>
+    <use href="#goldLeaf" transform="translate(840 978) rotate(210)"/>
+  </g>
+
+  <!-- Corner flowers -->
+  <use href="#goldFlower" transform="translate(35 35) scale(1.5)"/>
+  <use href="#goldFlower" transform="translate(965 35) scale(1.5)"/>
+  <use href="#goldFlower" transform="translate(35 965) scale(1.5)"/>
+  <use href="#goldFlower" transform="translate(965 965) scale(1.5)"/>
+
+</svg>
 <header>
   <div class="header-inner">
     <div class="brand" id="brandHome">
