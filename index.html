@@ -823,16 +823,25 @@ function renderHome() {
   }
 
   musicButton.addEventListener("click", async () => {
-    try {
-      if (!tanpuraPlaying) {
-        await tanpura.play();
-        tanpuraPlaying = true;
-        musicButton.textContent = "✧ Sacred Atmosphere Awakened ✧";
-      }
-    } catch (error) {
-      console.error("Tanpura playback failed:", error);
+  try {
+    if (tanpura.paused) {
+      await tanpura.play();
+      musicButton.textContent = "✧ Sacred Atmosphere Awakened ✧";
+      musicButton.style.background =
+        "linear-gradient(135deg,#8a3548,#57202e)";
+    } else {
+      tanpura.pause();
+      musicButton.textContent = "✧ Enter the Sacred Atmosphere ✧";
+      musicButton.style.background =
+        "linear-gradient(135deg,#6b2638,#421522)";
     }
-  });
+
+    tanpuraPlaying = !tanpura.paused;
+
+  } catch (error) {
+    console.error("Tanpura playback failed:", error);
+  }
+});
 
   main.querySelectorAll("[data-cat]").forEach(btn => {
     btn.addEventListener("click", () => {
