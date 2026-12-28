@@ -755,12 +755,25 @@ function goHome() {
   renderHome();
 }
 
+
 function renderHome() {
   main.innerHTML = `
+    <audio
+      id="tanpuraBackground"
+      loop
+      preload="none"
+    >
+      <source
+        src="./ethnicsoundscapes-indian-tanpura-313494.mp3"
+        type="audio/mpeg"
+      >
+    </audio>
+
     <div class="section-heading">
       <h2>Explore the Scriptures</h2>
       <p>Explore the great textual traditions of India.</p>
     </div>
+
     <div class="category-grid">
       ${catalogue.map((item, i) => `
         <button class="category-card" data-cat="${i}">
@@ -770,19 +783,33 @@ function renderHome() {
         </button>
       `).join("")}
     </div>
+
     <div style="height:50px"></div>
+
     <div class="section-heading">
       <h2>Explore Knowledge Traditions</h2>
       <p>Discover texts, philosophy and ancient wisdom.</p>
     </div>
+
     <div class="about-content">
       DharmaJnana is a growing digital library dedicated to the
       preservation, study and exploration of India's textual heritage.
     </div>
   `;
 
+  const tanpura = document.getElementById("tanpuraBackground");
+
+  // Start background music after the visitor's first interaction.
+  main.addEventListener("pointerdown", () => {
+    tanpura.play().catch(error => {
+      console.log("Tanpura playback could not start:", error);
+    });
+  }, { once: true });
+
   main.querySelectorAll("[data-cat]").forEach(btn => {
-    btn.addEventListener("click", () => openItem(catalogue[Number(btn.dataset.cat)]));
+    btn.addEventListener("click", () => {
+      openItem(catalogue[Number(btn.dataset.cat)]);
+    });
   });
 }
 
@@ -1586,25 +1613,5 @@ nav.querySelectorAll("[data-nav]").forEach(btn => {
 await loadDatabase();
 renderHome();
 </script>
-  <!-- DharmaJnana Tanpura Background Music -->
-<div style="
-  position:fixed;
-  bottom:12px;
-  right:12px;
-  z-index:9999;
-  background:#fffaf0;
-  padding:10px;
-  border:1px solid #c5a45b;
-  border-radius:10px;
-  box-shadow:0 2px 10px #0002;
-">
-  <div style="font-size:13px;color:#6b2638;margin-bottom:5px;">
-    Tanpura Music
-  </div>
-
-  <audio controls loop preload="none" style="width:250px;max-width:75vw;">
-    <source src="./ethnicsoundscapes-indian-tanpura-313494.mp3" type="audio/mpeg">
-  </audio>
-</div>
 </body>
 </html>
