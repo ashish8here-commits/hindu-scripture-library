@@ -690,6 +690,35 @@ footer strong {
   padding: 16px 10px;
   letter-spacing: 0.2px;
 }
+  body {
+  border: 5px double #b58a38;
+  outline: 1px solid #e5d2a5;
+  outline-offset: -10px;
+  box-sizing: border-box;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 7px;
+  border: 1px solid rgba(181, 138, 56, 0.65);
+  pointer-events: none;
+  z-index: 999999;
+}
+
+body::after {
+  content: "❧";
+  position: fixed;
+  top: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #b58a38;
+  background: #fffefa;
+  padding: 0 12px;
+  font-size: 19px;
+  z-index: 1000000;
+  pointer-events: none;
+}
 </style>
 
 
