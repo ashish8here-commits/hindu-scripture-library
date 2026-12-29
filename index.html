@@ -2031,6 +2031,7 @@ async function renderSection(item) {
   `;
 
   bindBreadcrumbs();
+  const sectionStatus = main.querySelector(".status");
 
   try {
     // Fetch large sections in pages to avoid Supabase response timeouts.
@@ -2039,9 +2040,8 @@ async function renderSection(item) {
     let verseOffset = 0;
 
     while (true) {
-      const loadingStatus = main.querySelector(".status");
-      if (loadingStatus) {
-        loadingStatus.textContent = "Fetching Sanskrit mantras...";
+      if (sectionStatus && sectionStatus.isConnected) {
+        sectionStatus.textContent = "Fetching Sanskrit mantras...";
       }
 
       const { data: versePage, error: verseError } =
@@ -2086,9 +2086,8 @@ async function renderSection(item) {
     const idBatchSize = 200;
     for (let i = 0; i < verseIds.length; i += idBatchSize) {
       const idBatch = verseIds.slice(i, i + idBatchSize);
-      const loadingStatus = main.querySelector(".status");
-      if (loadingStatus) {
-        loadingStatus.textContent = "Fetching Hindi and English translations...";
+      if (sectionStatus && sectionStatus.isConnected) {
+        sectionStatus.textContent = "Fetching Hindi and English translations...";
       }
 
       const { data: translationRows, error: translationError } =
@@ -2222,15 +2221,10 @@ async function renderSection(item) {
   } catch (err) {
     console.error("Section loading error:", err);
 
-    if (currentPath[currentPath.length - 1]?.sectionId === section.id) {
-      main.innerHTML = `
-        ${renderBreadcrumb()}
-        <div class="empty-state">
-          <h3>Unable to load this section</h3>
-          <p>${escapeHTML(err.message)}</p>
-        </div>
-      `;
-      bindBreadcrumbs();
+    // Update the original loading element directly so a navigation-state
+    // mismatch cannot hide the actual request error.
+    if (sectionStatus && sectionStatus.isConnected) {
+      sectionStatus.textContent = "Unable to load this section: " + err.message;
     }
   }
 }
