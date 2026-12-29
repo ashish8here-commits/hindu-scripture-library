@@ -1155,6 +1155,7 @@ async function loadDatabase() {
         let query = supabase
           .from(table)
           .select("*")
+          .order("id", { ascending: true })
           .range(from, from + pageSize - 1);
 
         for (const filter of filters) {
