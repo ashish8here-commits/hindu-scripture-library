@@ -1909,6 +1909,27 @@ function renderPuranaLanguage(item) {
   });
 }
 
+function getUniqueLanguageTranslations(rows, languageNames) {
+  const seen = new Set();
+
+  return (rows || []).filter(row => {
+    const language = String(row.language || "").trim().toLowerCase();
+    const translation = String(row.translation || "").trim();
+
+    if (!languageNames.includes(language) || !translation) return false;
+
+    const key = translation
+      .normalize("NFKC")
+      .replace(/\\s+/g, " ")
+      .trim()
+      .toLowerCase();
+
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
 function getPuranaLanguageForSection(section) {
   const labels = {
     sa: ["sanskrit text", "sanskrit"],
@@ -2051,12 +2072,12 @@ async function renderSection(item) {
       const verseTranslations =
         translationsByVerse.get(verse.id) || [];
 
-      const hindi = verseTranslations.filter(t =>
-        ["hi", "hindi"].includes((t.language || "").toLowerCase())
+      const hindi = getUniqueLanguageTranslations(
+        verseTranslations, ["hi", "hindi"]
       );
 
-      const english = verseTranslations.filter(t =>
-        ["en", "english"].includes((t.language || "").toLowerCase())
+      const english = getUniqueLanguageTranslations(
+        verseTranslations, ["en", "english"]
       );
 
       if (puranaLanguage === "sa") {
@@ -2073,11 +2094,13 @@ async function renderSection(item) {
         return `
           <article class="verse-card">
             <div class="verse-number">VERSE ${escapeHTML(verse.verse_number)}</div>
-            ${selectedTranslations.map(translation => `
-              <div class="verse-detail" style="border:0;padding:0;margin:0">
-                <p>${escapeHTML(translation.translation)}</p>
-              </div>
-            `).join("")}
+            ${selectedTranslations.length
+              ? selectedTranslations.map(translation => `
+                  <div class="verse-detail" style="border:0;padding:0;margin:0">
+                    <p>${escapeHTML(String(translation.translation).trim())}</p>
+                  </div>
+                `).join("")
+              : `<p class="status">Translation not available for this verse.</p>`}
           </article>
         `;
       }
