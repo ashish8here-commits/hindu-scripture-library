@@ -1460,9 +1460,11 @@ if (
     if (scripture.name === "Mahabharata" || item.name.toLowerCase().includes("parva")) {
       const parvaAliases = {
   "vanaparva": "vanaaranyakaparva",
-  "shalyaparba": "shalyaparva",
-  "anushasanparva": "anusasanaparva",
-  "ashramashikaparva": "ashramavasikaparva"
+  "bhismaparva": "bhismaparva",
+  "shalyaparba": "salyaparva",
+  "anushasanparva": "anusas anaparva".replace(/ /g, ""),
+  "ashramashikaparva": "asramavasikaparva",
+  "ashvamedhikaparva": "asvamedhikaparva"
 };
 
 const itemName = normalize(item.name);
