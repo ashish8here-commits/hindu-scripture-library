@@ -1960,6 +1960,24 @@ function getPuranaLanguageForSection(section) {
   return null;
 }
 
+async function fetchSectionQueryWithTimeout(query, label) {
+  let timeoutId;
+
+  try {
+    return await Promise.race([
+      query,
+      new Promise((_, reject) => {
+        timeoutId = setTimeout(
+          () => reject(new Error(label + " request timed out after 15 seconds.")),
+          15000
+        );
+      })
+    ]);
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+
 async function renderSection(item) {
   const section = db.sections.find(s => s.id === item.sectionId);
 
@@ -2021,13 +2039,22 @@ async function renderSection(item) {
     let verseOffset = 0;
 
     while (true) {
-      const { data: versePage, error: verseError } = await supabase
-        .from("verses")
-        .select("*")
-        .eq("section_id", section.id)
-        .eq("status", "published")
-        .order("verse_number", { ascending: true })
-        .range(verseOffset, verseOffset + pageSize - 1);
+      const loadingStatus = main.querySelector(".status");
+      if (loadingStatus) {
+        loadingStatus.textContent = "Fetching Sanskrit mantras...";
+      }
+
+      const { data: versePage, error: verseError } =
+        await fetchSectionQueryWithTimeout(
+          supabase
+            .from("verses")
+            .select("*")
+            .eq("section_id", section.id)
+            .eq("status", "published")
+            .order("verse_number", { ascending: true })
+            .range(verseOffset, verseOffset + pageSize - 1),
+          "Sanskrit mantras"
+        );
 
       if (verseError) throw verseError;
       if (!versePage || versePage.length === 0) break;
@@ -2059,11 +2086,19 @@ async function renderSection(item) {
     const idBatchSize = 200;
     for (let i = 0; i < verseIds.length; i += idBatchSize) {
       const idBatch = verseIds.slice(i, i + idBatchSize);
+      const loadingStatus = main.querySelector(".status");
+      if (loadingStatus) {
+        loadingStatus.textContent = "Fetching Hindi and English translations...";
+      }
+
       const { data: translationRows, error: translationError } =
-        await supabase
-          .from("translations")
-          .select("*")
-          .in("verse_id", idBatch);
+        await fetchSectionQueryWithTimeout(
+          supabase
+            .from("translations")
+            .select("*")
+            .in("verse_id", idBatch),
+          "Hindi and English translations"
+        );
 
       if (translationError) throw translationError;
       translations.push(...(translationRows || []));
