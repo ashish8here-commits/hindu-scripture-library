@@ -1416,7 +1416,8 @@ renderMusicControl();
         name: "Isha Upanishad",
         type: "section",
         sectionId: ishaSection.id,
-        scriptureId: scripture.id
+        scriptureId: scripture.id,
+        allowUntrackedSection: true
       });
     }
   }
@@ -1819,10 +1820,6 @@ function renderPuranaLanguage(item) {
   }
 
   if (!root) {
-    if (sectionStatus && sectionStatus.isConnected) {
-      sectionStatus.textContent = "Mantra cards built. Displaying them...";
-    }
-
     main.innerHTML = `
       ${renderBreadcrumb()}
       <div class="browse-title">
@@ -2105,24 +2102,21 @@ async function renderSection(item) {
 
       if (translationError) throw translationError;
       translations.push(...(translationRows || []));
-      if (sectionStatus && sectionStatus.isConnected) {
-        sectionStatus.textContent =
-          "Translation request completed. Received " +
-          (translationRows || []).length + " rows. Preparing mantras...";
-      }
     }
 
     // Do not display results if the user has navigated elsewhere.
-    if (currentPath[currentPath.length - 1]?.sectionId !== section.id) {
+    const activeItem = currentPath[currentPath.length - 1];
+    const isActiveIshaRoute =
+      item.allowUntrackedSection === true &&
+      activeItem?.name === item.name &&
+      activeItem?.type !== "section" &&
+      item.scriptureId === section.scripture_id;
+
+    if (activeItem?.sectionId !== section.id && !isActiveIshaRoute) {
       return;
     }
 
     const translationsByVerse = new Map();
-
-    if (sectionStatus && sectionStatus.isConnected) {
-      sectionStatus.textContent =
-        "Organising " + translations.length + " translation rows...";
-    }
 
     (translations || []).forEach(t => {
       if (!translationsByVerse.has(t.verse_id)) {
@@ -2139,11 +2133,6 @@ async function renderSection(item) {
       (currentScripture && isPuranaScripture(currentScripture)
         ? getPuranaLanguageForSection(section)
         : null);
-
-    if (sectionStatus && sectionStatus.isConnected) {
-      sectionStatus.textContent =
-        "Building " + verses.length + " mantra cards...";
-    }
 
     const cards = verses.map(verse => {
       const verseTranslations =
