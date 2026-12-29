@@ -1449,15 +1449,41 @@ if (
   }
 
   // Existing section lookup for other collections.
-  if (!children.length && !dbSections.length && scripture) {
-    dbSections = db.sections.filter(s =>
-      s.scripture_id === scripture.id &&
-      (
-        (s.title || "").toLowerCase().includes(item.name.toLowerCase()) ||
-        item.name.toLowerCase().includes((s.title || "").toLowerCase())
-      )
-    );
-  }
+    if (!children.length && !dbSections.length && scripture) {
+    const normalize = value =>
+      (value || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, "");
+
+    if (scripture.name === "Mahabharata" || item.name.toLowerCase().includes("parva")) {
+      const selectedParva = db.sections.find(s =>
+        s.scripture_id === scripture.id &&
+        (s.section_type || "").toLowerCase() === "parva" &&
+        normalize(s.title) === normalize(item.name)
+      );
+
+      if (selectedParva) {
+        dbSections = db.sections
+          .filter(s =>
+            s.parent_section_id === selectedParva.id &&
+            (s.section_type || "").toLowerCase() === "adhyaya"
+          )
+          .sort((a, b) =>
+            Number(a.section_number) - Number(b.section_number)
+          );
+      }
+    } else {
+      dbSections = db.sections.filter(s =>
+        s.scripture_id === scripture.id &&
+        (
+          (s.title || "").toLowerCase().includes(item.name.toLowerCase()) ||
+          item.name.toLowerCase().includes((s.title || "").toLowerCase())
+        )
+      );
+    }
+    }
 
   let listHtml = "";
 
