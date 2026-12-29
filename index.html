@@ -1458,11 +1458,21 @@ if (
         .replace(/[^a-z0-9]/g, "");
 
     if (scripture.name === "Mahabharata" || item.name.toLowerCase().includes("parva")) {
-      const selectedParva = db.sections.find(s =>
-        s.scripture_id === scripture.id &&
-        (s.section_type || "").toLowerCase() === "parva" &&
-        normalize(s.title) === normalize(item.name)
-      );
+      const parvaAliases = {
+  "vanaparva": "vanaaranyakaparva",
+  "shalyaparba": "shalyaparva",
+  "anushasanparva": "anusasanaparva",
+  "ashramashikaparva": "ashramavasikaparva"
+};
+
+const itemName = normalize(item.name);
+const targetName = parvaAliases[itemName] || itemName;
+
+const selectedParva = db.sections.find(s =>
+  s.scripture_id === scripture.id &&
+  (s.section_type || "").toLowerCase() === "parva" &&
+  normalize(s.title) === targetName
+);
 
       if (selectedParva) {
         dbSections = db.sections
