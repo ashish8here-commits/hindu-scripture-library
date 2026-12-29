@@ -1990,14 +1990,27 @@ async function renderSection(item) {
   bindBreadcrumbs();
 
   try {
-    const { data: verses, error: verseError } = await supabase
-      .from("verses")
-      .select("*")
-      .eq("section_id", section.id)
-      .eq("status", "published")
-      .order("verse_number", { ascending: true });
+    // Fetch large sections in pages to avoid Supabase response timeouts.
+    const verses = [];
+    const pageSize = 500;
+    let verseOffset = 0;
 
-    if (verseError) throw verseError;
+    while (true) {
+      const { data: versePage, error: verseError } = await supabase
+        .from("verses")
+        .select("*")
+        .eq("section_id", section.id)
+        .eq("status", "published")
+        .order("verse_number", { ascending: true })
+        .range(verseOffset, verseOffset + pageSize - 1);
+
+      if (verseError) throw verseError;
+      if (!versePage || versePage.length === 0) break;
+
+      verses.push(...versePage);
+      if (versePage.length < pageSize) break;
+      verseOffset += pageSize;
+    }
 
     if (!verses || !verses.length) {
       if (currentPath[currentPath.length - 1]?.sectionId === section.id) {
@@ -2015,14 +2028,21 @@ async function renderSection(item) {
     );
 
     const verseIds = verses.map(v => v.id);
+    const translations = [];
 
-    const { data: translations, error: translationError } =
-      await supabase
-        .from("translations")
-        .select("*")
-        .in("verse_id", verseIds);
+    // Keep each IN filter small; very large URL parameters can fail or time out.
+    const idBatchSize = 200;
+    for (let i = 0; i < verseIds.length; i += idBatchSize) {
+      const idBatch = verseIds.slice(i, i + idBatchSize);
+      const { data: translationRows, error: translationError } =
+        await supabase
+          .from("translations")
+          .select("*")
+          .in("verse_id", idBatch);
 
-    if (translationError) throw translationError;
+      if (translationError) throw translationError;
+      translations.push(...(translationRows || []));
+    }
 
     // Do not display results if the user has navigated elsewhere.
     if (currentPath[currentPath.length - 1]?.sectionId !== section.id) {
