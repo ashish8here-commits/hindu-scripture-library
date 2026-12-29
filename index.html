@@ -1808,56 +1808,23 @@ function renderPuranaLanguage(item) {
     .filter(section => section.parent_section_id === root.id)
     .sort((a, b) => Number(a.section_number) - Number(b.section_number));
 
-  // The Bhagavata Purana may store Mahatmya as a separate section
-  // alongside the Skandha hierarchy. Include that section in navigation.
-  const scripture = db.scriptures.find(s => s.id === item.scriptureId);
-  const scriptureIdentity =
-    `${scripture?.title || ""} ${scripture?.slug || ""}`.toLowerCase();
-  if (scriptureIdentity.includes("bhagavata")) {
-    const isInsideRoot = candidate => {
-      let current = candidate;
-      let safety = 0;
-      while (current && safety++ < 25) {
-        if (current.id === root.id) return true;
-        current = current.parent_section_id
-          ? db.sections.find(s => s.id === current.parent_section_id)
-          : null;
-      }
-      return false;
-    };
+  // Do not show empty Mahatmya placeholder sections as duplicate divisions.
+  divisions = divisions.filter(section => {
+    const label = `${section.title || ""} ${section.section_type || ""}`.toLowerCase();
+    if (!label.includes("mahatmya")) return true;
+    return db.sections.some(child => child.parent_section_id === section.id);
+  });
 
-    const hasMahatmyaAncestor = candidate => {
-      let current = candidate.parent_section_id
-        ? db.sections.find(s => s.id === candidate.parent_section_id)
-        : null;
-      let safety = 0;
-      while (current && safety++ < 25) {
-        const label = `${current.title || ""} ${current.section_type || ""}`.toLowerCase();
-        if (label.includes("mahatmya")) return true;
-        current = current.parent_section_id
-          ? db.sections.find(s => s.id === current.parent_section_id)
-          : null;
-      }
-      return false;
-    };
-
-    const mahatmyaSections = db.sections.filter(section => {
-      if (section.scripture_id !== item.scriptureId) return false;
-      const label = `${section.title || ""} ${section.section_type || ""}`.toLowerCase();
-      return label.includes("mahatmya") &&
-        !isInsideRoot(section) &&
-        !hasMahatmyaAncestor(section);
-    });
-
-    divisions = [...divisions, ...mahatmyaSections].sort((a, b) =>
-      Number(a.section_number ?? 0) - Number(b.section_number ?? 0)
-    );
-  }
 
   // Hindi translations are attached to the Sanskrit verse records.
   // If the Hindi language root has no separate division tree, reuse the
   // existing Sanskrit Skandha/chapter hierarchy without duplicating data.
-  if (!divisions.length && item.language !== "sa") {
+  const hasOnlyMahatmyaPlaceholders = divisions.length > 0 &&
+    divisions.every(section =>
+      `${section.title || ""} ${section.section_type || ""}`.toLowerCase().includes("mahatmya")
+    );
+
+  if ((!divisions.length || hasOnlyMahatmyaPlaceholders) && item.language !== "sa") {
     const sanskritRoot = getPuranaLanguageRoot(item.scriptureId, "sa");
     if (sanskritRoot) {
       const sanskritDivisions = db.sections
