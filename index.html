@@ -1781,7 +1781,13 @@ function getPuranaLanguageRoot(scriptureId, languageCode) {
 }
 
 function renderPuranaLanguage(item) {
-  const root = getPuranaLanguageRoot(item.scriptureId, item.language);
+  let root = getPuranaLanguageRoot(item.scriptureId, item.language);
+
+  // Hindi/English translations may share the Sanskrit division hierarchy
+  // without having a separate language-root record.
+  if (!root && item.language !== "sa") {
+    root = getPuranaLanguageRoot(item.scriptureId, "sa");
+  }
 
   if (!root) {
     main.innerHTML = `
