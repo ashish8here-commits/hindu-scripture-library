@@ -1726,6 +1726,10 @@ const puranaLanguages = [
 ];
 
 function renderPuranaLanguages(item, scripture) {
+  const availableLanguages = scripture.slug === "bhagavata-purana"
+    ? puranaLanguages.filter(language => language.code !== "hi")
+    : puranaLanguages;
+
   main.innerHTML = `
     ${renderBreadcrumb()}
     <div class="browse-title">
@@ -1733,7 +1737,7 @@ function renderPuranaLanguages(item, scripture) {
       <p>Select the language section.</p>
     </div>
     <div class="item-list">
-      ${puranaLanguages.map((language, index) => `
+      ${availableLanguages.map((language, index) => `
         <button class="item-card" data-purana-language="${index}">
           <span>
             <strong>${escapeHTML(language.name)}</strong>
@@ -1748,7 +1752,7 @@ function renderPuranaLanguages(item, scripture) {
   bindBreadcrumbs();
   main.querySelectorAll("[data-purana-language]").forEach(button => {
     button.addEventListener("click", () => {
-      const language = puranaLanguages[Number(button.dataset.puranaLanguage)];
+      const language = availableLanguages[Number(button.dataset.puranaLanguage)];
       openItem({
         name: language.name,
         type: "purana-language",
@@ -1835,6 +1839,14 @@ function renderPuranaLanguage(item) {
         root = sanskritRoot;
       }
     }
+  }
+
+  const scripture = db.scriptures.find(candidate => candidate.id === item.scriptureId);
+  if (scripture?.slug === "bhagavata-purana") {
+    divisions = divisions.filter(section => {
+      const label = `${section.title || ""} ${section.section_type || ""}`.toLowerCase();
+      return !label.includes("mahatmya");
+    });
   }
 
   main.innerHTML = `
