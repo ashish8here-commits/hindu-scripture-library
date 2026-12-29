@@ -1798,9 +1798,25 @@ function renderPuranaLanguage(item) {
     return;
   }
 
-  const divisions = db.sections
+  let divisions = db.sections
     .filter(section => section.parent_section_id === root.id)
     .sort((a, b) => Number(a.section_number) - Number(b.section_number));
+
+  // Hindi translations are attached to the Sanskrit verse records.
+  // If the Hindi language root has no separate division tree, reuse the
+  // existing Sanskrit Skandha/chapter hierarchy without duplicating data.
+  if (!divisions.length && item.language !== "sa") {
+    const sanskritRoot = getPuranaLanguageRoot(item.scriptureId, "sa");
+    if (sanskritRoot) {
+      const sanskritDivisions = db.sections
+        .filter(section => section.parent_section_id === sanskritRoot.id)
+        .sort((a, b) => Number(a.section_number) - Number(b.section_number));
+      if (sanskritDivisions.length) {
+        divisions = sanskritDivisions;
+        root = sanskritRoot;
+      }
+    }
+  }
 
   main.innerHTML = `
     ${renderBreadcrumb()}
@@ -1834,7 +1850,9 @@ function renderPuranaLanguage(item) {
     button.addEventListener("click", () => openItem({
       name: section.title || "Section " + section.section_number,
       type: "section",
-      sectionId: section.id
+      sectionId: section.id,
+      language: item.language,
+      scriptureId: item.scriptureId
     }));
   });
 }
@@ -1869,6 +1887,44 @@ async function renderSection(item) {
   const section = db.sections.find(s => s.id === item.sectionId);
 
   if (!section) return showEmpty(item.name);
+
+  const childSections = db.sections
+    .filter(child => child.parent_section_id === section.id)
+    .sort((a, b) => Number(a.section_number) - Number(b.section_number));
+
+  // Skandhas and other parent sections contain chapter sections, not verses.
+  if (childSections.length) {
+    main.innerHTML = `
+      ${renderBreadcrumb()}
+      <div class="browse-title">
+        <h1>${escapeHTML(item.name)}</h1>
+        <p>${escapeHTML(section.section_type || "Scripture section")} · Browse chapters.</p>
+      </div>
+      <div class="item-list">
+        ${childSections.map((child, index) => `
+          <button class="item-card" data-child-section="${index}">
+            <span>
+              <strong>${escapeHTML(child.title || "Section " + child.section_number)}</strong>
+              <small>${escapeHTML(child.section_type || "Chapter")} ${escapeHTML(child.section_number || "")}</small>
+            </span>
+            <span class="item-arrow">›</span>
+          </button>
+        `).join("")}
+      </div>
+    `;
+    bindBreadcrumbs();
+    main.querySelectorAll("[data-child-section]").forEach(button => {
+      const child = childSections[Number(button.dataset.childSection)];
+      button.addEventListener("click", () => openItem({
+        name: child.title || "Section " + child.section_number,
+        type: "section",
+        sectionId: child.id,
+        language: item.language,
+        scriptureId: item.scriptureId
+      }));
+    });
+    return;
+  }
 
   main.innerHTML = `
     ${renderBreadcrumb()}
@@ -1934,9 +1990,10 @@ async function renderSection(item) {
     const currentScripture = db.scriptures.find(
       scripture => scripture.id === section.scripture_id
     );
-    const puranaLanguage = currentScripture && isPuranaScripture(currentScripture)
-      ? getPuranaLanguageForSection(section)
-      : null;
+    const puranaLanguage = item.language ||
+      (currentScripture && isPuranaScripture(currentScripture)
+        ? getPuranaLanguageForSection(section)
+        : null);
 
     const cards = verses.map(verse => {
       const verseTranslations =
