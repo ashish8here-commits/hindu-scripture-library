@@ -2104,6 +2104,10 @@ async function renderSection(item) {
       translations.push(...(translationRows || []));
     }
 
+    if (sectionStatus && sectionStatus.isConnected) {
+      sectionStatus.textContent = "Fetched " + verses.length + " verses and " + translations.length + " translations. Checking navigation state...";
+    }
+
     // Do not display results if the user has navigated elsewhere.
     const activeItem = currentPath[currentPath.length - 1];
     const isActiveIshaRoute =
@@ -2113,7 +2117,14 @@ async function renderSection(item) {
       item.scriptureId === section.scripture_id;
 
     if (activeItem?.sectionId !== section.id && !isActiveIshaRoute) {
+      if (sectionStatus && sectionStatus.isConnected) {
+        sectionStatus.textContent = "Stopped by navigation guard. Active item: " + (activeItem?.name || "none") + "; section ID match: " + (activeItem?.sectionId === section.id) + "; Isha route: " + isActiveIshaRoute;
+      }
       return;
+    }
+
+    if (sectionStatus && sectionStatus.isConnected) {
+      sectionStatus.textContent = "Navigation check passed. Organising translations...";
     }
 
     const translationsByVerse = new Map();
@@ -2133,6 +2144,10 @@ async function renderSection(item) {
       (currentScripture && isPuranaScripture(currentScripture)
         ? getPuranaLanguageForSection(section)
         : null);
+
+    if (sectionStatus && sectionStatus.isConnected) {
+      sectionStatus.textContent = "Translations organised. Building " + verses.length + " mantra cards...";
+    }
 
     const cards = verses.map(verse => {
       const verseTranslations =
@@ -2214,6 +2229,10 @@ async function renderSection(item) {
         </article>
       `;
     }).join("");
+
+    if (sectionStatus && sectionStatus.isConnected) {
+      sectionStatus.textContent = "Built " + verses.length + " mantra cards. Displaying...";
+    }
 
     main.innerHTML = `
       ${renderBreadcrumb()}
