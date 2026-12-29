@@ -1473,7 +1473,10 @@ const targetName = parvaAliases[itemName] || itemName;
 const selectedParva = db.sections.find(s =>
   s.scripture_id === scripture.id &&
   (s.section_type || "").toLowerCase() === "parva" &&
-  normalize(s.title) === targetName
+  (
+    normalize(s.title) === targetName ||
+    normalize(s.title).replace("parva", "") === itemName.replace("parva", "")
+  )
 );
 
       if (selectedParva) {
