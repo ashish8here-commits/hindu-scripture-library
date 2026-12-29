@@ -1457,7 +1457,10 @@ if (
         .toLowerCase()
         .replace(/[^a-z0-9]/g, "");
 
-    if (scripture.name === "Mahabharata" || item.name.toLowerCase().includes("parva")) {
+    if (
+  scripture.slug === "mahabharata" ||
+  item.name.toLowerCase().includes("parva")
+) {
       const parvaAliases = {
   "vanaparva": "vanaaranyakaparva",
   "bhismaparva": "bhismaparva",
