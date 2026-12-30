@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Login / Register | DharmaJnana</title>
+<style>
+:root{--gold:#b58a38;--red:#8c2929;--ink:#211d19;--muted:#716b62;--paper:#fffefa;--cream:#f7f4ec;--line:#e9e0cf}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,serif;min-height:100vh}
+header{background:var(--paper);border-bottom:1px solid var(--line);padding:15px 22px;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.brand{font-weight:bold;letter-spacing:1.5px;color:var(--red);text-decoration:none}.home{font:13px Arial,sans-serif;color:var(--red);text-decoration:none}
+main{max-width:520px;margin:55px auto;padding:0 18px}.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:26px;box-shadow:0 5px 22px #33220b0c}
+h1{margin:0 0 8px;color:var(--red);font-size:29px}.muted{color:var(--muted);font:13px/1.6 Arial,sans-serif}
+.tabs{display:flex;gap:8px;margin:22px 0 16px}.tabs button{flex:1;padding:11px;border:1px solid var(--line);border-radius:7px;background:var(--cream);color:var(--red);cursor:pointer}.tabs button.active{background:var(--red);color:white;border-color:var(--red)}
+label{display:block;margin:14px 0 6px;font:13px Arial,sans-serif;color:var(--muted)}input{width:100%;padding:12px;border:1px solid var(--line);border-radius:7px;font:15px Arial,sans-serif;background:#fffefa}
+.action{width:100%;margin-top:18px;padding:12px;border:0;border-radius:7px;background:var(--red);color:white;font:14px Arial,sans-serif;cursor:pointer}.action:disabled{opacity:.6;cursor:wait}
+#message{margin-top:14px;white-space:pre-wrap}.hidden{display:none!important}
+@media(max-width:560px){main{margin:28px auto}.panel{padding:20px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="../">DHARMAJNANA</a><a class="home" href="../">Back to website</a></header>
+<main><section class="panel">
+<h1 id="heading">Login</h1><p class="muted">Use one DharmaJnana account across the website.</p>
+<div id="accountTabs" class="tabs"><button id="loginTab" class="active" type="button">Login</button><button id="registerTab" type="button">Create Account</button></div>
+<div id="form">
+<label for="email">Email address</label><input id="email" type="email" autocomplete="email" required>
+<label for="password">Password</label><input id="password" type="password" autocomplete="current-password" minlength="8" required>
+<button class="action" id="submit" type="button">Login</button>
+</div>
+<div id="signedIn" class="hidden"><p class="muted">You are signed in as:</p><p id="userEmail"></p><button class="action" id="signOut" type="button">Logout</button></div>
+<p id="message" class="muted" role="status"></p>
+</section></main>
+<script type="module">
+import{createClient}from"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+const sb=createClient("https://kkwhudsghnyfwotyyjiy.supabase.co","sb_publishable_l_D_xbYG3qgO9oYWs7GhMA_MVwyrH42");
+const $=id=>document.getElementById(id);let mode="login";
+const params=new URLSearchParams(location.search);
+const requested=params.get("next")||"../";
+function safeNext(value){try{const u=new URL(value,location.href);if(u.origin!==location.origin)return "../";return u.href}catch{return "../"}}
+function displayName(email){const part=String(email||"").split("@")[0].replace(/[._+-]+/g," ").trim();return part?part.split(/\s+/).map(x=>x.charAt(0).toUpperCase()+x.slice(1)).join(" "):"Registered User"}
+function setMode(next){mode=next;$("heading").textContent=next==="login"?"Login":"Create your account";$("submit").textContent=next==="login"?"Login":"Create Account";$("loginTab").classList.toggle("active",next==="login");$("registerTab").classList.toggle("active",next==="register");$("password").autocomplete=next==="login"?"current-password":"new-password";$("message").textContent=""}
+$("loginTab").onclick=()=>setMode("login");$("registerTab").onclick=()=>setMode("register");
+async function refresh(){const{data:{session}}=await sb.auth.getSession();if(session){$("form").classList.add("hidden");$("accountTabs").classList.add("hidden");$("signedIn").classList.remove("hidden");$("heading").textContent="Registered User";$("userEmail").textContent=session.user.email||"Signed-in account";}else{$("form").classList.remove("hidden");$("accountTabs").classList.remove("hidden");$("signedIn").classList.add("hidden")}}
+$("submit").onclick=async()=>{const email=$("email").value.trim(),password=$("password").value;if(!email||!password){$("message").textContent="Enter your email address and password.";return}if(password.length<8){$("message").textContent="Password must contain at least 8 characters.";return}$("submit").disabled=true;let result;if(mode==="login"){result=await sb.auth.signInWithPassword({email,password});}else{result=await sb.auth.signUp({email,password,options:{data:{display_name:displayName(email)}}})}$("submit").disabled=false;if(result.error){$("message").textContent=result.error.message;return}if(mode==="register"&&!result.data.session){$("message").textContent="Your account has been created. Check your email to confirm registration, then return here to log in.";return}if(mode==="register"){$("message").textContent="Your Registered User account has been created."}await refresh();if(result.data.session)location.href=safeNext(requested)};
+$("signOut").onclick=async()=>{const{error}=await sb.auth.signOut();$("message").textContent=error?.message||"You have been logged out.";await refresh()};
+sb.auth.onAuthStateChange(()=>{void refresh()});await refresh();
+</script>
+</body></html>
