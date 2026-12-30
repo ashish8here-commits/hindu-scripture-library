@@ -2059,23 +2059,11 @@ async function renderSection(item) {
   const childSections = db.sections
     .filter(child => child.parent_section_id === section.id)
     .sort((a, b) => {
-      // Chāndogya section numbers may include non-numeric labels.
-      // Compare their numeric components so Khaṇḍa 10 follows Khaṇḍa 9.
+      // Chāndogya Upaniṣad: order each parent's immediate children
+      // by their stored sequence_number. Other scriptures retain their
+      // existing section_number ordering.
       if (section.scripture_id === "18c3fea2-94cf-49c8-9289-9b8156bb2317") {
-        const getParts = value =>
-          (String(value ?? "").match(/\d+/g) || []).map(Number);
-        const aParts = getParts(a.section_number ?? a.title);
-        const bParts = getParts(b.section_number ?? b.title);
-
-        for (let i = 0; i < Math.min(aParts.length, bParts.length); i++) {
-          if (aParts[i] !== bParts[i]) return aParts[i] - bParts[i];
-        }
-
-        if (aParts.length !== bParts.length) {
-          return aParts.length - bParts.length;
-        }
-
-        return String(a.title || "").localeCompare(String(b.title || ""));
+        return Number(a.sequence_number) - Number(b.sequence_number);
       }
 
       return Number(a.section_number) - Number(b.section_number);
