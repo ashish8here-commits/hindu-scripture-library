@@ -1426,6 +1426,29 @@ renderMusicControl();
     return renderPuranaLanguages(item, scripture);
   }
 
+  // Generic language navigation for scriptures with language-root sections
+  // (for example, Chāndogya Upaniṣad's Sanskrit and English branches).
+  if (scripture && !children.length) {
+    const languageRoots = db.sections
+      .filter(section =>
+        section.scripture_id === scripture.id &&
+        !section.parent_section_id &&
+        (section.section_type || "").toLowerCase() === "language"
+      )
+      .sort((a, b) => {
+        const order = { sanskrit: 0, hindi: 1, english: 2 };
+        const aName = (a.title || "").toLowerCase();
+        const bName = (b.title || "").toLowerCase();
+        const aKey = Object.keys(order).find(key => aName.includes(key));
+        const bKey = Object.keys(order).find(key => bName.includes(key));
+        return (order[aKey] ?? 99) - (order[bKey] ?? 99);
+      });
+
+    if (languageRoots.length) {
+      return renderScriptureLanguages(item, scripture, languageRoots);
+    }
+  }
+
   let dbSections = [];
 // Valmiki Ramayana: load Sargas inside each Kanda.
 const ramayanaKandas = {
@@ -1783,6 +1806,57 @@ function renderPuranaLanguages(item, scripture) {
         name: language.name,
         type: "purana-language",
         language: language.code,
+        scriptureId: scripture.id
+      });
+    });
+  });
+}
+
+function renderScriptureLanguages(item, scripture, languageRoots) {
+  const languageCodeFor = title => {
+    const value = (title || "").toLowerCase();
+    if (value.includes("sanskrit")) return "sa";
+    if (value.includes("hindi")) return "hi";
+    if (value.includes("english")) return "en";
+    return value;
+  };
+
+  const displayNameFor = title => {
+    const code = languageCodeFor(title);
+    if (code === "sa") return "Sanskrit Text";
+    if (code === "hi") return "Hindi Translation";
+    if (code === "en") return "English Translation";
+    return title;
+  };
+
+  main.innerHTML = `
+    ${renderBreadcrumb()}
+    <div class="browse-title">
+      <h1>${escapeHTML(item.name)}</h1>
+      <p>Select the language section.</p>
+    </div>
+    <div class="item-list">
+      ${languageRoots.map((root, index) => `
+        <button class="item-card" data-scripture-language="${index}">
+          <span>
+            <strong>${escapeHTML(displayNameFor(root.title))}</strong>
+            <small>Browse the original divisions and chapters</small>
+          </span>
+          <span class="item-arrow">›</span>
+        </button>
+      `).join("")}
+    </div>
+  `;
+
+  bindBreadcrumbs();
+  main.querySelectorAll("[data-scripture-language]").forEach(button => {
+    button.addEventListener("click", () => {
+      const root = languageRoots[Number(button.dataset.scriptureLanguage)];
+      openItem({
+        name: root.title,
+        type: "section",
+        sectionId: root.id,
+        language: languageCodeFor(root.title),
         scriptureId: scripture.id
       });
     });
