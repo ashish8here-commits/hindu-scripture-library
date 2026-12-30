@@ -109,7 +109,8 @@ nav {
   flex-wrap: wrap;
 }
 
-nav button {
+nav button,
+nav .account-nav {
   border: 0;
   background: transparent;
   padding: 10px 13px;
@@ -118,9 +119,13 @@ nav button {
   font-size: 14px;
   border-radius: 4px;
   transition: .2s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
 }
 
-nav button:hover {
+nav button:hover,
+nav .account-nav:hover {
   color: var(--red);
   background: #f8f1e4;
 }
@@ -934,6 +939,7 @@ footer strong {
       <button data-nav="scriptures">Scriptures</button>
       <button data-nav="about">About</button>
       <button data-nav="contact">Contact</button>
+      <a class="account-nav" href="./account/">Login</a>
     </nav>
   </div>
 </header>
