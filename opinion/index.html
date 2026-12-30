@@ -70,20 +70,6 @@ async function loadArticles(){
  filter.onchange=run;document.getElementById("yearFilter").onchange=run;document.getElementById("search").oninput=run;
  const q=new URLSearchParams(location.search);if(q.has("category"))filter.value=q.get("category");if(q.has("year"))document.getElementById("yearFilter").value=q.get("year");run();
 }
-async function loadArticles(){
- const {data,error}=await supabase.from("opinion_articles").select("id,title,slug,excerpt,category,cover_image_url,published_at,updated_at,status,view_count").in("status",["published","archived"]).order("published_at",{ascending:false});
- if(error){document.getElementById("latest").innerHTML='<div class="empty">The opinion archive is being prepared.</div>';return}
- const articles=data||[],published=articles.filter(a=>a.status==="published"),featured=[...published].sort((a,b)=>(b.view_count||0)-(a.view_count||0))[0];
- if(featured){document.getElementById("featuredSection").innerHTML='<div class="section-head"><h2>Featured Opinion</h2><small>Most read</small></div><article class="featured"><div class="featured-image">'+(featured.cover_image_url?'<img alt="" src="'+featured.cover_image_url+'" style="width:100%;height:100%;object-fit:cover">':'✦ ॐ ✦')+'</div><div class="featured-copy"><span class="eyebrow">Most read · '+esc(featured.category)+'</span><h3>'+esc(featured.title)+'</h3><div class="meta">'+date(featured.published_at)+'</div><p class="excerpt">'+esc(featured.excerpt||"")+'</p><a class="read-link" href="'+url(featured.slug)+'">Read opinion</a></div></article>'}
- const years=[...new Set(articles.map(a=>new Date(a.published_at).getFullYear()))].sort((a,b)=>b-a);
- years.forEach(y=>{document.getElementById("yearFilter").insertAdjacentHTML("beforeend",'<option>'+y+'</option>');document.getElementById("years").insertAdjacentHTML("beforeend",'<a class="year" href="?year='+y+'">'+y+'</a>')});
- render(published);
- const run=()=>render(published.filter(a=>(!filter.value||a.category===filter.value)&&(!document.getElementById("yearFilter").value||String(new Date(a.published_at).getFullYear())===document.getElementById("yearFilter").value)&&(!document.getElementById("search").value||[a.title,a.excerpt,a.category].join(" ").toLowerCase().includes(document.getElementById("search").value.toLowerCase()))));
- filter.onchange=run;document.getElementById("yearFilter").onchange=run;document.getElementById("search").oninput=run;
- cat.querySelectorAll(".category").forEach((card,index)=>card.addEventListener("click",event=>{event.preventDefault();filter.value=categories[index];document.getElementById("yearFilter").value="";document.getElementById("search").value="";run();document.getElementById("latest").scrollIntoView({behavior:"smooth",block:"start"})}));
- document.getElementById("years").querySelectorAll(".year").forEach(link=>link.addEventListener("click",event=>{event.preventDefault();filter.value="";document.getElementById("yearFilter").value=link.textContent.trim();document.getElementById("search").value="";run();document.getElementById("latest").scrollIntoView({behavior:"smooth",block:"start"})}));
- const q=new URLSearchParams(location.search);if(q.has("category"))filter.value=q.get("category");if(q.has("year"))document.getElementById("yearFilter").value=q.get("year");run();
-}
 function render(list){document.getElementById("latest").innerHTML=list.length?list.map(a=>'<a class="article-card" href="'+url(a.slug)+'"><span class="eyebrow">'+esc(a.category)+'</span><h3>'+esc(a.title)+'</h3><div class="meta">'+date(a.published_at)+'</div><p>'+esc(a.excerpt||"")+'</p></a>').join(""):'<div class="empty">No opinions match this search.</div>'}
 async function loadArticle(s){
  const el=document.getElementById("articlePage");
