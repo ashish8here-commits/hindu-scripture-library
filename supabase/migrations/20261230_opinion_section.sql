@@ -123,6 +123,32 @@ create policy "Signed-in readers post comments"
   on public.opinion_comments for insert to authenticated
   with check (user_id = (select auth.uid()) and status = 'pending');
 
+-- Non-admins may edit their own comment text, but cannot approve, hide,
+-- reassign, or otherwise change moderation status.
+create or replace function public.guard_opinion_comment_updates()
+returns trigger
+language plpgsql
+set search_path = ''
+as $
+begin
+  if not public.is_opinion_admin() then
+    if new.user_id <> old.user_id
+       or new.article_id <> old.article_id
+       or new.parent_id is distinct from old.parent_id
+       or new.status <> old.status then
+      raise exception 'Readers may only edit the text of their own comments';
+    end if;
+  end if;
+  new.updated_at := now();
+  return new;
+end;
+$;
+
+drop trigger if exists opinion_comment_update_guard on public.opinion_comments;
+create trigger opinion_comment_update_guard
+before update on public.opinion_comments
+for each row execute function public.guard_opinion_comment_updates();
+
 drop policy if exists "Readers edit own comments" on public.opinion_comments;
 create policy "Readers edit own comments"
   on public.opinion_comments for update to authenticated
