@@ -1,108 +1,83 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>My Account | DharmaJnana</title>
 <style>
 :root{--gold:#b58a38;--red:#8c2929;--ink:#211d19;--muted:#716b62;--paper:#fffefa;--cream:#f7f4ec;--line:#e9e0cf}
 *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,serif;min-height:100vh}
 header{background:var(--paper);border-bottom:1px solid var(--line);padding:15px 22px;display:flex;justify-content:space-between;align-items:center;gap:15px}
 .brand{font-weight:bold;letter-spacing:1.5px;color:var(--red);text-decoration:none}.home{font:13px Arial,sans-serif;color:var(--red);text-decoration:none}
-main{max-width:760px;margin:42px auto;padding:0 18px}.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:26px;margin-bottom:18px;box-shadow:0 5px 22px #33220b0c}
-h1{margin:0 0 8px;color:var(--red);font-size:29px}h2{margin:0 0 12px;color:var(--red);font-size:21px}.muted{color:var(--muted);font:13px/1.65 Arial,sans-serif}
+main{max-width:980px;margin:34px auto;padding:0 18px}.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:24px;margin-bottom:18px;box-shadow:0 5px 22px #33220b0c}
+h1{margin:0 0 8px;color:var(--red);font-size:29px}h2{margin:0 0 14px;color:var(--red);font-size:21px}h3{margin:0 0 8px;font-size:17px;color:var(--red)}
+.muted{color:var(--muted);font:13px/1.65 Arial,sans-serif}.hidden{display:none!important}
 .benefits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}.benefit{border:1px solid var(--line);background:var(--cream);border-radius:9px;padding:14px}.benefit strong{display:block;color:var(--red);margin-bottom:5px}.benefit span{font:13px/1.5 Arial,sans-serif;color:var(--muted)}
-.tabs{display:flex;gap:8px;margin:22px 0 16px}.tabs button{flex:1;padding:11px;border:1px solid var(--line);border-radius:7px;background:var(--cream);color:var(--red);cursor:pointer}.tabs button.active{background:var(--red);color:white;border-color:var(--red)}
-label{display:block;margin:14px 0 6px;font:13px Arial,sans-serif;color:var(--muted)}input{width:100%;padding:12px;border:1px solid var(--line);border-radius:7px;font:15px Arial,sans-serif;background:#fffefa}
-.action{display:inline-block;width:100%;margin-top:18px;padding:12px;border:0;border-radius:7px;background:var(--red);color:white;font:14px Arial,sans-serif;cursor:pointer;text-align:center;text-decoration:none}.action.secondary{background:var(--cream);border:1px solid var(--line);color:var(--red)}.action:disabled{opacity:.6;cursor:wait}
-#message{margin-top:14px;white-space:pre-wrap}.hidden{display:none!important}
-.history-list{display:grid;gap:10px}.history-item{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);border-radius:8px;padding:13px}.history-item strong{display:block;color:var(--ink)}.history-item small{display:block;margin-top:5px;color:var(--muted);font:12px Arial,sans-serif}.history-item a{color:var(--red);font:13px Arial,sans-serif;white-space:nowrap}
-@media(max-width:560px){main{margin:25px auto}.panel{padding:20px}.benefits{grid-template-columns:1fr}.history-item{align-items:flex-start}}
-</style>
-</head>
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}.tabs button,.action{padding:11px 15px;border:1px solid var(--line);border-radius:7px;background:var(--cream);color:var(--red);cursor:pointer;font:13px Arial,sans-serif}.tabs button.active,.action.primary{background:var(--red);color:white;border-color:var(--red)}
+label{display:block;margin:13px 0 6px;font:13px Arial,sans-serif;color:var(--muted)}input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:7px;font:14px Arial,sans-serif;background:#fffefa;color:var(--ink)}textarea{min-height:90px;resize:vertical}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}.wide{grid-column:1/-1}.action{display:inline-block;margin-top:15px}.action.primary{width:100%}.action:disabled{opacity:.6;cursor:wait}
+.profile-head{display:flex;align-items:center;gap:18px;margin:16px 0 22px}.avatar{width:100px;height:100px;border-radius:50%;object-fit:cover;background:var(--cream);border:2px solid var(--line)}.avatar-placeholder{width:100px;height:100px;border-radius:50%;background:var(--cream);border:2px solid var(--line);display:grid;place-items:center;color:var(--red);font-size:32px}
+.history-list,.activity-list{display:grid;gap:10px}.history-item,.activity-item{border:1px solid var(--line);border-radius:8px;padding:13px;display:flex;justify-content:space-between;gap:12px}.history-item strong,.activity-item strong{display:block}.history-item small,.activity-item small{display:block;margin-top:5px;color:var(--muted);font:12px/1.5 Arial,sans-serif}.history-item a{color:var(--red);font:13px Arial,sans-serif;white-space:nowrap}
+.status{margin-top:12px;white-space:pre-wrap}.profile-summary{display:flex;justify-content:space-between;align-items:center;gap:12px}.profile-summary p{margin:3px 0}
+@media(max-width:600px){main{margin:20px auto}.panel{padding:18px}.benefits,.grid{grid-template-columns:1fr}.wide{grid-column:auto}.profile-head{align-items:flex-start}.avatar,.avatar-placeholder{width:82px;height:82px;flex-shrink:0}.history-item{align-items:flex-start}}
+</style></head>
 <body>
 <header><a class="brand" href="../">DHARMAJNANA</a><a class="home" href="../">Back to website</a></header>
 <main>
 <section id="visitorPanel" class="panel">
-<h1>My Account</h1>
-<p class="muted">Create a free DharmaJñāna account to make your reading experience personal and continuous.</p>
+<h1>My Account</h1><p class="muted">Sign in or create an account to manage your profile, reading history and discussions.</p>
 <div class="benefits">
-  <div class="benefit"><strong>Personal Reading History</strong><span>Keep a list of the scriptures and sections you have opened.</span></div>
-  <div class="benefit"><strong>Continue Reading</strong><span>Return to the last scripture section you were reading.</span></div>
-  <div class="benefit"><strong>Join Discussions</strong><span>Comment on articles and take part in discussions.</span></div>
-  <div class="benefit"><strong>Your Account Across Devices</strong><span>Access your account and saved reading history wherever you sign in.</span></div>
+<div class="benefit"><strong>Personal Profile</strong><span>Add a profile photo and manage your personal details.</span></div>
+<div class="benefit"><strong>Reading History</strong><span>Keep track of scripture sections you have actually read.</span></div>
+<div class="benefit"><strong>Discussions</strong><span>View your comments and replies across articles.</span></div>
+<div class="benefit"><strong>Account Security</strong><span>Manage your password and sign-in details.</span></div>
 </div>
-<div class="tabs" id="accountTabs"><button id="loginTab" class="active" type="button">Sign In</button><button id="registerTab" type="button">Create Account</button></div>
-<div id="form">
-<label for="email">Email address</label><input id="email" type="email" autocomplete="email" required>
+<div class="tabs"><button id="loginTab" class="active" type="button">Sign In</button><button id="registerTab" type="button">Create Account</button></div>
+<div id="authForm"><label for="email">Email address</label><input id="email" type="email" autocomplete="email" required>
 <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" minlength="8" required>
-<button class="action" id="submit" type="button">Sign In</button>
-</div>
-<p id="message" class="muted" role="status"></p>
+<button class="action primary" id="submit" type="button">Sign In</button></div><p id="authMessage" class="muted status" role="status"></p>
 </section>
-
 <section id="memberPanel" class="hidden">
-<div class="panel">
-<h1>My Account</h1>
-<p class="muted">Signed in as <strong id="userEmail"></strong></p>
-<p class="muted">Your reading activity is saved to this account.</p>
-<button class="action secondary" id="signOut" type="button">Sign Out</button>
-</div>
-<div class="panel">
-<h2>My Reading History</h2>
-<p class="muted">Scriptures appear here when you open a section containing the actual text. Introductions and chapter lists are not counted.</p>
-<div id="historyStatus" class="muted">Loading your reading history...</div>
-<div id="historyList" class="history-list"></div>
-</div>
+<div class="panel profile-summary"><div><h1>My Account</h1><p class="muted">Signed in as <strong id="userEmail"></strong></p><p class="muted" id="memberName">Your personal account dashboard</p></div><button class="action" id="signOut" type="button">Sign Out</button></div>
+<nav class="tabs" aria-label="Account sections">
+<button class="active" data-tab="profile" type="button">Profile</button><button data-tab="activity" type="button">My Activity</button><button data-tab="history" type="button">Reading History</button><button data-tab="security" type="button">Security</button>
+</nav>
+<section class="panel account-tab" id="tab-profile">
+<h2>Personal Profile</h2><div class="profile-head"><img id="avatar" class="avatar" alt="Profile photo"><div><strong id="profileDisplayName">Your profile</strong><p class="muted">JPG, PNG or WebP · Maximum 5 MB</p><input id="avatarFile" type="file" accept="image/jpeg,image/png,image/webp"><button class="action" id="uploadAvatar" type="button">Upload profile photo</button></div></div>
+<div class="grid">
+<div><label for="fullName">Full name</label><input id="fullName" maxlength="100" placeholder="Your full name"></div>
+<div><label for="dob">Date of birth</label><input id="dob" type="date"></div>
+<div><label for="gender">Gender</label><select id="gender"><option value="">Prefer not to say</option><option>Male</option><option>Female</option><option>Non-binary</option><option>Other</option></select></div>
+<div><label for="location">Location</label><input id="location" maxlength="120" placeholder="City, state or country"></div>
+<div class="wide"><label for="bio">About me</label><textarea id="bio" maxlength="500" placeholder="A short introduction (optional)"></textarea></div>
+<div class="wide"><label>Email address (cannot be changed here)</label><input id="profileEmail" type="email" disabled></div>
+</div><button class="action primary" id="saveProfile" type="button">Save profile</button><p id="profileMessage" class="muted status"></p>
+</section>
+<section class="panel account-tab hidden" id="tab-activity"><h2>My Activity</h2><p class="muted">Your comments on DharmaJñāna Opinion articles.</p><div id="activityStatus" class="muted status">Loading activity...</div><div id="activityList" class="activity-list"></div></section>
+<section class="panel account-tab hidden" id="tab-history"><h2>My Reading History</h2><p class="muted">Only sections containing actual scripture text are recorded.</p><div id="historyStatus" class="muted status">Loading reading history...</div><div id="historyList" class="history-list"></div></section>
+<section class="panel account-tab hidden" id="tab-security"><h2>Account Security</h2><p class="muted">Change the password used to sign in to DharmaJñāna.</p><label for="newPassword">New password</label><input id="newPassword" type="password" minlength="8" autocomplete="new-password"><label for="confirmPassword">Confirm new password</label><input id="confirmPassword" type="password" minlength="8" autocomplete="new-password"><button class="action primary" id="changePassword" type="button">Update password</button><p id="securityMessage" class="muted status"></p></section>
 </section>
 </main>
 <script type="module">
 import{createClient}from"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 const sb=createClient("https://kkwhudsghnyfwotyyjiy.supabase.co","sb_publishable_l_D_xbYG3qgO9oYWs7GhMA_MVwyrH42");
-const $=id=>document.getElementById(id);let mode="login";
-const params=new URLSearchParams(location.search);
-const requested=params.get("next")||"../";
-function safeNext(value){try{const u=new URL(value,location.href);if(u.origin!==location.origin)return "../";return u.href}catch{return "../"}}
-function displayName(email){const part=String(email||"").split("@")[0].replace(/[._+-]+/g," ").trim();return part?part.split(/\s+/).map(x=>x.charAt(0).toUpperCase()+x.slice(1)).join(" "):"Reader"}
-function setMode(next){mode=next;$("submit").textContent=next==="login"?"Sign In":"Create Account";$("loginTab").classList.toggle("active",next==="login");$("registerTab").classList.toggle("active",next==="register");$("password").autocomplete=next==="login"?"current-password":"new-password";$("message").textContent=""}
-$("loginTab").onclick=()=>setMode("login");$("registerTab").onclick=()=>setMode("register");
-function formatDate(value){const date=new Date(value);return Number.isNaN(date.getTime())?"":date.toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"})}
-async function loadHistory(userId){
-  $("historyStatus").textContent="Loading your reading history...";
-  $("historyList").innerHTML="";
-  const{data,error}=await sb.from("reading_history").select("scripture_id,section_id,scripture_title,section_title,language,last_read_at").eq("user_id",userId).order("last_read_at",{ascending:false});
-  if(error){$("historyStatus").textContent="Reading history is not available yet. Please try again later.";console.error("Reading history:",error.message);return}
-  if(!data?.length){$("historyStatus").textContent="No reading history yet. Open a scripture's actual text and it will appear here.";return}
-  $("historyStatus").textContent=data.length+" recently read section"+(data.length===1?"":"s")+".";
-  $("historyList").innerHTML=data.map(row=>'<div class="history-item"><div><strong>'+escapeHTML(row.scripture_title)+'</strong><small>'+escapeHTML(row.section_title)+(row.language&&row.language!=="all"?" · "+escapeHTML(row.language.toUpperCase()):"")+" · "+escapeHTML(formatDate(row.last_read_at))+'</small></div><a href="../?section='+encodeURIComponent(row.section_id)+'">Continue →</a></div>').join("");
-}
+const $=id=>document.getElementById(id);let mode="login",currentUser=null,profile=null;
+const params=new URLSearchParams(location.search),requested=params.get("next")||"../";
+function safeNext(value){try{const u=new URL(value,location.href);return u.origin===location.origin?u.href:"../"}catch{return "../"}}
 function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-async function refresh(){
-  const{data:{session}}=await sb.auth.getSession();
-  if(session){
-    $("visitorPanel").classList.add("hidden");$("memberPanel").classList.remove("hidden");
-    $("userEmail").textContent=session.user.email||"Signed-in reader";
-    await loadHistory(session.user.id);
-  }else{
-    $("visitorPanel").classList.remove("hidden");$("memberPanel").classList.add("hidden");
-  }
-}
-$("submit").onclick=async()=>{
-  const email=$("email").value.trim(),password=$("password").value;
-  if(!email||!password){$("message").textContent="Enter your email address and password.";return}
-  if(password.length<8){$("message").textContent="Password must contain at least 8 characters.";return}
-  $("submit").disabled=true;
-  let result;
-  if(mode==="login"){result=await sb.auth.signInWithPassword({email,password})}
-  else{result=await sb.auth.signUp({email,password,options:{data:{display_name:displayName(email)}}})}
-  $("submit").disabled=false;
-  if(result.error){$("message").textContent=result.error.message;return}
-  if(mode==="register"&&!result.data.session){$("message").textContent="Your account has been created. Check your email to confirm registration, then return here to sign in.";return}
-  if(result.data.session){location.href=safeNext(requested);return}
-  await refresh();
-};
-$("signOut").onclick=async()=>{const{error}=await sb.auth.signOut();if(error){$("historyStatus").textContent=error.message;return}await refresh()};
-sb.auth.onAuthStateChange(()=>{void refresh()});
+function setMode(next){mode=next;$("submit").textContent=next==="login"?"Sign In":"Create Account";$("loginTab").classList.toggle("active",next==="login");$("registerTab").classList.toggle("active",next==="register");$("password").autocomplete=next==="login"?"current-password":"new-password";$("authMessage").textContent=""}
+$("loginTab").onclick=()=>setMode("login");$("registerTab").onclick=()=>setMode("register");
+function showTab(name){document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));document.querySelectorAll(".account-tab").forEach(el=>el.classList.toggle("hidden",el.id!=="tab-"+name));if(name==="history")loadHistory();if(name==="activity")loadActivity()}
+document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
+function avatarFallback(name){$("avatar").src="data:image/svg+xml;charset=UTF-8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="100%" height="100%" fill="#f7f4ec"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-size="48" fill="#8c2929">'+(String(name||"R").trim().charAt(0).toUpperCase())+'</text></svg>')}
+async function loadProfile(){const{data,error}=await sb.from("opinion_profiles").select("display_name,avatar_url,date_of_birth,gender,location,bio").eq("user_id",currentUser.id).maybeSingle();if(error){$("profileMessage").textContent="Could not load profile: "+error.message;return}profile=data||{};$("fullName").value=profile.display_name||"";$("dob").value=profile.date_of_birth||"";$("gender").value=profile.gender||"";$("location").value=profile.location||"";$("bio").value=profile.bio||"";$("profileEmail").value=currentUser.email||"";$("profileDisplayName").textContent=profile.display_name||"Your profile";if(profile.avatar_url)$("avatar").src=profile.avatar_url;else avatarFallback(profile.display_name||currentUser.email)}
+$("saveProfile").onclick=async()=>{const display_name=$("fullName").value.trim();if(!display_name){$("profileMessage").textContent="Enter your full name.";return}$("saveProfile").disabled=true;const values={user_id:currentUser.id,display_name,date_of_birth:$("dob").value||null,gender:$("gender").value||null,location:$("location").value.trim()||null,bio:$("bio").value.trim()||null,avatar_url:profile?.avatar_url||null,updated_at:new Date().toISOString()};const{error}=await sb.from("opinion_profiles").upsert(values,{onConflict:"user_id"});$("saveProfile").disabled=false;$("profileMessage").textContent=error?"Could not save profile: "+error.message:"Profile saved.";if(!error){profile={...profile,...values};$("profileDisplayName").textContent=display_name;$("memberName").textContent=display_name}};
+$("uploadAvatar").onclick=async()=>{const file=$("avatarFile").files?.[0];if(!file){$("profileMessage").textContent="Choose a profile photo first.";return}if(file.size>5*1024*1024){$("profileMessage").textContent="The photo must be 5 MB or smaller.";return}if(!["image/jpeg","image/png","image/webp"].includes(file.type)){$("profileMessage").textContent="Choose a JPG, PNG or WebP image.";return}$("uploadAvatar").disabled=true;const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg",path=currentUser.id+"/avatar."+ext;const{error:uploadError}=await sb.storage.from("reader-avatars").upload(path,file,{upsert:true,contentType:file.type});if(uploadError){$("profileMessage").textContent="Photo upload failed: "+uploadError.message;$("uploadAvatar").disabled=false;return}const{data}=sb.storage.from("reader-avatars").getPublicUrl(path);const url=data.publicUrl+"?v="+Date.now();const{error}=await sb.from("opinion_profiles").upsert({user_id:currentUser.id,display_name:$("fullName").value.trim()||profile?.display_name||"Reader",avatar_url:url,updated_at:new Date().toISOString()},{onConflict:"user_id"});$("uploadAvatar").disabled=false;if(error){$("profileMessage").textContent="Photo uploaded, but profile update failed: "+error.message;return}profile={...profile,avatar_url:url};$("avatar").src=url;$("profileMessage").textContent="Profile photo updated."};
+async function loadHistory(){$("historyStatus").textContent="Loading reading history...";$("historyList").innerHTML="";const{data,error}=await sb.from("reading_history").select("section_id,scripture_title,section_title,language,last_read_at").eq("user_id",currentUser.id).order("last_read_at",{ascending:false});if(error){$("historyStatus").textContent="Could not load history: "+error.message;return}if(!data?.length){$("historyStatus").textContent="No reading history yet. Open a scripture's actual text while signed in.";return}$("historyStatus").textContent=data.length+" recently read section"+(data.length===1?"":"s")+".";$("historyList").innerHTML=data.map(r=>'<div class="history-item"><div><strong>'+escapeHTML(r.scripture_title)+'</strong><small>'+escapeHTML(r.section_title)+(r.language&&r.language!=="all"?" · "+escapeHTML(r.language.toUpperCase()):"")+" · "+escapeHTML(new Date(r.last_read_at).toLocaleDateString())+'</small></div><a href="../?section='+encodeURIComponent(r.section_id)+'">Continue →</a></div>').join("")}
+async function loadActivity(){$("activityStatus").textContent="Loading your comments...";$("activityList").innerHTML="";const{data,error}=await sb.from("opinion_comments").select("id,article_id,body,status,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(50);if(error){$("activityStatus").textContent="Could not load activity: "+error.message;return}if(!data?.length){$("activityStatus").textContent="No comments yet.";return}const ids=[...new Set(data.map(x=>x.article_id))];const{data:articles}=await sb.from("opinion_articles").select("id,title,slug").in("id",ids);const titles=Object.fromEntries((articles||[]).map(a=>[a.id,a]));$("activityStatus").textContent=data.length+" recent comment"+(data.length===1?"":"s")+".";$("activityList").innerHTML=data.map(c=>{const a=titles[c.article_id];return '<article class="activity-item"><div><strong>'+escapeHTML(a?.title||"Opinion article")+'</strong><small>'+escapeHTML(c.body.slice(0,260))+(c.body.length>260?"…":"")+'</small><small>'+escapeHTML(new Date(c.created_at).toLocaleString())+" · "+escapeHTML(c.status)+'</small></div>'+(a?.slug?'<a href="../opinion/article.html?slug='+encodeURIComponent(a.slug)+'">Open</a>':"")+'</article>'}).join("")}
+$("changePassword").onclick=async()=>{const p=$("newPassword").value,c=$("confirmPassword").value;if(p.length<8){$("securityMessage").textContent="Password must contain at least 8 characters.";return}if(p!==c){$("securityMessage").textContent="The passwords do not match.";return}$("changePassword").disabled=true;const{error}=await sb.auth.updateUser({password:p});$("changePassword").disabled=false;$("securityMessage").textContent=error?"Password update failed: "+error.message:"Password updated successfully.";$("newPassword").value="";$("confirmPassword").value=""};
+async function refresh(){const{data:{session}}=await sb.auth.getSession();currentUser=session?.user||null;$("visitorPanel").classList.toggle("hidden",!!currentUser);$("memberPanel").classList.toggle("hidden",!currentUser);if(!currentUser)return;$("userEmail").textContent=currentUser.email||"Signed-in reader";await loadProfile();await loadHistory()}
+$("submit").onclick=async()=>{const email=$("email").value.trim(),password=$("password").value;if(!email||!password){$("authMessage").textContent="Enter your email address and password.";return}if(password.length<8){$("authMessage").textContent="Password must contain at least 8 characters.";return}$("submit").disabled=true;const result=mode==="login"?await sb.auth.signInWithPassword({email,password}):await sb.auth.signUp({email,password,options:{data:{display_name:email.split("@")[0].replace(/[._+-]+/g," ").trim()}}});$("submit").disabled=false;if(result.error){$("authMessage").textContent=result.error.message;return}if(mode==="register"&&!result.data.session){$("authMessage").textContent="Account created. Confirm your email, then sign in.";return}if(result.data.session){location.href=safeNext(requested);return}await refresh()};
+$("signOut").onclick=async()=>{const{error}=await sb.auth.signOut();if(error){$("authMessage").textContent=error.message;return}location.reload()};
+sb.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"||event==="SIGNED_IN")void refresh()});
 await refresh();
-</script>
-</body></html>
+</script></body></html>
