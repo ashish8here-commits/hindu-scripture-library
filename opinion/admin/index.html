@@ -55,26 +55,14 @@ async function loadArticleComments(articleId){
  const ids=[...new Set(comments.map(x=>x.user_id))];
  const {data:profiles}=await sb.from("opinion_profiles").select("user_id,display_name").in("user_id",ids);
  const names=new Map((profiles||[]).map(x=>[x.user_id,x.display_name]));
- $("articleCommentsList").innerHTML=comments.map(x=>'<div class="article-row"><div><strong>'+safe(names.get(x.user_id)||"Reader")+'</strong><p>'+safe(x.body)+'</p><div class="muted">'+safe(x.status)+' · '+new Date(x.created_at).toLocaleString()+'</div></div><div>'+(x.status==="pending"?'<button class="btn" data-article-approve="'+x.id+'">Approve</button>':'<button class="btn secondary" data-article-reject="'+x.id+'">Reject</button>')+' <button class="btn danger" data-delete-article-comment="'+x.id+'">Delete permanently</button></div></div>').join("");
- document.querySelectorAll("[data-article-approve]").forEach(b=>b.onclick=()=>moderateArticleComment(b.dataset.articleApprove,"approved",articleId));
- document.querySelectorAll("[data-article-reject]").forEach(b=>b.onclick=()=>moderateArticleComment(b.dataset.articleReject,"hidden",articleId));
+ $("articleCommentsList").innerHTML=comments.map(x=>'<div class="article-row"><div><strong>'+safe(names.get(x.user_id)||"Reader")+'</strong><p>'+safe(x.body)+'</p><div class="muted">'+new Date(x.created_at).toLocaleString()+'</div></div><button class="btn danger" data-delete-article-comment="'+x.id+'">Delete permanently</button></div>').join("");
  document.querySelectorAll("[data-delete-article-comment]").forEach(b=>b.onclick=()=>removeArticleComment(b.dataset.deleteArticleComment,articleId));
-}
-async function moderateArticleComment(id,status,articleId){
- const {error}=await sb.from("opinion_comments").update({status}).eq("id",id);
- msg(error?error.message:"Comment moderation updated.");
- if(!error){loadArticleComments(articleId);loadAnalytics()}
 }
 async function removeArticleComment(id,articleId){
  if(!confirm("Permanently delete this comment and its replies? This cannot be undone."))return;
  const {error}=await sb.from("opinion_comments").delete().eq("id",id);
  msg(error?error.message:"Comment permanently deleted.");
  if(!error){loadArticleComments(articleId);loadAnalytics()}
-}
-async function moderate(id,status){
- const {error}=await sb.from("opinion_comments").update({status}).eq("id",id);
- msg(error?error.message:"Comment moderation updated.");
- if(!error){loadArticleCommentsForCurrentArticle();loadAnalytics()}
 }
 const{data:{user:u}}=await sb.auth.getUser();if(u)await init(u);
 </script></body></html>
