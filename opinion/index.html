@@ -51,7 +51,7 @@ async function loadArticles(){
  if(featured){document.getElementById("featuredSection").innerHTML='<div class="section-head"><h2>Featured Opinion</h2><small>Most read</small></div><article class="featured"><div class="featured-image">'+(featured.cover_image_url?'<img alt="" src="'+featured.cover_image_url+'" style="width:100%;height:100%;object-fit:cover">':'✦ ॐ ✦')+'</div><div class="featured-copy"><span class="eyebrow">Most read · '+esc(featured.category)+'</span><h3>'+esc(featured.title)+'</h3><div class="meta">'+date(featured.published_at)+'</div><p class="excerpt">'+esc(featured.excerpt||"")+'</p><a class="read-link" href="'+url(featured.slug)+'">Read opinion</a></div></article>'}
  const years=[...new Set(articles.map(a=>new Date(a.published_at).getFullYear()))].sort((a,b)=>b-a);
  years.forEach(y=>{document.getElementById("yearFilter").insertAdjacentHTML("beforeend",'<option>'+y+'</option>');document.getElementById("years").insertAdjacentHTML("beforeend",'<a class="year" href="?year='+y+'">'+y+'</a>')});
- const normalizeCategory=value=>String(value||"Uncategorized").trim().replace(/\\s+/g," ").toLowerCase();
+ const normalizeCategory=value=>String(value||"Uncategorized").trim().replace(/\s+/g," ").toLowerCase();
  const available=[...new Set(published.map(a=>String(a.category||"Uncategorized").trim()||"Uncategorized"))];
  const categoryList=[...categories,...available.filter(value=>!categories.some(category=>normalizeCategory(value)===normalizeCategory(category)))];
  let activeCategory=categoryList[0]||"Philosophy";
@@ -62,7 +62,7 @@ async function loadArticles(){
   const query=document.getElementById("search").value.trim().toLowerCase();
   const selectedYear=document.getElementById("yearFilter").value;
   const matched=published.filter(a=>normalizeCategory(a.category)===normalizeCategory(activeCategory)&&(!selectedYear||String(new Date(a.published_at).getFullYear())===selectedYear)&&(!query||[a.title,a.excerpt,a.category].join(" ").toLowerCase().includes(query)));
-  tabs.innerHTML=categoryList.map(category=>'<button type="button" class="category-tab'+(normalizeCategory(category)===normalizeCategory(activeCategory)?' active':'')+'" aria-pressed="'+(normalizeCategory(category)===normalizeCategory(activeCategory)+'">'+esc(category)+'</button>').join("");
+  tabs.innerHTML=categoryList.map(category=>'<button type="button" class="category-tab'+(normalizeCategory(category)===normalizeCategory(activeCategory)?' active':'')+'" aria-pressed="'+(normalizeCategory(category)===normalizeCategory(activeCategory))+'">'+esc(category)+'</button>').join("");
   tabs.querySelectorAll(".category-tab").forEach(button=>button.addEventListener("click",()=>{activeCategory=button.textContent;renderCategory()}));
   panel.innerHTML='<div class="section-head"><h2>'+esc(activeCategory)+'</h2><small>'+matched.length+' '+(matched.length===1?'opinion':'opinions')+'</small></div>'+(matched.length?'<div class="articles">'+matched.map(a=>'<a class="article-card" href="'+url(a.slug)+'"><span class="eyebrow">'+esc(a.category||"Uncategorized")+'</span><h3>'+esc(a.title)+'</h3><div class="meta">'+date(a.published_at)+'</div><p>'+esc(a.excerpt||"")+'</p></a>').join("")+'</div>':'<div class="empty">No published opinions in this category yet.</div>');
  }
@@ -70,32 +70,6 @@ async function loadArticles(){
  document.getElementById("yearFilter").onchange=renderCategory;
  const q=new URLSearchParams(location.search);if(q.has("year"))document.getElementById("yearFilter").value=q.get("year");if(q.has("category")&&categoryList.some(x=>normalizeCategory(x)===normalizeCategory(q.get("category"))))activeCategory=categoryList.find(x=>normalizeCategory(x)===normalizeCategory(q.get("category")));
  renderCategory();
-}
-const slug=new URLSearchParams(location.search).get("article")||"";
-if(slug && slug!=="opinion"){document.getElementById("homePage").hidden=true;document.querySelector(".intro").hidden=true;document.getElementById("articlePage").hidden=false;loadArticle(slug)}else{loadArticles()}
-async function loadArticles(){
- const {data,error}=await supabase.from("opinion_articles").select("id,title,slug,excerpt,category,cover_image_url,published_at,updated_at,status,view_count").in("status",["published","archived"]).order("published_at",{ascending:false});
- if(error){document.getElementById("categorySections").innerHTML='<div class="empty">The opinion archive is being prepared.</div>';return}
- const articles=data||[],published=articles.filter(a=>a.status==="published"),featured=[...published].sort((a,b)=>(b.view_count||0)-(a.view_count||0))[0];
- if(featured){document.getElementById("featuredSection").innerHTML='<div class="section-head"><h2>Featured Opinion</h2><small>Most read</small></div><article class="featured"><div class="featured-image">'+(featured.cover_image_url?'<img alt="" src="'+featured.cover_image_url+'" style="width:100%;height:100%;object-fit:cover">':'✦ ॐ ✦')+'</div><div class="featured-copy"><span class="eyebrow">Most read · '+esc(featured.category)+'</span><h3>'+esc(featured.title)+'</h3><div class="meta">'+date(featured.published_at)+'</div><p class="excerpt">'+esc(featured.excerpt||"")+'</p><a class="read-link" href="'+url(featured.slug)+'">Read opinion</a></div></article>'}
- const years=[...new Set(articles.map(a=>new Date(a.published_at).getFullYear()))].sort((a,b)=>b-a);
- years.forEach(y=>{document.getElementById("yearFilter").insertAdjacentHTML("beforeend",'<option>'+y+'</option>');document.getElementById("years").insertAdjacentHTML("beforeend",'<a class="year" href="?year='+y+'">'+y+'</a>')});
- const normalizeCategory=value=>String(value||"Uncategorized").trim().replace(/\\s+/g," ").toLowerCase();
- const renderGroups=list=>{
-  const host=document.getElementById("categorySections");
-  const available=[...new Set(list.map(a=>String(a.category||"Uncategorized").trim()||"Uncategorized"))];
-  const ordered=[...categories,...available.filter(value=>!categories.some(category=>normalizeCategory(value)===normalizeCategory(category)))];
-  const groups=ordered.map(category=>({category,items:list.filter(a=>normalizeCategory(a.category)===normalizeCategory(category))}));
-  host.innerHTML=groups.map(group=>'<section class="opinion-category"><div class="section-head"><h2>'+esc(group.category)+'</h2><small>'+group.items.length+' '+(group.items.length===1?'opinion':'opinions')+'</small></div>'+(group.items.length?'<div class="articles">'+group.items.map(a=>'<a class="article-card" href="'+url(a.slug)+'"><span class="eyebrow">'+esc(a.category||"Uncategorized")+'</span><h3>'+esc(a.title)+'</h3><div class="meta">'+date(a.published_at)+'</div><p>'+esc(a.excerpt||"")+'</p></a>').join("")+'</div>':'<div class="empty">No opinions published in this category yet.</div>')+'</section>').join("");
- };
- const run=()=>{
-  const query=document.getElementById("search").value.trim().toLowerCase();
-  const selectedCategory=filter.value,selectedYear=document.getElementById("yearFilter").value;
-  const matched=published.filter(a=>(!selectedCategory||normalizeCategory(a.category)===normalizeCategory(selectedCategory))&&(!selectedYear||String(new Date(a.published_at).getFullYear())===selectedYear)&&(!query||[a.title,a.excerpt,a.category].join(" ").toLowerCase().includes(query)));
-  renderGroups(matched);
- };
- filter.onchange=run;document.getElementById("yearFilter").onchange=run;document.getElementById("search").oninput=run;
- const q=new URLSearchParams(location.search);if(q.has("category"))filter.value=q.get("category");if(q.has("year"))document.getElementById("yearFilter").value=q.get("year");run();
 }
 function render(list){document.getElementById("latest").innerHTML=list.length?list.map(a=>'<a class="article-card" href="'+url(a.slug)+'"><span class="eyebrow">'+esc(a.category)+'</span><h3>'+esc(a.title)+'</h3><div class="meta">'+date(a.published_at)+'</div><p>'+esc(a.excerpt||"")+'</p></a>').join(""):'<div class="empty">No opinions match this search.</div>'}
 async function loadArticle(s){
