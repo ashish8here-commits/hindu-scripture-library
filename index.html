@@ -2144,13 +2144,19 @@ async function renderSection(item) {
       return;
     }
 
-    verses.sort((a, b) =>
-      String(a.verse_number).localeCompare(
-        String(b.verse_number),
+    verses.sort((a, b) => {
+      const aNumber = Number(a.verse_number);
+      const bNumber = Number(b.verse_number);
+      const bothNumeric = Number.isFinite(aNumber) && Number.isFinite(bNumber);
+
+      if (bothNumeric) return aNumber - bNumber;
+
+      return String(a.verse_number || "").localeCompare(
+        String(b.verse_number || ""),
         undefined,
-        { numeric: true }
-      )
-    );
+        { numeric: true, sensitivity: "base" }
+      );
+    });
 
     const verseIds = verses.map(v => v.id);
     const translations = [];
