@@ -39,6 +39,7 @@ footer{background:#211d19;color:#e9dfcd;text-align:center;padding:30px 15px;font
 <footer><strong>DHARMAJNANA</strong>Preserving and exploring India's textual heritage.<p>© 2026 DharmaJnana</p></footer>
 <script type="module">
 import {createClient} from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+import DOMPurify from "https://cdn.jsdelivr.net/npm/dompurify@3.2.6/+esm";
 const supabase=createClient("https://kkwhudsghnyfwotyyjiy.supabase.co","sb_publishable_l_D_xbYG3qgO9oYWs7GhMA_MVwyrH42");
 const categories=["Philosophy","Society","Religion & Spirituality","History","Politics & Governance","Education","Science & Knowledge","Personal Reflections"];
 const cat=document.getElementById("categories"),filter=document.getElementById("categoryFilter");
@@ -48,17 +49,36 @@ if(slug && slug!=="opinion"){document.getElementById("homePage").hidden=true;doc
 async function loadArticles(){
  const {data,error}=await supabase.from("opinion_articles").select("id,title,slug,excerpt,category,cover_image_url,published_at,updated_at,status,view_count").in("status",["published","archived"]).order("published_at",{ascending:false});
  if(error){document.getElementById("latest").innerHTML='<div class="empty">The opinion archive is being prepared.</div>';return}
- const articles=data||[],featured=[...articles].sort((a,b)=>(b.view_count||0)-(a.view_count||0))[0];
+ const articles=data||[],published=articles.filter(a=>a.status==="published"),featured=[...published].sort((a,b)=>(b.view_count||0)-(a.view_count||0))[0];
  if(featured){document.getElementById("featuredSection").innerHTML='<div class="section-head"><h2>Featured Opinion</h2><small>Most read</small></div><article class="featured"><div class="featured-image">'+(featured.cover_image_url?'<img alt="" src="'+featured.cover_image_url+'" style="width:100%;height:100%;object-fit:cover">':'✦ ॐ ✦')+'</div><div class="featured-copy"><span class="eyebrow">Most read · '+esc(featured.category)+'</span><h3>'+esc(featured.title)+'</h3><div class="meta">'+date(featured.published_at)+'</div><p class="excerpt">'+esc(featured.excerpt||"")+'</p><a class="read-link" href="'+url(featured.slug)+'">Read opinion</a></div></article>'}
  const years=[...new Set(articles.map(a=>new Date(a.published_at).getFullYear()))].sort((a,b)=>b-a);
  years.forEach(y=>{document.getElementById("yearFilter").insertAdjacentHTML("beforeend",'<option>'+y+'</option>');document.getElementById("years").insertAdjacentHTML("beforeend",'<a class="year" href="?year='+y+'">'+y+'</a>')});
- render(articles);
- const run=()=>render(articles.filter(a=>(!filter.value||a.category===filter.value)&&(!document.getElementById("yearFilter").value||String(new Date(a.published_at).getFullYear())===document.getElementById("yearFilter").value)&&(!document.getElementById("search").value||[a.title,a.excerpt,a.category].join(" ").toLowerCase().includes(document.getElementById("search").value.toLowerCase()))));
+ render(published);
+ const run=()=>render(published.filter(a=>(!filter.value||a.category===filter.value)&&(!document.getElementById("yearFilter").value||String(new Date(a.published_at).getFullYear())===document.getElementById("yearFilter").value)&&(!document.getElementById("search").value||[a.title,a.excerpt,a.category].join(" ").toLowerCase().includes(document.getElementById("search").value.toLowerCase()))));
  filter.onchange=run;document.getElementById("yearFilter").onchange=run;document.getElementById("search").oninput=run;
  const q=new URLSearchParams(location.search);if(q.has("category"))filter.value=q.get("category");if(q.has("year"))document.getElementById("yearFilter").value=q.get("year");run();
 }
 function render(list){document.getElementById("latest").innerHTML=list.length?list.map(a=>'<a class="article-card" href="'+url(a.slug)+'"><span class="eyebrow">'+esc(a.category)+'</span><h3>'+esc(a.title)+'</h3><div class="meta">'+date(a.published_at)+'</div><p>'+esc(a.excerpt||"")+'</p></a>').join(""):'<div class="empty">No opinions match this search.</div>'}
-async function loadArticle(s){const {data,error}=await supabase.from("opinion_articles").select("*").eq("slug",s).in("status",["published","archived"]).maybeSingle();const el=document.getElementById("articlePage");if(error||!data){el.innerHTML='<div class="empty">This opinion could not be found.</div>';return}await supabase.rpc("increment_opinion_view",{article_slug:s});el.innerHTML='<article class="article-view"><div class="crumb"><a href="./">Opinion</a> / '+esc(data.category)+'</div><span class="eyebrow">'+esc(data.category)+'</span><h1>'+esc(data.title)+'</h1><div class="meta">Published '+date(data.published_at)+' · Updated '+date(data.updated_at||data.published_at)+'</div>'+(data.cover_image_url?'<img src="'+data.cover_image_url+'" alt="" style="width:100%;margin:24px 0;border-radius:8px">':'')+'<div class="article-actions"><button id="like">Like</button><button id="copy">Copy link</button><button id="share">Share</button></div><div class="article-body">'+(data.content_html||"")+'</div></article>';document.getElementById("copy").onclick=()=>navigator.clipboard.writeText(location.href);document.getElementById("share").onclick=()=>navigator.share?navigator.share({title:data.title,url:location.href}):navigator.clipboard.writeText(location.href);document.getElementById("like").onclick=()=>alert("Article likes will be enabled when the engagement tables are configured.");}
+async function loadArticle(s){
+ const el=document.getElementById("articlePage");
+ const {data,error}=await supabase.from("opinion_articles").select("*").eq("slug",s).in("status",["published","archived"]).maybeSingle();
+ if(error||!data){el.innerHTML='<div class="empty">This opinion could not be found.</div>';return}
+ await supabase.rpc("increment_opinion_view",{article_slug:s});
+ const hasHindi=!!String(data.content_hi||"").trim(),hasEnglish=!!String(data.content_en||"").trim();
+ const initial=hasEnglish?"en":"hi";
+ el.innerHTML='<article class="article-view"><div class="crumb"><a href="./">Opinion</a> / '+esc(data.category)+'</div><span class="eyebrow">'+esc(data.category)+'</span><h1>'+esc(data.title)+'</h1><div class="meta">Published '+date(data.published_at)+' · Updated '+date(data.updated_at||data.published_at)+'</div>'+(data.cover_image_url?'<img src="'+esc(data.cover_image_url)+'" alt="" style="width:100%;margin:24px 0;border-radius:8px">':'')+'<div class="article-actions"><button id="like">Like</button><button id="copy">Copy link</button><button id="share">Share</button>'+(hasHindi&&hasEnglish?'<button id="lang" data-lang="'+initial+'">हिन्दी</button>':'')+'</div><div class="article-body" id="articleContent"></div><p class="meta" id="languageNote"></p></article>';
+ const body=document.getElementById("articleContent"),langButton=document.getElementById("lang");
+ function showLanguage(lang){const chosen=lang==="hi"?data.content_hi:data.content_en;const fallback=data.content_html||data.content_en||data.content_hi||"";body.innerHTML=DOMPurify.sanitize(chosen||fallback,{USE_PROFILES:{html:true}});document.getElementById("languageNote").textContent=chosen?"":"This version is not available; showing the available version.";if(langButton){langButton.textContent=lang==="en"?"हिन्दी":"English";langButton.dataset.lang=lang}}
+ showLanguage(initial);
+ if(langButton)langButton.onclick=()=>showLanguage(langButton.dataset.lang==="en"?"hi":"en");
+ const key="dharmajnana_opinion_visitor";let visitor=localStorage.getItem(key);if(!visitor){visitor=crypto.randomUUID();localStorage.setItem(key,visitor)}
+ const {count}=await supabase.from("opinion_likes").select("*",{count:"exact",head:true}).eq("article_id",data.id);
+ const {data:liked}=await supabase.from("opinion_likes").select("id").eq("article_id",data.id).eq("visitor_key",visitor).maybeSingle();
+ const like=document.getElementById("like");like.textContent=(liked?"Liked":"Like")+" · "+(count||0);
+ like.onclick=async()=>{if(liked){return}const {error:likeError}=await supabase.from("opinion_likes").insert({article_id:data.id,visitor_key:visitor});if(!likeError){like.textContent="Liked · "+((count||0)+1);like.disabled=true}else if(likeError.code==="23505"){like.textContent="Liked · "+(count||0);like.disabled=true}else{like.textContent="Like unavailable"}};
+ document.getElementById("copy").onclick=()=>navigator.clipboard.writeText(location.href);
+ document.getElementById("share").onclick=()=>navigator.share?navigator.share({title:data.title,url:location.href}):navigator.clipboard.writeText(location.href);
+}
 function url(s){return "./?article="+encodeURIComponent(s)}function date(v){return v?new Date(v).toLocaleDateString(undefined,{day:"numeric",month:"long",year:"numeric"}):""}function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 </script>
 </body></html>
