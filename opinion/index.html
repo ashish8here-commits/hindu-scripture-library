@@ -57,9 +57,9 @@ async function loadArticles(){
  const renderGroups=list=>{
   const host=document.getElementById("categorySections");
   const available=[...new Set(list.map(a=>String(a.category||"Uncategorized").trim()||"Uncategorized"))];
-  const ordered=[...categories.filter(category=>available.some(value=>normalizeCategory(value)===normalizeCategory(category))),...available.filter(value=>!categories.some(category=>normalizeCategory(value)===normalizeCategory(category)))];
-  const groups=ordered.map(category=>({category,items:list.filter(a=>normalizeCategory(a.category)===normalizeCategory(category))})).filter(group=>group.items.length);
-  host.innerHTML=groups.length?groups.map(group=>'<section class="opinion-category"><div class="section-head"><h2>'+esc(group.category)+'</h2><small>'+group.items.length+' '+(group.items.length===1?'opinion':'opinions')+'</small></div><div class="articles">'+group.items.map(a=>'<a class="article-card" href="'+url(a.slug)+'"><span class="eyebrow">'+esc(a.category||"Uncategorized")+'</span><h3>'+esc(a.title)+'</h3><div class="meta">'+date(a.published_at)+'</div><p>'+esc(a.excerpt||"")+'</p></a>').join("")+'</div></section>').join(""):'<div class="empty">No published opinions are available for this selection.</div>';
+  const ordered=[...categories,...available.filter(value=>!categories.some(category=>normalizeCategory(value)===normalizeCategory(category)))];
+  const groups=ordered.map(category=>({category,items:list.filter(a=>normalizeCategory(a.category)===normalizeCategory(category))}));
+  host.innerHTML=groups.map(group=>'<section class="opinion-category"><div class="section-head"><h2>'+esc(group.category)+'</h2><small>'+group.items.length+' '+(group.items.length===1?'opinion':'opinions')+'</small></div>'+(group.items.length?'<div class="articles">'+group.items.map(a=>'<a class="article-card" href="'+url(a.slug)+'"><span class="eyebrow">'+esc(a.category||"Uncategorized")+'</span><h3>'+esc(a.title)+'</h3><div class="meta">'+date(a.published_at)+'</div><p>'+esc(a.excerpt||"")+'</p></a>').join("")+'</div>':'<div class="empty">No opinions published in this category yet.</div>')+'</section>').join("");
  };
  const run=()=>{
   const query=document.getElementById("search").value.trim().toLowerCase();
