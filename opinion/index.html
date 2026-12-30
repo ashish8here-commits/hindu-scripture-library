@@ -244,6 +244,23 @@ header{background:rgba(250,246,235,.98);border-bottom:4px double #b99a67;box-sha
  #categorySections .category-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  #categorySections .category-tab{min-height:58px;padding:11px 9px}
 }
+
+/* Subtle luminous gold lettering for the manuscript interface. */
+#categorySections .category-tab,
+#categorySections .category-tab.active{
+ color:#ffe8a3;
+ text-shadow:0 0 2px #fff2c4,0 0 6px #e9bd58,0 0 12px #d49a35,0 1px 1px #2d1b10;
+}
+.category strong,.category span,
+.section-head h2,.hero h1,.brand-name,.eyebrow,
+.article-view h1,.article-body h2,.article-body h3{
+ color:#f1cf78;
+ text-shadow:0 0 2px #fff0b5,0 0 7px #d9a94b,0 0 13px #b77d2d;
+}
+#categorySections .category-tab:hover{
+ color:#fff3c8;
+ text-shadow:0 0 3px #fff7d6,0 0 9px #ffda76,0 0 17px #e4ad3e;
+}
 </style>
 </head>
 <body>
