@@ -260,6 +260,29 @@ nav button:hover {
   pointer-events: none;
 }
 
+/* Published-content availability indicator */
+.has-published-content {
+  border-color: #80b98a !important;
+  box-shadow: 0 0 0 1px rgba(74, 151, 91, .20), 0 0 13px rgba(74, 151, 91, .18);
+}
+.category-card.has-published-content {
+  background: linear-gradient(135deg, #ffffff 0%, #f5fbf5 100%);
+}
+.item-card.has-published-content {
+  background: linear-gradient(135deg, #ffffff 0%, #f7fcf7 100%);
+}
+.published-indicator {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  margin-left: 9px;
+  border-radius: 50%;
+  background: #55a968;
+  box-shadow: 0 0 7px rgba(65, 160, 83, .55);
+  vertical-align: middle;
+}
+
 .category-card:hover {
   border-color: var(--gold);
   transform: translateY(-4px);
@@ -1258,9 +1281,9 @@ function renderHome() {
 
     <div class="category-grid">
       ${catalogue.map((item, i) => `
-        <button class="category-card" data-cat="${i}">
+        <button class="category-card${availabilityClass(item)}" data-cat="${i}">
           <div class="symbol">✧</div>
-          <h3>${escapeHTML(item.name)}</h3>
+          <h3>${escapeHTML(item.name)}${availabilityDot(item)}</h3>
           <p>${escapeHTML(item.description)}</p>
         </button>
       `).join("")}
@@ -1320,6 +1343,46 @@ function showCategories() {
   hero.style.display = "none";
   renderHome();
 }
+function hasPublishedContent(item, visited = new Set()) {
+  if (!item || visited.has(item)) return false;
+  visited.add(item);
+
+  const normalize = value => String(value || "")
+    .normalize("NFD")
+    .replace(/[\\u0300-\\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, "");
+
+  const name = normalize(item.name);
+  const scripture = db.scriptures.find(record =>
+    name && (
+      normalize(record.title) === name ||
+      normalize(record.slug) === name
+    )
+  );
+
+  // A scripture is available only when its database record has actual
+  // textual divisions; a title or introduction alone does not count.
+  if (scripture && db.sections.some(section =>
+    section.scripture_id === scripture.id &&
+    (section.section_type || "").toLowerCase() !== "language"
+  )) return true;
+
+  return (item.children || []).some(child =>
+    hasPublishedContent(child, visited)
+  );
+}
+
+function availabilityClass(item) {
+  return hasPublishedContent(item) ? " has-published-content" : "";
+}
+
+function availabilityDot(item) {
+  return hasPublishedContent(item)
+    ? '<span class="published-indicator" title="Published content available" aria-label="Published content available"></span>'
+    : "";
+}
+
 function openItem(item) {
   const selectedItem = { ...item };
   const exactScripture = db.scriptures.find(scripture => {
@@ -1733,9 +1796,9 @@ const selectedParva = db.sections.find(s =>
     listHtml = `
       <div class="item-list">
         ${children.map((child, i) => `
-          <button class="item-card" data-child="${i}">
+          <button class="item-card${availabilityClass(child)}" data-child="${i}">
             <span>
-              <strong>${escapeHTML(child.name)}</strong>
+              <strong>${escapeHTML(child.name)}${availabilityDot(child)}</strong>
               <small>${escapeHTML(child.description || "Explore this collection")}</small>
             </span>
             <span class="item-arrow">›</span>
