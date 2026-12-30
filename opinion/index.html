@@ -43,7 +43,7 @@ const supabase=createClient("https://kkwhudsghnyfwotyyjiy.supabase.co","sb_publi
 const categories=["Philosophy","Society","Religion & Spirituality","History","Politics & Governance","Education","Science & Knowledge","Personal Reflections"];
 const cat=document.getElementById("categories"),filter=document.getElementById("categoryFilter");
 categories.forEach(c=>{cat.insertAdjacentHTML("beforeend",'<a class="category" href="?category='+encodeURIComponent(c)+'"><strong>'+c+'</strong><span>Explore opinions</span></a>');filter.insertAdjacentHTML("beforeend",'<option>'+c+'</option>')});
-const path=location.pathname.replace(/\/$/,"").split("/").filter(Boolean),slug=path.length>1?path[path.length-1]:"";
+const slug=new URLSearchParams(location.search).get("article")||"";
 if(slug && slug!=="opinion"){document.getElementById("homePage").hidden=true;document.querySelector(".intro").hidden=true;document.getElementById("articlePage").hidden=false;loadArticle(slug)}else{loadArticles()}
 async function loadArticles(){
  const {data,error}=await supabase.from("opinion_articles").select("id,title,slug,excerpt,category,cover_image_url,published_at,updated_at,status,view_count").in("status",["published","archived"]).order("published_at",{ascending:false});
