@@ -206,6 +206,44 @@ header{background:rgba(250,246,235,.98);border-bottom:4px double #b99a67;box-sha
 #categorySections{margin-top:22px;padding:20px 18px 22px;border:1px solid #c4a775;border-top:4px double #a98449;background:rgba(255,250,238,.72);box-shadow:inset 0 0 0 3px rgba(196,166,111,.12)}
 #categorySections .category-tabs{margin-top:0}
 @media(max-width:760px){#categorySections{padding:15px 11px 17px}}
+
+/* Prominent raised category sections above the search controls. */
+#categorySections{
+ position:relative;
+ margin:18px 0 22px;
+ padding:24px 20px 26px;
+ border:1px solid #b18b55;
+ border-radius:18px;
+ background:linear-gradient(145deg,#fffaf0 0%,#f0e4cd 100%);
+ box-shadow:0 7px 0 #b99c70,0 11px 22px #38271925,inset 0 2px 3px #ffffff;
+}
+#categorySections .category-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0}
+#categorySections .category-tab{
+ display:flex;align-items:center;justify-content:center;
+ min-height:66px;padding:14px 16px;
+ border:1px solid #b18b55;border-radius:14px;
+ background:linear-gradient(145deg,#80604a 0%,#6b4b36 58%,#563b2b 100%);
+ color:#f3dfb0;font-weight:600;text-align:center;
+ box-shadow:0 5px 0 #392719,0 8px 12px #38271930,inset 0 1px 2px #ffffff40;
+ transition:transform .16s ease,box-shadow .16s ease,filter .16s ease;
+}
+#categorySections .category-tab:hover{
+ transform:translateY(-3px);
+ filter:brightness(1.12);
+ box-shadow:0 7px 0 #392719,0 12px 17px #38271935,inset 0 1px 2px #ffffff55;
+}
+#categorySections .category-tab:active{
+ transform:translateY(3px);
+ box-shadow:0 2px 0 #392719,0 4px 7px #38271925,inset 0 2px 4px #2c1b14;
+}
+#categorySections .category-tab.active{background:linear-gradient(145deg,#8c6a4d,#694630);color:#fff0c5}
+.controls{margin:20px 0 28px}
+.controls input,.controls select{border-radius:12px;border:1px solid #b89a6c;box-shadow:0 3px 0 #c5b18e,0 5px 10px #38271918,inset 0 1px 2px #fff}
+@media(max-width:760px){
+ #categorySections{padding:17px 12px 19px;border-radius:15px}
+ #categorySections .category-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #categorySections .category-tab{min-height:58px;padding:11px 9px}
+}
 </style>
 </head>
 <body>
@@ -217,7 +255,7 @@ header{background:rgba(250,246,235,.98);border-bottom:4px double #b99a67;box-sha
 <div id="listingPage" hidden></div>
 <div id="homePage">
 <section id="featuredSection"><div class="section-head"><h2>Featured Opinion</h2><small>Most read</small></div><div class="empty">No opinion has been published yet.</div></section>
-<section><div class="section-head"><h2>Opinions by Category</h2><small>Explore published opinions</small></div><div class="controls"><input id="search" type="search" placeholder="Search opinions..."><select id="yearFilter"><option value="">All years</option></select></div><div id="categorySections"><div class="empty">Published opinions will appear here.</div></div></section>
+<section><div class="section-head"><h2>Opinions by Category</h2><small>Explore published opinions</small></div><div id="categorySections"><div class="empty">Published opinions will appear here.</div></div><div class="controls"><input id="search" type="search" placeholder="Search opinions..."><select id="yearFilter"><option value="">All years</option></select></div></section>
 <section><div class="section-head"><h2>Opinion Archive</h2><small>All published and archived articles</small></div><div class="archive-years" id="years"></div></section>
 </div>
 </main>
