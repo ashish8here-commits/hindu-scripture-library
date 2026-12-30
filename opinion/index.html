@@ -54,7 +54,7 @@ async function loadArticles(){
  const normalizeCategory=value=>String(value||"Uncategorized").trim().replace(/\s+/g," ").toLowerCase();
  const available=[...new Set(published.map(a=>String(a.category||"Uncategorized").trim()||"Uncategorized"))];
  const categoryList=[...categories,...available.filter(value=>!categories.some(category=>normalizeCategory(value)===normalizeCategory(category)))];
- let activeCategory=categoryList[0]||"Philosophy";
+ let activeCategory=published.length?String(published[0].category||"Uncategorized").trim():(categoryList[0]||"Philosophy");
  const host=document.getElementById("categorySections");
  host.innerHTML='<div class="category-tabs" id="categoryTabs" role="group" aria-label="Opinion categories"></div><div class="category-panel" id="categoryPanel"></div>';
  const tabs=document.getElementById("categoryTabs"),panel=document.getElementById("categoryPanel");
