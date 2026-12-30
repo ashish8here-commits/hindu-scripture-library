@@ -2229,6 +2229,10 @@ async function renderSection(item) {
 
       if (puranaLanguage === "hi" || puranaLanguage === "en") {
         const selectedTranslations = puranaLanguage === "hi" ? hindi : english;
+        const directVerseTranslation = puranaLanguage === "en"
+          ? String(verse.english || "").trim()
+          : "";
+
         return `
           <article class="verse-card">
             <div class="verse-number">VERSE ${escapeHTML(verse.verse_number)}</div>
@@ -2238,7 +2242,13 @@ async function renderSection(item) {
                     <p>${escapeHTML(String(translation.translation).trim())}</p>
                   </div>
                 `).join("")
-              : `<p class="status">Translation not available for this verse.</p>`}
+              : directVerseTranslation
+                ? `
+                    <div class="verse-detail" style="border:0;padding:0;margin:0">
+                      <p>${escapeHTML(directVerseTranslation)}</p>
+                    </div>
+                  `
+                : `<p class="status">Translation not available for this verse.</p>`}
           </article>
         `;
       }
