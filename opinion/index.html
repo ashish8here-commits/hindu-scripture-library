@@ -22,6 +22,70 @@ footer{background:#211d19;color:#e9dfcd;text-align:center;padding:30px 15px;font
 @media(max-width:760px){.article-view{padding:24px 19px;margin:8px 5px 25px;outline-offset:2px}.article-body{font-size:17px;text-align:left}.header-inner{padding:12px 15px}.brand-name{font-size:18px}.grid{grid-template-columns:repeat(2,1fr)}.featured{grid-template-columns:1fr}.featured-image{min-height:160px}.articles{grid-template-columns:1fr}.container{padding:24px 15px 45px}nav{gap:10px;font-size:12px}}
 @media(max-width:390px){.grid{grid-template-columns:1fr}.brand-name{font-size:16px}}
 .comments{margin-top:46px;border-top:1px solid var(--border);padding-top:10px}.comments-head{align-items:center}.comment-count{font:14px Arial,sans-serif;color:var(--muted);margin-left:8px}.comment-sort{display:flex;align-items:center;gap:7px;color:var(--muted);font:12px Arial,sans-serif}.comment-sort select{border:1px solid var(--border);border-radius:18px;padding:7px 11px;background:#fff;color:var(--black)}.comment-auth{background:#fbf8f1;border:1px solid var(--border);border-radius:10px;padding:15px;margin:16px 0}.email-signin summary{cursor:pointer;color:var(--muted);font:13px Arial,sans-serif}.email-signin .controls{margin-top:12px}.comment-composer{display:flex;gap:12px;margin:20px 0 25px;align-items:flex-start}.composer-avatar{flex:0 0 38px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#f0e5cf;color:var(--red);font-weight:bold}.composer-main{flex:1;min-width:0}.composer-main textarea,.reply-form textarea{width:100%;resize:vertical;min-height:42px;border:0;border-bottom:1px solid #b9b2a5;border-radius:0;padding:9px 2px;background:transparent;font:14px Arial,sans-serif;outline:none}.composer-main textarea:focus,.reply-form textarea:focus{border-bottom:2px solid var(--red)}.composer-actions{display:flex;align-items:center;gap:14px;margin-top:9px}.composer-actions .btn,.reply-form .btn{cursor:pointer}.text-button,.comment-link{border:0;background:none;color:var(--muted);padding:7px 4px;font:13px Arial,sans-serif;cursor:pointer}.comment-thread{margin:17px 0 20px}.comment-item{display:flex;gap:12px;align-items:flex-start}.comment-avatar{flex:0 0 38px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#f0e5cf;border:1px solid var(--gold-light);color:var(--red);font:bold 13px Arial,sans-serif;object-fit:cover;overflow:hidden}.composer-avatar{overflow:hidden}.composer-avatar img,.comment-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}.comment-content{flex:1;min-width:0}.comment-author{display:flex;align-items:center;gap:7px;margin:1px 0 5px;font:13px Arial,sans-serif}.comment-author strong{color:var(--black);font-size:13px}.comment-author small{color:var(--muted);font-size:11px}.comment-text{margin:0 0 5px!important;color:#332f29!important;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.comment-meta-actions{display:flex;gap:10px;align-items:center;margin:3px 0 8px}.comment-link{font-weight:bold}.comment-link:hover,.text-button:hover{color:var(--red)}.comment-replies{margin:10px 0 0 19px;padding-left:15px;border-left:2px solid #eee5d6}.reply-form{display:flex;gap:8px;align-items:flex-start;margin:8px 0 12px}.reply-form textarea{flex:1;min-width:0}.reply-form .btn{padding:8px 12px}.comment-status{font:11px Arial,sans-serif;color:#9a702b;margin-left:5px}@media(max-width:520px){.comments-head{align-items:flex-start;flex-direction:column}.comment-sort{align-self:flex-end}.comment-avatar,.composer-avatar{flex-basis:34px;width:34px;height:34px}.comment-replies{margin-left:8px;padding-left:10px}}
+
+/* Sanskrit pothi manuscript treatment */
+:root{--gold:#8d672e;--gold-light:#c7a66a;--red:#762c25;--black:#302519;--muted:#746247;--paper:#ead9b4;--cream:#e3cda0;--border:#9d7845}
+body{
+ background-color:#d6bd88;
+ background-image:repeating-linear-gradient(2deg,#6d4b2510 0,#6d4b2500 1px,transparent 3px,transparent 7px),radial-gradient(ellipse at 50% 15%,#f3e5c4 0%,#dfc99a 70%,#cbb17c 100%);
+ color:#302519
+}
+header{background:#e8d6ad;border-bottom:4px double #8f6b39;box-shadow:0 3px 12px #3c291b30}
+.symbol{border-radius:3px;border:2px double #9b7137;background:#ead8af;box-shadow:inset 0 0 0 3px #ead8af,inset 0 0 0 4px #b58a4c}
+.brand-name{font-family:"Noto Serif Devanagari",Georgia,serif;letter-spacing:1.5px;color:#642c25}
+.hero{position:relative;background:repeating-linear-gradient(0deg,#87642a08 0,#87642a08 1px,transparent 1px,transparent 5px),linear-gradient(90deg,#dfc796,#f0e2c0 18%,#f0e2c0 82%,#dfc796);border-bottom:5px double #98713e;padding:40px 20px 34px}
+.hero:before,.hero:after{content:"❧";position:absolute;top:45%;font-size:32px;color:#98713e;opacity:.8}
+.hero:before{left:max(18px,calc((100% - 900px)/2))}
+.hero:after{right:max(18px,calc((100% - 900px)/2));transform:scaleX(-1)}
+.ornament{font-family:"Noto Serif Devanagari",serif;color:#762c25;font-size:20px;letter-spacing:4px}
+.hero h1{font-family:"Noto Serif Devanagari",Georgia,serif;letter-spacing:0;color:#64251f;text-shadow:1px 1px #e9d5a8}
+.hero p{font-family:"Noto Serif Devanagari",Georgia,serif;color:#59452e}
+.container{max-width:1120px}
+.intro{font-family:"Noto Serif Devanagari",Georgia,serif;color:#51402b}
+.section-head{display:block;text-align:center;border-bottom:3px double #9a7542;padding:0 0 12px;position:relative}
+.section-head:after{content:"◆ ❧ ◆";display:block;color:#9a7542;font-size:13px;letter-spacing:5px;margin-top:4px}
+.section-head h2{font-family:"Noto Serif Devanagari",Georgia,serif;color:#702a24;font-size:25px}
+.section-head small{display:block;margin-top:4px;font:11px "Noto Serif Devanagari",Georgia,serif;letter-spacing:1px;color:#725d3d}
+.featured{border:4px double #9a7542;border-radius:0;background:repeating-linear-gradient(0deg,#80602b08 0,#80602b08 1px,transparent 1px,transparent 5px),#ead8b1;box-shadow:inset 0 0 0 5px #ead8b1,inset 0 0 0 6px #c4a16a,0 7px 18px #402b1825}
+.featured-image{background:repeating-linear-gradient(0deg,#85632c0c 0,#85632c0c 1px,transparent 1px,transparent 5px),#e2cca0;border-right:2px solid #b28b50}
+.featured-copy{padding:clamp(22px,4vw,42px)}
+.featured h3{font-family:"Noto Serif Devanagari",Georgia,serif;color:#6c2823}
+.eyebrow{font-family:"Noto Serif Devanagari",Georgia,serif;letter-spacing:1px;color:#7c3429}
+.read-link,.btn{border-radius:0;border:1px solid #5c241f;background:#762c25;box-shadow:2px 2px 0 #b28b50}
+.category-tab,.year{border-radius:0;border:1px solid #9a7542;background:linear-gradient(90deg,#e0c99a,#f0e2c0,#e0c99a);color:#642c25;font-family:"Noto Serif Devanagari",Georgia,serif;box-shadow:inset 0 0 0 2px #ead9b6;padding:10px 16px}
+.category-tab:hover,.category-tab.active,.year:hover{background:#762c25;color:#f2e4c2;border-color:#762c25}
+.article-card{position:relative;border:1px solid #a17b46;border-left:5px double #8b3028;border-radius:0;background:repeating-linear-gradient(0deg,#76532609 0,#76532609 1px,transparent 1px,transparent 5px),linear-gradient(110deg,#f0e2c0,#e8d5ad 55%,#f1e3c2);box-shadow:inset 0 0 0 3px #ead9b6,inset 0 0 0 4px #c3a16c,0 3px 8px #432b1718}
+.article-card h3{font-family:"Noto Serif Devanagari",Georgia,serif;color:#6b2924}
+.article-card p{font-family:"Noto Serif Devanagari",Georgia,serif;color:#51402b}
+.article-card:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 3px #ead9b6,inset 0 0 0 4px #c3a16c,0 7px 14px #432b1725}
+.empty{border:1px dashed #9a7542;border-radius:0;background:#ead9b6;color:#6a5537}
+.article-view{max-width:900px;margin:18px auto 38px;padding:clamp(30px,6vw,68px);border:5px double #8f6a38;outline:0;background:repeating-linear-gradient(0deg,#7551260a 0,#7551260a 1px,transparent 1px,transparent 6px),linear-gradient(90deg,#e4d0a5 0%,#f0e2c1 7%,#f0e2c1 93%,#e4d0a5 100%);box-shadow:inset 0 0 0 7px #ead9b7,inset 0 0 0 8px #b48c51,0 12px 28px #3b291b35}
+.article-view:before{content:"";position:absolute;pointer-events:none;inset:15px;border:1px solid #b28c53}
+.article-view:after{content:"॥ श्रीः ॥";position:absolute;top:16px;left:50%;transform:translateX(-50%);padding:0 14px;background:#eddfbc;color:#762c25;font:18px "Noto Serif Devanagari",serif;letter-spacing:2px}
+.article-view .crumb{margin-top:24px}
+.article-view h1{font-family:"Noto Serif Devanagari",Georgia,serif;text-align:center;color:#6b2822;font-weight:600;margin:18px 0 12px}
+.article-view>.meta{text-align:center;padding-bottom:17px;border-bottom:1px solid #b18a50}
+.article-body{font-family:"Noto Serif Devanagari","Nirmala UI",Georgia,serif;color:#302519;font-size:19px;line-height:2.05;text-align:justify;padding:12px 10px 0;background:linear-gradient(90deg,transparent 0,transparent 2%,#a53c3218 2.1%,transparent 2.3%,transparent 97.7%,#a53c3218 97.9%,transparent 98%)}
+.article-body p{text-indent:2.2em;margin:0 0 1.25em}
+.article-body p:first-of-type:first-letter{font-size:1.45em;font-weight:bold;color:#762c25}
+.article-body h2,.article-body h3{font-family:"Noto Serif Devanagari",Georgia,serif;color:#762c25;border-bottom:1px solid #b18a50;padding-bottom:8px}
+.article-body blockquote{border-left:4px double #8d3028;background:#e4d0a7;color:#5b3025;font-family:"Noto Serif Devanagari",Georgia,serif}
+.article-body img{border:4px double #9a7542;background:#e7d5ae;box-shadow:0 3px 10px #3d291a20}
+.article-actions{justify-content:center}
+.article-actions button{border-radius:0;border:1px solid #9a7542;background:#e8d6ad;color:#762c25}
+.comments{border-top:3px double #9a7542}
+.comment-auth{border-radius:0;background:#e8d6ad;border:1px solid #ad8952}
+.comment-avatar,.composer-avatar{border-radius:2px;background:#e0c99a;border:1px solid #9a7542;color:#762c25}
+footer{background:#3a291e;border-top:5px double #a27a42}
+@media(max-width:760px){
+ .hero:before,.hero:after{font-size:20px;opacity:.45}
+ .hero h1{font-size:32px}
+ .article-view{margin:12px 8px 28px;padding:30px 22px;border-width:3px}
+ .article-view:before{inset:9px}
+ .article-body{font-size:17px;line-height:1.95;text-align:left;padding-left:4px;padding-right:4px}
+ .section-head h2{font-size:22px}
+}
+
 </style>
 </head>
 <body>
