@@ -1182,9 +1182,7 @@ async function loadDatabase() {
 
     // Load navigation data only.
     const [scriptures, sections] = await Promise.all([
-      fetchAllRows("scriptures", [
-        { column: "published", value: true }
-      ]),
+      fetchAllRows("scriptures"),
       fetchAllRows("text_sections")
     ]);
 
