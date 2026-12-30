@@ -953,6 +953,7 @@ const catalogue = [
       {
         name: "Rigveda",
         description: "The Rigveda Samhita",
+        type: "rigveda-intro",
         children: Array.from({ length: 10 }, (_, i) => ({
           name: "Mandala " + (i + 1),
           description: "Rigveda Mandala " + (i + 1),
@@ -1379,6 +1380,72 @@ function getScriptureForCurrentPath() {
 
 
     
+function renderRigvedaIntro() {
+  main.innerHTML = `
+    ${renderBreadcrumb()}
+    <div class="browse-title">
+      <p>VEDIC LITERATURE · INTRODUCTION</p>
+      <h1>Ṛgveda</h1>
+      <p>The oldest and foundational collection of Vedic hymns, preserving poetry, ritual invocations and reflections on the natural, cosmic and human worlds.</p>
+    </div>
+    <article class="about-content" style="line-height:1.8">
+      <h2>1. Overview</h2>
+      <p>The Ṛgveda Saṃhitā is a collection of hymns (sūktas) composed in Vedic Sanskrit and addressed to deities and cosmic powers such as Agni, Indra, Soma, Varuṇa, Uṣas and the Aśvins. Its verses were transmitted through highly disciplined oral traditions and remain central to the study of Vedic religion, language, poetry and early Indian thought.</p>
+
+      <h2>2. Historical and textual background</h2>
+      <p>In Hindu tradition, the Veda is regarded as <em>śruti</em>—knowledge heard or revealed by ancient seers (ṛṣis)—and is not understood as the work of a single human author. The hymns are associated with particular seer families and were preserved through precise recitation.</p>
+      <p>Modern historical and linguistic scholarship studies the Ṛgveda as a layered composition. Its hymns are generally placed in the second millennium BCE, though the dating and chronology of individual layers remain subjects of scholarly discussion. Traditional accounts and modern historical reconstructions answer different kinds of questions and should be distinguished rather than conflated.</p>
+
+      <h2>3. Structure and organisation</h2>
+      <p>The Ṛgveda Saṃhitā is organised into ten Maṇḍalas (books), containing hymns known as Sūktas, which are composed of individual Ṛks (verses). The family Maṇḍalas—2 through 7—are particularly associated with specific priestly lineages. Maṇḍalas 1 and 10 contain substantial material from different compositional layers, while Maṇḍalas 8 and 9 have their own distinctive arrangements and themes. The received text contains just over one thousand hymns and approximately ten thousand verses; counts can vary slightly according to textual conventions.</p>
+      <p>The Ṛgveda belongs to the broader Vedic corpus. Its associated Brāhmaṇa, Āraṇyaka and Upaniṣadic traditions develop ritual, contemplative and philosophical interpretations of Vedic knowledge.</p>
+
+      <h2>4. Major themes and teachings</h2>
+      <ul>
+        <li><strong>Ṛta:</strong> cosmic order, regularity and the normative order that sustains the world.</li>
+        <li><strong>Yajña:</strong> sacrifice and reciprocal participation between human communities and the divine powers.</li>
+        <li><strong>Prayer and praise:</strong> hymns seeking protection, prosperity, insight, strength and well-being.</li>
+        <li><strong>Cosmological reflection:</strong> questions concerning creation, existence and the origins of the universe.</li>
+        <li><strong>Social and ethical life:</strong> themes of generosity, truth, cooperation, hospitality and communal well-being.</li>
+      </ul>
+
+      <h2>5. Philosophical significance</h2>
+      <p>The Ṛgveda is not a systematic philosophical treatise. Its philosophical importance lies in the questions and images that later Indian traditions developed in different ways. Hymns such as the Nāsadīya Sūkta (10.129) reflect on the origins of existence and the limits of knowledge; the Hiraṇyagarbha Sūkta (10.121) explores a source or principle associated with cosmic emergence; and the Puruṣa Sūkta (10.90) presents a cosmic vision that became influential in later theological and social interpretations.</p>
+      <p>Later schools do not interpret every hymn in the same way. Mīmāṃsā emphasises the authority and ritual function of the Veda; Vedānta reads Vedic revelation in relation to ultimate reality and liberation; and other traditions draw on Vedic passages through their own philosophical frameworks. Interpretations should therefore be attributed to the relevant school or commentator.</p>
+
+      <h2>6. Influence and legacy</h2>
+      <p>The Ṛgveda has shaped later Vedic ritual, Sanskrit learning, Hindu theology, philosophical reflection, music and cultural memory. Its oral preservation is also an important part of India's intellectual history. The text continues to be studied through traditional recitation, grammatical and ritual exegesis, comparative philology and contemporary Indological research.</p>
+
+      <h2>7. Further reading</h2>
+      <ul>
+        <li>Stephanie W. Jamison and Joel P. Brereton, <em>The Rigveda: The Earliest Religious Poetry of India</em> (2014).</li>
+        <li>Ralph T. H. Griffith, <em>The Hymns of the Rigveda</em> (translation; consult alongside more recent scholarship).</li>
+        <li>Traditional Vedic commentarial literature, especially Sāyaṇa's commentary, read with attention to its historical and interpretive context.</li>
+      </ul>
+      <p><em>Editorial note:</em> This introduction distinguishes traditional understandings from modern historical scholarship and does not present contested interpretations as settled facts.</p>
+    </article>
+    <div style="text-align:center;margin:30px 0 50px">
+      <button class="primary-btn" id="exploreRigvedaBtn" style="padding:14px 28px;font-size:16px">Explore Ṛgveda →</button>
+    </div>
+  `;
+
+  bindBreadcrumbs();
+  document.getElementById("exploreRigvedaBtn").addEventListener("click", () => {
+    const rigveda = catalogue[0].children.find(child => child.name === "Rigveda");
+    currentPath[currentPath.length - 1] = {
+      name: rigveda.name,
+      description: rigveda.description,
+      children: rigveda.children
+    };
+    history.pushState(
+      { dharmaJnana: true, path: [...currentPath] },
+      "",
+      location.href
+    );
+    renderCurrent();
+  });
+}
+
 function renderCurrent() {
   hero.style.display = "none";
 const item = currentPath[currentPath.length - 1];
@@ -1386,7 +1453,8 @@ const item = currentPath[currentPath.length - 1];
 if (!item) return renderHome();
 
 renderMusicControl();
-  
+
+  if (item.type === "rigveda-intro") return renderRigvedaIntro();
   if (item.type === "mandala") return renderMandala(item);
   if (item.type === "section") return renderSection(item);
   if (item.type === "purana-language") return renderPuranaLanguage(item);
