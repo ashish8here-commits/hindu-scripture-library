@@ -5,7 +5,8 @@
 </style></head><body>
 <header><strong>DHARMAJNANA · OPINION ADMIN</strong><a href="../" style="color:var(--red);font:13px Arial">View public page</a></header>
 <main class="wrap">
-<section class="panel" id="loginPanel"><h1>Administrator Login</h1><p class="muted">Sign in with the authorised administrator account.</p><label>Email</label><input id="email" type="email" autocomplete="username"><label>Password</label><input id="password" type="password" autocomplete="current-password"><button class="btn" id="login">Sign in</button><div id="loginMessage" class="muted"></div></section>
+<section class="panel" id="loginPanel"><h1>Administrator Login</h1><p class="muted">Sign in with the authorised administrator account.</p><label>Email</label><input id="email" type="email" autocomplete="username"><label>Password</label><input id="password" type="password" autocomplete="current-password"><button class="btn" id="login">Sign in</button><button class="btn secondary" type="button" id="forgotPassword">Forgot password?</button><div id="loginMessage" class="muted"></div></section>
+<section class="panel hidden" id="resetPanel"><h1>Set a new password</h1><p class="muted">Enter a new password for your administrator account.</p><label>New password</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8"><label>Confirm new password</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="8"><button class="btn" id="savePassword">Update password</button><div id="resetMessage" class="muted"></div></section>
 <section id="dashboard" class="hidden">
 <div class="panel"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><h1>Opinion Dashboard</h1><p class="muted">Create and manage your published opinions.</p></div><button class="btn secondary" id="logout">Sign out</button></div><div id="message"></div><button class="btn" id="newArticle">Write a new opinion</button></div>
 <section class="panel hidden" id="editorPanel"><h2 id="formTitle">New opinion</h2><input type="hidden" id="articleId"><div class="row"><div><label>Article title</label><input id="title" maxlength="180"></div><div><label>URL slug (English letters, numbers and hyphens)</label><input id="slug"></div></div><div class="row"><div><label>Category</label><select id="category"><option>Philosophy</option><option>Society</option><option>Religion & Spirituality</option><option>History</option><option>Politics & Governance</option><option>Education</option><option>Science & Knowledge</option><option>Personal Reflections</option></select></div><div><label>Publication status</label><select id="status"><option value="draft">Draft</option><option value="published">Published</option><option value="archived">Archived</option></select></div></div><label>Short introduction / excerpt</label><textarea id="excerpt" maxlength="500"></textarea><label>Optional cover image URL</label><input id="cover" type="url" placeholder="https://..."><label>Article language</label><select id="language"><option value="en">English</option><option value="hi">Hindi</option></select><label>Article content</label><div class="toolbar"><button data-cmd="bold"><b>B</b></button><button data-cmd="italic"><i>I</i></button><button data-cmd="underline"><u>U</u></button><button data-block="h2">Heading</button><button data-block="h3">Subheading</button><button data-block="blockquote">Quote</button><button data-cmd="insertUnorderedList">• List</button><button data-cmd="insertOrderedList">1. List</button><button id="linkBtn">Link</button><button id="imageBtn">Image</button></div><div id="content" class="editor" contenteditable="true" spellcheck="true"></div><div><button class="btn" id="save">Save article</button><button class="btn secondary" id="cancel">Cancel</button></div><section id="articleCommentsPanel" class="hidden" style="margin-top:24px;padding-top:18px;border-top:1px solid var(--line)"><h2>Comments on this article</h2><p class="muted">Review comments belonging to this opinion. You can permanently delete any comment here.</p><div id="articleCommentsList" class="muted">Loading comments...</div></section></section>
@@ -29,6 +30,29 @@ document.querySelectorAll("[data-block]").forEach(b=>b.onclick=()=>{document.exe
 $("linkBtn").onclick=()=>{const u=prompt("Enter link URL");if(u)document.execCommand("createLink",false,u)};
 $("imageBtn").onclick=()=>{const u=prompt("Enter image URL");if(u)document.execCommand("insertImage",false,u)};
 $("login").onclick=async()=>{const{data,error}=await sb.auth.signInWithPassword({email:$("email").value,password:$("password").value});if(error){$("loginMessage").textContent=error.message;return}await init(data.user)};
+$("forgotPassword").onclick=async()=>{
+ const email=$("email").value.trim();
+ if(!email){$("loginMessage").textContent="Enter your administrator email address first.";return}
+ $("forgotPassword").disabled=true;
+ const{error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+ $("forgotPassword").disabled=false;
+ $("loginMessage").textContent=error?error.message:"If an account exists for that email, a password-reset link has been sent. Check your inbox and spam folder.";
+};
+$("savePassword").onclick=async()=>{
+ const password=$("newPassword").value,confirmPassword=$("confirmPassword").value;
+ if(password.length<8){$("resetMessage").textContent="Use a password with at least 8 characters.";return}
+ if(password!==confirmPassword){$("resetMessage").textContent="The passwords do not match.";return}
+ $("savePassword").disabled=true;
+ const{error}=await sb.auth.updateUser({password});
+ $("savePassword").disabled=false;
+ if(error){$("resetMessage").textContent=error.message;return}
+ $("resetMessage").textContent="Password updated. Please sign in with your new password.";
+ await sb.auth.signOut();
+ $("resetPanel").classList.add("hidden");
+ $("loginPanel").classList.remove("hidden");
+ $("password").value="";
+ $("loginMessage").textContent="Your password has been changed. Sign in again.";
+};
 $("logout").onclick=async()=>{await sb.auth.signOut();location.reload()};
 async function init(u){user=u;const{data:admin,error}=await sb.from("opinion_admins").select("user_id").eq("user_id",u.id).maybeSingle();if(error||!admin){await sb.auth.signOut();$("loginMessage").textContent="This account is not authorised as an Opinion administrator.";return}$("loginPanel").classList.add("hidden");$("dashboard").classList.remove("hidden");loadList();loadAnalytics()}
 async function loadList(){const{data,error}=await sb.from("opinion_articles").select("id,title,slug,status,category,published_at").order("updated_at",{ascending:false});if(error){$("articleList").textContent=error.message;return}$("articleList").innerHTML=(data||[]).map(a=>'<div class="article-row"><div><strong>'+safe(a.title)+'</strong><div class="muted">'+safe(a.category)+' · '+safe(a.status)+' · '+safe(a.slug)+'</div></div><div><button class="btn secondary" data-edit="'+a.id+'">Edit</button><button class="btn danger" data-delete="'+a.id+'">Delete</button></div></div>').join("")||"No opinions yet.";document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>edit(b.dataset.edit));document.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>removeArticle(b.dataset.delete))}
@@ -70,5 +94,17 @@ async function removeArticleComment(id,articleId){
  msg(error?error.message:"Comment permanently deleted.");
  if(!error){loadArticleComments(articleId);loadAnalytics()}
 }
-const{data:{user:u}}=await sb.auth.getUser();if(u)await init(u);
+sb.auth.onAuthStateChange((event)=>{
+ if(event==="PASSWORD_RECOVERY"){
+  $("loginPanel").classList.add("hidden");
+  $("resetPanel").classList.remove("hidden");
+  $("resetMessage").textContent="Choose a new password for your administrator account.";
+ }
+});
+const{data:{user:u}}=await sb.auth.getUser();
+if(new URLSearchParams(location.hash.slice(1)).get("type")==="recovery"){
+ $("loginPanel").classList.add("hidden");
+ $("resetPanel").classList.remove("hidden");
+ $("resetMessage").textContent="Choose a new password for your administrator account.";
+}else if(u){await init(u)}
 </script></body></html>
