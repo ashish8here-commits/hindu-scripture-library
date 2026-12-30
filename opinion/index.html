@@ -237,9 +237,21 @@ async function loadArticles(){
  const available=[...new Set(published.map(a=>String(a.category||"Uncategorized").trim()||"Uncategorized"))];
  const categoryList=[...categories,...available.filter(value=>!categories.some(category=>normalizeCategory(value)===normalizeCategory(category)))];
  const host=document.getElementById("categorySections");
- host.innerHTML='<div class="category-tabs" id="categoryTabs" aria-label="Opinion categories">'+categoryList.map(category=>'<a class="category-tab" href="?category='+encodeURIComponent(category)+'">'+esc(category)+'</a>').join("")+'</div>';
+ host.innerHTML='<div class="category-tabs" id="categoryTabs" aria-label="Opinion categories">'+categoryList.map(category=>'<a class="category-tab" href="?category='+encodeURIComponent(category)+'">'+esc(category)+'</a>').join("")+'</div><div id="searchResults" class="opinion-category" hidden></div>';
  const search=document.getElementById("search");
- if(search)search.addEventListener("input",()=>{const term=search.value.trim().toLowerCase();document.querySelectorAll("#categoryTabs .category-tab").forEach(link=>{link.hidden=!!term&&!link.textContent.toLowerCase().includes(term)})});
+ const tabs=document.getElementById("categoryTabs");
+ const results=document.getElementById("searchResults");
+ if(search)search.addEventListener("input",()=>{
+  const term=search.value.trim().toLocaleLowerCase();
+  if(!term){tabs.hidden=false;results.hidden=true;results.innerHTML="";return}
+  const matches=published.filter(article=>{
+   const searchable=[article.title,article.excerpt,article.category,article.slug].filter(Boolean).join(" ").toLocaleLowerCase();
+   return searchable.includes(term);
+  });
+  tabs.hidden=true;
+  results.hidden=false;
+  results.innerHTML='<div class="section-head"><h2>Search Results</h2><small>'+matches.length+' '+(matches.length===1?'opinion found':'opinions found')+'</small></div>'+(matches.length?'<div class="articles">'+matches.map(card).join("")+'</div>':'<div class="empty">No matching opinions found. Try another title or keyword.</div>');
+ });
 }
 async function loadArticle(s){
  const el=document.getElementById("articlePage");
