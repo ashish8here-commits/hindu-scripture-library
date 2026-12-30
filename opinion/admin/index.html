@@ -9,7 +9,7 @@
 <section id="dashboard" class="hidden">
 <div class="panel"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><h1>Opinion Dashboard</h1><p class="muted">Create and manage your published opinions.</p></div><button class="btn secondary" id="logout">Sign out</button></div><div id="message"></div><button class="btn" id="newArticle">Write a new opinion</button></div>
 <section class="panel hidden" id="editorPanel"><h2 id="formTitle">New opinion</h2><input type="hidden" id="articleId"><div class="row"><div><label>Article title</label><input id="title" maxlength="180"></div><div><label>URL slug (English letters, numbers and hyphens)</label><input id="slug"></div></div><div class="row"><div><label>Category</label><select id="category"><option>Philosophy</option><option>Society</option><option>Religion & Spirituality</option><option>History</option><option>Politics & Governance</option><option>Education</option><option>Science & Knowledge</option><option>Personal Reflections</option></select></div><div><label>Publication status</label><select id="status"><option value="draft">Draft</option><option value="published">Published</option><option value="archived">Archived</option></select></div></div><label>Short introduction / excerpt</label><textarea id="excerpt" maxlength="500"></textarea><label>Optional cover image URL</label><input id="cover" type="url" placeholder="https://..."><label>Article language</label><select id="language"><option value="en">English</option><option value="hi">Hindi</option></select><label>Article content</label><div class="toolbar"><button data-cmd="bold"><b>B</b></button><button data-cmd="italic"><i>I</i></button><button data-cmd="underline"><u>U</u></button><button data-block="h2">Heading</button><button data-block="h3">Subheading</button><button data-block="blockquote">Quote</button><button data-cmd="insertUnorderedList">• List</button><button data-cmd="insertOrderedList">1. List</button><button id="linkBtn">Link</button><button id="imageBtn">Image</button></div><div id="content" class="editor" contenteditable="true" spellcheck="true"></div><div><button class="btn" id="save">Save article</button><button class="btn secondary" id="cancel">Cancel</button></div></section>
-<section class="panel"><h2>All opinions</h2><div id="articleList" class="muted">Loading...</div></section>
+<section class="panel"><h2>Overview</h2><div id="analytics" class="muted">Loading statistics...</div></section><section class="panel"><h2>Comment moderation</h2><p class="muted">New reader comments are held for approval.</p><div id="moderationList" class="muted">Loading comments...</div></section><section class="panel"><h2>All opinions</h2><div id="articleList" class="muted">Loading...</div></section>
 </section></main>
 <script type="module">
 import{createClient}from"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
@@ -24,7 +24,7 @@ $("linkBtn").onclick=()=>{const u=prompt("Enter link URL");if(u)document.execCom
 $("imageBtn").onclick=()=>{const u=prompt("Enter image URL");if(u)document.execCommand("insertImage",false,u)};
 $("login").onclick=async()=>{const{data,error}=await sb.auth.signInWithPassword({email:$("email").value,password:$("password").value});if(error){$("loginMessage").textContent=error.message;return}await init(data.user)};
 $("logout").onclick=async()=>{await sb.auth.signOut();location.reload()};
-async function init(u){user=u;const{data:admin,error}=await sb.from("opinion_admins").select("user_id").eq("user_id",u.id).maybeSingle();if(error||!admin){await sb.auth.signOut();$("loginMessage").textContent="This account is not authorised as an Opinion administrator.";return}$("loginPanel").classList.add("hidden");$("dashboard").classList.remove("hidden");loadList()}
+async function init(u){user=u;const{data:admin,error}=await sb.from("opinion_admins").select("user_id").eq("user_id",u.id).maybeSingle();if(error||!admin){await sb.auth.signOut();$("loginMessage").textContent="This account is not authorised as an Opinion administrator.";return}$("loginPanel").classList.add("hidden");$("dashboard").classList.remove("hidden");loadList();loadAnalytics();loadModeration()}
 async function loadList(){const{data,error}=await sb.from("opinion_articles").select("id,title,slug,status,category,published_at").order("updated_at",{ascending:false});if(error){$("articleList").textContent=error.message;return}$("articleList").innerHTML=(data||[]).map(a=>'<div class="article-row"><div><strong>'+safe(a.title)+'</strong><div class="muted">'+safe(a.category)+' · '+safe(a.status)+' · '+safe(a.slug)+'</div></div><div><button class="btn secondary" data-edit="'+a.id+'">Edit</button><button class="btn danger" data-delete="'+a.id+'">Delete</button></div></div>').join("")||"No opinions yet.";document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>edit(b.dataset.edit));document.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>removeArticle(b.dataset.delete))}
 $("newArticle").onclick=()=>{clearForm();$("editorPanel").classList.remove("hidden");$("formTitle").textContent="New opinion";window.scrollTo({top:$("editorPanel").offsetTop,behavior:"smooth"})};
 $("cancel").onclick=()=>{$("editorPanel").classList.add("hidden");clearForm()};
@@ -33,5 +33,33 @@ async function edit(id){const{data,error}=await sb.from("opinion_articles").sele
 $("save").onclick=async()=>{const title=$("title").value.trim(),slug=$("slug").value.trim(),status=$("status").value;if(!title||!slug||!$("content").innerHTML.trim()){msg("Title, URL slug and article content are required.");return}if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)){msg("Use a URL slug with lowercase English letters, numbers and hyphens.");return}const now=new Date().toISOString(),id=$("articleId").value;const lang=$("language").value;const cleanContent=DOMPurify.sanitize($("content").innerHTML,{USE_PROFILES:{html:true}});const row={title,slug,excerpt:$("excerpt").value,category:$("category").value,cover_image_url:$("cover").value||null,content_html:cleanContent,[lang==="hi"?"content_hi":"content_en"]:cleanContent,status,updated_at:now};if(!id){row.created_by=user.id;row.published_at=status==="draft"?null:now}else if(status==="draft"){row.published_at=null}else{const{data:existing}=await sb.from("opinion_articles").select("published_at").eq("id",id).single();row.published_at=existing?.published_at||now}const q=id?sb.from("opinion_articles").update(row).eq("id",id):sb.from("opinion_articles").insert(row);const{error}=await q;if(error){msg(error.message);return}msg("Article saved.");$("editorPanel").classList.add("hidden");clearForm();loadList()};
 async function removeArticle(id){if(!confirm("Permanently delete this opinion?"))return;const{error}=await sb.from("opinion_articles").delete().eq("id",id);msg(error?error.message:"Opinion deleted.");loadList()}
 function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+async function loadAnalytics(){
+ const [arts,comments,likes]=await Promise.all([
+  sb.from("opinion_articles").select("id,view_count,status"),
+  sb.from("opinion_comments").select("id,status"),
+  sb.from("opinion_likes").select("id")
+ ]);
+ if(arts.error||comments.error||likes.error){$("analytics").textContent="Statistics unavailable.";return}
+ const totalViews=(arts.data||[]).reduce((n,x)=>n+Number(x.view_count||0),0);
+ $("analytics").textContent=(arts.data||[]).length+" articles · "+(arts.data||[]).filter(x=>x.status==="published").length+" published · "+totalViews+" views · "+(likes.data||[]).length+" likes · "+(comments.data||[]).length+" comments";
+}
+async function loadModeration(){
+ const {data,error}=await sb.from("opinion_comments").select("id,article_id,user_id,body,status,created_at").order("created_at",{ascending:false}).limit(100);
+ if(error){$("moderationList").textContent=error.message;return}
+ const pending=(data||[]).filter(x=>x.status==="pending");
+ if(!pending.length){$("moderationList").textContent="No comments awaiting moderation.";return}
+ const articleIds=[...new Set(pending.map(x=>x.article_id))];
+ const {data:articles}=await sb.from("opinion_articles").select("id,title").in("id",articleIds);
+ const titles=new Map((articles||[]).map(x=>[x.id,x.title]));
+ $("moderationList").innerHTML=pending.map(x=>'<div class="article-row"><div><strong>'+safe(titles.get(x.article_id)||"Opinion")+'</strong><p>'+safe(x.body)+'</p><div class="muted">'+safe(x.user_id)+' · '+new Date(x.created_at).toLocaleString()+'</div></div><div><button class="btn" data-approve="'+x.id+'">Approve</button><button class="btn danger" data-hide="'+x.id+'">Hide</button></div></div>').join("");
+ document.querySelectorAll("[data-approve]").forEach(b=>b.onclick=()=>moderate(b.dataset.approve,"approved"));
+ document.querySelectorAll("[data-hide]").forEach(b=>b.onclick=()=>moderate(b.dataset.hide,"hidden"));
+}
+async function moderate(id,status){
+ const {error}=await sb.from("opinion_comments").update({status}).eq("id",id);
+ msg(error?error.message:"Comment moderation updated.");
+ if(!error){loadModeration();loadAnalytics()}
+}
 const{data:{user:u}}=await sb.auth.getUser();if(u)await init(u);
 </script></body></html>
