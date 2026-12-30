@@ -1320,7 +1320,25 @@ function showCategories() {
   renderHome();
 }
 function openItem(item) {
-  currentPath.push(item);
+  const selectedItem = { ...item };
+  const exactScripture = db.scriptures.find(scripture => {
+    const normalize = value => String(value || "")
+      .normalize("NFD")
+      .replace(/[\\u0300-\\u036f]/g, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]/g, "");
+    const selectedName = normalize(selectedItem.name);
+    return selectedName &&
+      (normalize(scripture.title) === selectedName ||
+       normalize(scripture.slug) === selectedName);
+  });
+
+  if (!selectedItem.type && exactScripture) {
+    selectedItem.type = "scripture-intro";
+    selectedItem.scriptureId = exactScripture.id;
+  }
+
+  currentPath.push(selectedItem);
 
   history.pushState(
     {
@@ -1446,6 +1464,72 @@ function renderRigvedaIntro() {
   });
 }
 
+function renderScriptureIntro(item) {
+  const scripture = db.scriptures.find(s => s.id === item.scriptureId) ||
+    db.scriptures.find(s => {
+      const normalize = value => String(value || "").normalize("NFD")
+        .replace(/[\\u0300-\\u036f]/g, "").toLowerCase()
+        .replace(/[^a-z0-9]/g, "");
+      const name = normalize(item.name);
+      return name && (normalize(s.title) === name || normalize(s.slug) === name);
+    });
+
+  const title = scripture?.title || item.name;
+  const description = scripture?.description || item.description ||
+    "A work preserved within the diverse textual traditions of Hindu learning.";
+  const sections = scripture
+    ? db.sections.filter(section =>
+        section.scripture_id === scripture.id && !section.parent_section_id
+      )
+    : [];
+  const sectionList = sections.length
+    ? `<ul>${sections.map(section =>
+        `<li><strong>${escapeHTML(section.title || section.section_type || "Section")}</strong>${section.section_number ? " — " + escapeHTML(section.section_number) : ""}</li>`
+      ).join("")}</ul>`
+    : "<p>The text's detailed divisions are presented in the Explore view wherever they are available in the library.</p>";
+
+  main.innerHTML = `
+    ${renderBreadcrumb()}
+    <div class="browse-title">
+      <p>DHARMAJNANA · SCRIPTURE INTRODUCTION</p>
+      <h1>${escapeHTML(title)}</h1>
+      <p>${escapeHTML(description)}</p>
+    </div>
+    <article class="about-content" style="line-height:1.8">
+      <h2>About this text</h2>
+      <p>${escapeHTML(title)} belongs to the broad and internally diverse corpus of Hindu sacred and literary traditions. Its place in the tradition, mode of transmission, textual form and interpretation should be understood in relation to its own historical and religious context.</p>
+      <p>Hindu traditions preserve texts through different modes, including śruti, remembered tradition, narrative composition, philosophical exposition, ritual instruction and devotional poetry. The authority and interpretation assigned to a work can differ across sampradāyas, philosophical schools and commentarial lineages.</p>
+
+      <h2>Textual organisation</h2>
+      ${sectionList}
+
+      <h2>Study and interpretation</h2>
+      <p>A careful study of this work considers its language, genre, internal structure, historical setting and reception. Traditional commentaries and living recitation or teaching lineages offer important interpretive perspectives. Modern textual, historical and linguistic scholarship may approach the same material through different methods and questions.</p>
+      <p>Where interpretations differ, they should be identified with the relevant tradition, school or scholar rather than presented as a single universally accepted reading. Historical dates, authorship and textual development should likewise be treated according to the evidence available for this particular work.</p>
+
+      <h2>Its place in DharmaJñāna</h2>
+      <p>This introduction is a guide to the work, not a substitute for the text itself. The Explore section presents the scripture's available divisions and language versions as organised in the library. Content availability may vary as the collection continues to develop.</p>
+    </article>
+    <div style="text-align:center;margin:30px 0 50px">
+      <button class="primary-btn" id="exploreScriptureBtn" style="padding:14px 28px;font-size:16px">Explore ${escapeHTML(title)} →</button>
+    </div>
+  `;
+
+  bindBreadcrumbs();
+  document.getElementById("exploreScriptureBtn").addEventListener("click", () => {
+    const contentItem = { ...currentPath[currentPath.length - 1] };
+    delete contentItem.type;
+    delete contentItem.scriptureId;
+    currentPath[currentPath.length - 1] = contentItem;
+    history.pushState(
+      { dharmaJnana: true, path: [...currentPath] },
+      "",
+      location.href
+    );
+    renderCurrent();
+  });
+}
+
 function renderCurrent() {
   hero.style.display = "none";
 const item = currentPath[currentPath.length - 1];
@@ -1455,6 +1539,7 @@ if (!item) return renderHome();
 renderMusicControl();
 
   if (item.type === "rigveda-intro") return renderRigvedaIntro();
+  if (item.type === "scripture-intro") return renderScriptureIntro(item);
   if (item.type === "mandala") return renderMandala(item);
   if (item.type === "section") return renderSection(item);
   if (item.type === "purana-language") return renderPuranaLanguage(item);
