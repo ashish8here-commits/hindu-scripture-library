@@ -9,7 +9,7 @@
 <section id="dashboard" class="hidden">
 <div class="panel"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><h1>Opinion Dashboard</h1><p class="muted">Create and manage your published opinions.</p></div><button class="btn secondary" id="logout">Sign out</button></div><div id="message"></div><button class="btn" id="newArticle">Write a new opinion</button></div>
 <section class="panel hidden" id="editorPanel"><h2 id="formTitle">New opinion</h2><input type="hidden" id="articleId"><div class="row"><div><label>Article title</label><input id="title" maxlength="180"></div><div><label>URL slug (English letters, numbers and hyphens)</label><input id="slug"></div></div><div class="row"><div><label>Category</label><select id="category"><option>Philosophy</option><option>Society</option><option>Religion & Spirituality</option><option>History</option><option>Politics & Governance</option><option>Education</option><option>Science & Knowledge</option><option>Personal Reflections</option></select></div><div><label>Publication status</label><select id="status"><option value="draft">Draft</option><option value="published">Published</option><option value="archived">Archived</option></select></div></div><label>Short introduction / excerpt</label><textarea id="excerpt" maxlength="500"></textarea><label>Optional cover image URL</label><input id="cover" type="url" placeholder="https://..."><label>Article language</label><select id="language"><option value="en">English</option><option value="hi">Hindi</option></select><label>Article content</label><div class="toolbar"><button data-cmd="bold"><b>B</b></button><button data-cmd="italic"><i>I</i></button><button data-cmd="underline"><u>U</u></button><button data-block="h2">Heading</button><button data-block="h3">Subheading</button><button data-block="blockquote">Quote</button><button data-cmd="insertUnorderedList">• List</button><button data-cmd="insertOrderedList">1. List</button><button id="linkBtn">Link</button><button id="imageBtn">Image</button></div><div id="content" class="editor" contenteditable="true" spellcheck="true"></div><div><button class="btn" id="save">Save article</button><button class="btn secondary" id="cancel">Cancel</button></div><section id="articleCommentsPanel" class="hidden" style="margin-top:24px;padding-top:18px;border-top:1px solid var(--line)"><h2>Comments on this article</h2><p class="muted">Review comments belonging to this opinion. You can permanently delete any comment here.</p><div id="articleCommentsList" class="muted">Loading comments...</div></section></section>
-<section class="panel"><h2>Overview</h2><div id="analytics" class="muted">Loading statistics...</div></section><section class="panel"><h2>Comment moderation</h2><p class="muted">New reader comments are held for approval.</p><div id="moderationList" class="muted">Loading comments...</div></section><section class="panel"><h2>All opinions</h2><div id="articleList" class="muted">Loading...</div></section>
+<section class="panel"><h2>Overview</h2><div id="analytics" class="muted">Loading statistics...</div></section><section class="panel"><h2>All opinions</h2><div id="articleList" class="muted">Loading...</div></section>
 </section></main>
 <script type="module">
 import{createClient}from"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
@@ -24,7 +24,7 @@ $("linkBtn").onclick=()=>{const u=prompt("Enter link URL");if(u)document.execCom
 $("imageBtn").onclick=()=>{const u=prompt("Enter image URL");if(u)document.execCommand("insertImage",false,u)};
 $("login").onclick=async()=>{const{data,error}=await sb.auth.signInWithPassword({email:$("email").value,password:$("password").value});if(error){$("loginMessage").textContent=error.message;return}await init(data.user)};
 $("logout").onclick=async()=>{await sb.auth.signOut();location.reload()};
-async function init(u){user=u;const{data:admin,error}=await sb.from("opinion_admins").select("user_id").eq("user_id",u.id).maybeSingle();if(error||!admin){await sb.auth.signOut();$("loginMessage").textContent="This account is not authorised as an Opinion administrator.";return}$("loginPanel").classList.add("hidden");$("dashboard").classList.remove("hidden");loadList();loadAnalytics();loadModeration()}
+async function init(u){user=u;const{data:admin,error}=await sb.from("opinion_admins").select("user_id").eq("user_id",u.id).maybeSingle();if(error||!admin){await sb.auth.signOut();$("loginMessage").textContent="This account is not authorised as an Opinion administrator.";return}$("loginPanel").classList.add("hidden");$("dashboard").classList.remove("hidden");loadList();loadAnalytics()}
 async function loadList(){const{data,error}=await sb.from("opinion_articles").select("id,title,slug,status,category,published_at").order("updated_at",{ascending:false});if(error){$("articleList").textContent=error.message;return}$("articleList").innerHTML=(data||[]).map(a=>'<div class="article-row"><div><strong>'+safe(a.title)+'</strong><div class="muted">'+safe(a.category)+' · '+safe(a.status)+' · '+safe(a.slug)+'</div></div><div><button class="btn secondary" data-edit="'+a.id+'">Edit</button><button class="btn danger" data-delete="'+a.id+'">Delete</button></div></div>').join("")||"No opinions yet.";document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>edit(b.dataset.edit));document.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>removeArticle(b.dataset.delete))}
 $("newArticle").onclick=()=>{clearForm();$("editorPanel").classList.remove("hidden");$("formTitle").textContent="New opinion";window.scrollTo({top:$("editorPanel").offsetTop,behavior:"smooth"})};
 $("cancel").onclick=()=>{$("editorPanel").classList.add("hidden");clearForm()};
@@ -44,23 +44,7 @@ async function loadAnalytics(){
  const totalViews=(arts.data||[]).reduce((n,x)=>n+Number(x.view_count||0),0);
  $("analytics").textContent=(arts.data||[]).length+" articles · "+(arts.data||[]).filter(x=>x.status==="published").length+" published · "+totalViews+" views · "+(likes.data||[]).length+" likes · "+(comments.data||[]).length+" comments";
 }
-async function loadModeration(){
- const {data,error}=await sb.from("opinion_comments").select("id,article_id,user_id,body,status,created_at").eq("status","pending").order("created_at",{ascending:false});
- if(error){$("moderationList").textContent=error.message;return}
- const comments=data||[];
- if(!comments.length){$("moderationList").textContent="No comments awaiting approval.";return}
- const articleIds=[...new Set(comments.map(x=>x.article_id))];
- const userIds=[...new Set(comments.map(x=>x.user_id))];
- const [{data:articles},{data:profiles}]=await Promise.all([
-  sb.from("opinion_articles").select("id,title").in("id",articleIds),
-  sb.from("opinion_profiles").select("user_id,display_name").in("user_id",userIds)
- ]);
- const titles=new Map((articles||[]).map(x=>[x.id,x.title]));
- const names=new Map((profiles||[]).map(x=>[x.user_id,x.display_name]));
- $("moderationList").innerHTML=comments.map(x=>'<div class="article-row"><div><strong>'+safe(titles.get(x.article_id)||"Opinion")+'</strong><p>'+safe(x.body)+'</p><div class="muted">'+safe(names.get(x.user_id)||"Reader")+' · '+new Date(x.created_at).toLocaleString()+'</div></div><div><button class="btn" data-approve="'+x.id+'">Approve</button><button class="btn secondary" data-hide="'+x.id+'">Reject</button></div></div>').join("");
- document.querySelectorAll("[data-approve]").forEach(b=>b.onclick=()=>moderate(b.dataset.approve,"approved"));
- document.querySelectorAll("[data-hide]").forEach(b=>b.onclick=()=>moderate(b.dataset.hide,"hidden"));
-}
+async function loadArticleCommentsForCurrentArticle(){const articleId=$("articleId").value;if(articleId)await loadArticleComments(articleId)}
 async function loadArticleComments(articleId){
  $("articleCommentsPanel").classList.remove("hidden");
  $("articleCommentsList").textContent="Loading comments...";
@@ -71,8 +55,15 @@ async function loadArticleComments(articleId){
  const ids=[...new Set(comments.map(x=>x.user_id))];
  const {data:profiles}=await sb.from("opinion_profiles").select("user_id,display_name").in("user_id",ids);
  const names=new Map((profiles||[]).map(x=>[x.user_id,x.display_name]));
- $("articleCommentsList").innerHTML=comments.map(x=>'<div class="article-row"><div><strong>'+safe(names.get(x.user_id)||"Reader")+'</strong><p>'+safe(x.body)+'</p><div class="muted">'+safe(x.status)+' · '+new Date(x.created_at).toLocaleString()+'</div></div><button class="btn danger" data-delete-article-comment="'+x.id+'">Delete permanently</button></div>').join("");
+ $("articleCommentsList").innerHTML=comments.map(x=>'<div class="article-row"><div><strong>'+safe(names.get(x.user_id)||"Reader")+'</strong><p>'+safe(x.body)+'</p><div class="muted">'+safe(x.status)+' · '+new Date(x.created_at).toLocaleString()+'</div></div><div>'+(x.status==="pending"?'<button class="btn" data-article-approve="'+x.id+'">Approve</button>':'<button class="btn secondary" data-article-reject="'+x.id+'">Reject</button>')+' <button class="btn danger" data-delete-article-comment="'+x.id+'">Delete permanently</button></div></div>').join("");
+ document.querySelectorAll("[data-article-approve]").forEach(b=>b.onclick=()=>moderateArticleComment(b.dataset.articleApprove,"approved",articleId));
+ document.querySelectorAll("[data-article-reject]").forEach(b=>b.onclick=()=>moderateArticleComment(b.dataset.articleReject,"hidden",articleId));
  document.querySelectorAll("[data-delete-article-comment]").forEach(b=>b.onclick=()=>removeArticleComment(b.dataset.deleteArticleComment,articleId));
+}
+async function moderateArticleComment(id,status,articleId){
+ const {error}=await sb.from("opinion_comments").update({status}).eq("id",id);
+ msg(error?error.message:"Comment moderation updated.");
+ if(!error){loadArticleComments(articleId);loadAnalytics()}
 }
 async function removeArticleComment(id,articleId){
  if(!confirm("Permanently delete this comment and its replies? This cannot be undone."))return;
@@ -83,7 +74,7 @@ async function removeArticleComment(id,articleId){
 async function moderate(id,status){
  const {error}=await sb.from("opinion_comments").update({status}).eq("id",id);
  msg(error?error.message:"Comment moderation updated.");
- if(!error){loadModeration();loadAnalytics()}
+ if(!error){loadArticleCommentsForCurrentArticle();loadAnalytics()}
 }
 const{data:{user:u}}=await sb.auth.getUser();if(u)await init(u);
 </script></body></html>
