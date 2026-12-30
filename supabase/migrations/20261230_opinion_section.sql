@@ -129,7 +129,7 @@ create or replace function public.guard_opinion_comment_updates()
 returns trigger
 language plpgsql
 set search_path = ''
-as $
+as $$
 begin
   if not public.is_opinion_admin() then
     if new.user_id <> old.user_id
@@ -142,7 +142,7 @@ begin
   new.updated_at := now();
   return new;
 end;
-$;
+$$;
 
 drop trigger if exists opinion_comment_update_guard on public.opinion_comments;
 create trigger opinion_comment_update_guard
