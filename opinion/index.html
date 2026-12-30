@@ -106,7 +106,7 @@ async function setupComments(articleId){
   const profileMap=new Map(profiles.map(x=>[x.user_id,x]));
   const childrenByParent=new Map();
   for(const item of ordered){const parent=item.parent_id||null;if(!childrenByParent.has(parent))childrenByParent.set(parent,[]);childrenByParent.get(parent).push(item)}
-  const initials=name=>String(name||"Reader").trim().split(/\\s+/).slice(0,2).map(part=>part[0]||"").join("").toUpperCase();
+  const initials=name=>String(name||"Reader").trim().split(/\s+/).slice(0,2).map(part=>part[0]||"").join("").toUpperCase();
   function render(parent=null){
    const children=childrenByParent.get(parent)||[];
    return children.map(x=>{
