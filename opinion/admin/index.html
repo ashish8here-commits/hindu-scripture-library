@@ -45,7 +45,7 @@ async function loadAnalytics(){
  $("analytics").textContent=(arts.data||[]).length+" articles · "+(arts.data||[]).filter(x=>x.status==="published").length+" published · "+totalViews+" views · "+(likes.data||[]).length+" likes · "+(comments.data||[]).length+" comments";
 }
 async function loadModeration(){
- const {data,error}=await sb.from("opinion_comments").select("id,article_id,user_id,body,status,created_at").order("created_at",{ascending:false}).limit(100);
+ const {data,error}=await sb.from("opinion_comments").select("id,article_id,user_id,body,status,created_at").order("created_at",{ascending:false});
  if(error){$("moderationList").textContent=error.message;return}
  const comments=data||[];
  if(!comments.length){$("moderationList").textContent="No comments have been submitted.";return}
