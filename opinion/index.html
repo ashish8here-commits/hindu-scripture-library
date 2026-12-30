@@ -87,7 +87,7 @@ async function loadArticle(s){
 async function setupComments(articleId){
  const authBox=document.getElementById("commentAuth"),composer=document.getElementById("commentComposer"),list=document.getElementById("commentList"),message=document.getElementById("commentAuthMessage");
  let currentUser=null;
- async function refreshAuth(){const {data}=await supabase.auth.getUser();currentUser=data.user||null;if(currentUser){await ensureProfile()}authBox.hidden=!!currentUser;composer.hidden=!currentUser;if(currentUser){const {data:profile}=await supabase.from("opinion_profiles").select("display_name,avatar_url").eq("user_id",currentUser.id).maybeSingle();const avatar=document.getElementById("composerAvatar");avatar.innerHTML=profile?.avatar_url?`<img src="${esc(profile.avatar_url)}" alt="">`:esc(initials(profile?.display_name||currentUser.email||"U"))}await loadComments()}
+ async function refreshAuth(){const {data}=await supabase.auth.getSession();currentUser=data.session?.user||null;authBox.hidden=!!currentUser;composer.hidden=!currentUser;if(currentUser){void ensureProfile();supabase.from("opinion_profiles").select("display_name,avatar_url").eq("user_id",currentUser.id).maybeSingle().then(({data:profile})=>{const avatar=document.getElementById("composerAvatar");avatar.innerHTML=profile?.avatar_url?`<img src="${esc(profile.avatar_url)}" alt="">`:esc(initials(profile?.display_name||currentUser.email||"U"))})}}
  function emailDisplayName(email){const local=String(email||"").split("@")[0].replace(/[._+-]+/g," ").trim();return local?local.split(/\s+/).map(part=>part.charAt(0).toUpperCase()+part.slice(1)).join(" "):"Reader"}
   async function ensureProfile(){const displayName=emailDisplayName(currentUser.email);const {error}=await supabase.from("opinion_profiles").upsert({user_id:currentUser.id,display_name:displayName,updated_at:new Date().toISOString()},{onConflict:"user_id"});if(error)message.textContent="Could not save your commenter name: "+error.message}
  async function loadComments(){
@@ -116,7 +116,8 @@ async function setupComments(articleId){
  document.getElementById("commentSignUp").onclick=async()=>{const email=document.getElementById("commentEmail").value.trim();const password=document.getElementById("commentPassword").value;const displayName=emailDisplayName(email);const {error}=await supabase.auth.signUp({email,password,options:{data:{display_name:displayName}}});message.textContent=error?.message||"Account created. Check your email if confirmation is required, then sign in. Your display name will be based on your email address."};
  document.getElementById("commentSignOut").onclick=async()=>{await supabase.auth.signOut();await refreshAuth()};
  document.getElementById("postComment").onclick=()=>{const body=document.getElementById("commentText").value.trim();if(body)post(body)};document.getElementById("commentSort").onchange=loadComments;
- await refreshAuth();
+ void loadComments();
+ void refreshAuth();
 }
 function url(s){return "./?article="+encodeURIComponent(s)}function date(v){return v?new Date(v).toLocaleDateString(undefined,{day:"numeric",month:"long",year:"numeric"}):""}function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 </script>
