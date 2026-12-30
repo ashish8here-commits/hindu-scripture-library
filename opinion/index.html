@@ -294,9 +294,6 @@ async function setupComments(articleId){
    }).join("");
   }
   list.innerHTML=render()||'<div class="empty">No comments yet. Start the discussion.</div>';
-  const rendered=performance.now();
-  const timing=document.getElementById("commentLoadTime");
-  if(timing)timing.textContent=visible.length+' comments · data '+Math.round(commentsFetched-started)+' ms · profiles '+Math.round(profilesFetched-commentsFetched)+' ms · render '+Math.round(rendered-profilesFetched)+' ms';
   list.querySelectorAll("[data-reply]").forEach(b=>b.onclick=()=>{const slot=document.getElementById("reply-"+b.dataset.reply);if(slot.innerHTML){slot.innerHTML="";return}slot.innerHTML='<div class="reply-form"><textarea rows="2" maxlength="10000" placeholder="Write a reply..."></textarea><button class="btn" type="button">Reply</button><button class="text-button" type="button">Cancel</button></div>';const form=slot.firstElementChild,area=form.querySelector("textarea"),buttons=form.querySelectorAll("button");buttons[0].onclick=()=>{if(area.value.trim())post(area.value.trim(),b.dataset.reply)};buttons[1].onclick=()=>slot.innerHTML="";area.focus()});
   list.querySelectorAll("[data-edit-comment]").forEach(b=>b.onclick=async()=>{const row=visible.find(x=>x.id===b.dataset.editComment);const body=prompt("Edit your comment",row?.body||"");if(body?.trim()){const {error}=await supabase.from("opinion_comments").update({body:body.trim()}).eq("id",row.id);if(error)message.textContent=error.message;else await loadComments()}});
   list.querySelectorAll("[data-delete-comment]").forEach(b=>b.onclick=async()=>{if(!confirm("Delete this comment?"))return;const {error}=await supabase.from("opinion_comments").delete().eq("id",b.dataset.deleteComment);if(error)message.textContent=error.message;else await loadComments()});
