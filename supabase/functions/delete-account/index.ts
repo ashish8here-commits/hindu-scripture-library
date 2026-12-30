@@ -1,47 +1,39 @@
-// Supabase Edge Function: delete-account
-// Deploy with: supabase functions deploy delete-account
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-};
-
+const corsHeaders = {"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"authorization, x-client-info, apikey, content-type","Access-Control-Allow-Methods":"POST, OPTIONS"};
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
-  const json = (status: number, body: Record<string, unknown>) =>
-    new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+  const json = (status: number, body: Record<string, unknown>) => new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, "Content-Type": "application/json" } });
   if (req.method !== "POST") return json(405, { error: "Method not allowed" });
-
-  const authorization = req.headers.get("Authorization") || "";
-  const token = authorization.startsWith("Bearer ") ? authorization.slice(7) : "";
-  if (!token) return json(401, { error: "Authentication required" });
-
-  const url = Deno.env.get("SUPABASE_URL");
-  const anonKey = Deno.env.get("SUPABASE_ANON_KEY");
-  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-  if (!url || !anonKey || !serviceKey) return json(500, { error: "Server configuration is incomplete" });
-
-  const userClient = createClient(url, anonKey, { global: { headers: { Authorization: `Bearer ${token}` } } });
-  const { data: { user }, error: userError } = await userClient.auth.getUser(token);
+  const auth = req.headers.get("Authorization") || "";
+  const jwt = auth.startsWith("Bearer ") ? auth.slice(7) : "";
+  if (!jwt) return json(401, { error: "Authentication required" });
+  const url = Deno.env.get("SUPABASE_URL"), anon = Deno.env.get("SUPABASE_ANON_KEY"), service = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if (!url || !anon || !service) return json(500, { error: "Server configuration is incomplete" });
+  const body = await req.json().catch(() => ({}));
+  if (body.confirmation !== "DELETE") return json(400, { error: "Deletion confirmation is required" });
+  const contact = typeof body.contact === "string" ? body.contact.trim() : "";
+  const kind = body.contact_type;
+  const otp = typeof body.otp === "string" ? body.otp.trim() : "";
+  if (!contact || !/^\d{6}$/.test(otp) || (kind !== "email" && kind !== "phone")) return json(400, { error: "A valid contact and six-digit verification code are required" });
+  const userClient = createClient(url, anon, { global: { headers: { Authorization: "Bearer " + jwt } } });
+  const { data: { user }, error: userError } = await userClient.auth.getUser(jwt);
   if (userError || !user) return json(401, { error: "Session is invalid. Sign in again." });
-
-  const { confirmation } = await req.json().catch(() => ({}));
-  if (confirmation !== "DELETE") return json(400, { error: "Deletion confirmation is required" });
-
-  const admin = createClient(url, serviceKey);
+  const expectedContact = kind === "email" ? user.email : user.phone;
+  if (!expectedContact || expectedContact.toLowerCase() !== contact.toLowerCase()) return json(403, { error: "Choose a contact method verified on this account." });
+  const verifier = createClient(url, anon);
+  const verified = kind === "email" ? await verifier.auth.verifyOtp({ email: contact, token: otp, type: "email" }) : await verifier.auth.verifyOtp({ phone: contact, token: otp, type: "sms" });
+  if (verified.error || !verified.data.user || verified.data.user.id !== user.id) return json(401, { error: "The verification code is invalid, expired, or belongs to another account." });
+  const admin = createClient(url, service);
   const { data: adminRecord, error: adminError } = await admin.from("opinion_admins").select("user_id").eq("user_id", user.id).maybeSingle();
   if (adminError) return json(500, { error: "Could not verify account permissions" });
-  if (adminRecord) return json(403, { error: "Administrator accounts cannot be deleted through this page. Transfer administrator access first." });
-
+  if (adminRecord) return json(403, { error: "Administrator accounts cannot be deleted through this page." });
   const { data: objects, error: listError } = await admin.storage.from("reader-avatars").list(user.id);
-  if (!listError && objects?.length) {
-    const paths = objects.map((object) => `${user.id}/${object.name}`);
+  if (listError) return json(500, { error: "Could not inspect profile photo storage. Account was not deleted." });
+  if (objects?.length) {
+    const paths = objects.map((object) => user.id + "/" + object.name);
     const { error: storageError } = await admin.storage.from("reader-avatars").remove(paths);
     if (storageError) return json(500, { error: "Could not remove profile photo. Account was not deleted." });
   }
-
   const { error: deleteError } = await admin.auth.admin.deleteUser(user.id);
   if (deleteError) return json(500, { error: "Account deletion failed: " + deleteError.message });
   return json(200, { success: true });
