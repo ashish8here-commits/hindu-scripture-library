@@ -15,7 +15,7 @@
 <script type="module">
 import{createClient}from"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 import DOMPurify from "https://cdn.jsdelivr.net/npm/dompurify@3.2.6/+esm";
-const sb=createClient("https://kkwhudsghnyfwotyyjiy.supabase.co","sb_publishable_l_D_xbYG3qgO9oYWs7GhMA_MVwyrH42");
+const sb=createClient("https://kkwhudsghnyfwotyyjiy.supabase.co","sb_publishable_l_D_xbYG3qgO9oYWs7GhMA_MVwyrH42",{auth:{detectSessionInUrl:false,persistSession:true,autoRefreshToken:true}});
 const $=id=>document.getElementById(id);let user=null;
 
 // On the first phone/browser Back action, return to the public Opinion page.
@@ -39,6 +39,8 @@ $("forgotPassword").onclick=async()=>{
  $("loginMessage").textContent=error?error.message:"If an account exists for that email, a password-reset link has been sent. Check your inbox and spam folder.";
 };
 $("savePassword").onclick=async()=>{
+ const {data:{session}}=await sb.auth.getSession();
+ if(!session){$("resetMessage").textContent="Your password-reset session is missing or expired. Request a new reset email and open its link in this browser.";return}
  const password=$("newPassword").value,confirmPassword=$("confirmPassword").value;
  if(password.length<8){$("resetMessage").textContent="Use a password with at least 8 characters.";return}
  if(password!==confirmPassword){$("resetMessage").textContent="The passwords do not match.";return}
@@ -94,17 +96,52 @@ async function removeArticleComment(id,articleId){
  msg(error?error.message:"Comment permanently deleted.");
  if(!error){loadArticleComments(articleId);loadAnalytics()}
 }
-sb.auth.onAuthStateChange((event)=>{
- if(event==="PASSWORD_RECOVERY"){
-  $("loginPanel").classList.add("hidden");
-  $("resetPanel").classList.remove("hidden");
-  $("resetMessage").textContent="Choose a new password for your administrator account.";
- }
-});
-const{data:{user:u}}=await sb.auth.getUser();
-if(new URLSearchParams(location.hash.slice(1)).get("type")==="recovery"){
+function showResetForm(){
  $("loginPanel").classList.add("hidden");
+ $("dashboard").classList.add("hidden");
  $("resetPanel").classList.remove("hidden");
- $("resetMessage").textContent="Choose a new password for your administrator account.";
-}else if(u){await init(u)}
+ $("resetMessage").textContent="Recovery session verified. Choose a new password.";
+}
+sb.auth.onAuthStateChange((event)=>{
+ if(event==="PASSWORD_RECOVERY") showResetForm();
+});
+async function establishRecoverySession(){
+ const query=new URLSearchParams(location.search);
+ const hash=new URLSearchParams(location.hash.slice(1));
+ const code=query.get("code");
+ const tokenHash=query.get("token_hash")||hash.get("token_hash");
+ const hashAccess=hash.get("access_token");
+ const hashRefresh=hash.get("refresh_token");
+ const recoveryRequested=query.get("type")==="recovery"||hash.get("type")==="recovery"||!!code||!!tokenHash;
+ if(code){
+  const {error}=await sb.auth.exchangeCodeForSession(code);
+  if(error) throw error;
+ }else if(tokenHash){
+  const {error}=await sb.auth.verifyOtp({token_hash:tokenHash,type:"recovery"});
+  if(error) throw error;
+ }else if(hashAccess&&hashRefresh){
+  const {error}=await sb.auth.setSession({access_token:hashAccess,refresh_token:hashRefresh});
+  if(error) throw error;
+ }
+ if(recoveryRequested){
+  const {data:{session},error}=await sb.auth.getSession();
+  if(error) throw error;
+  if(!session) throw new Error("Supabase did not establish a recovery session. Request a new password-reset email and open the newest link.");
+  history.replaceState({},document.title,location.pathname);
+  showResetForm();
+  return true;
+ }
+ return false;
+}
+try{
+ const isRecovery=await establishRecoverySession();
+ if(!isRecovery){
+  const {data:{user:u}}=await sb.auth.getUser();
+  if(u) await init(u);
+ }
+}catch(error){
+ $("loginMessage").textContent=error.message;
+ $("resetPanel").classList.add("hidden");
+ $("loginPanel").classList.remove("hidden");
+}
 </script></body></html>
