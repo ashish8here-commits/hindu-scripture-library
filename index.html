@@ -940,6 +940,7 @@ footer strong {
 
 <script type="module">
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+import introductions from "./scripture-introductions.js";
 
 const SUPABASE_URL = "https://kkwhudsghnyfwotyyjiy.supabase.co";
 const SUPABASE_KEY = "sb_publishable_l_D_xbYG3qgO9oYWs7GhMA_MVwyrH42";
@@ -1333,9 +1334,12 @@ function openItem(item) {
        normalize(scripture.slug) === selectedName);
   });
 
-  if (!selectedItem.type && exactScripture) {
+  if (
+    !selectedItem.type &&
+    (exactScripture || introductions[selectedItem.name])
+  ) {
     selectedItem.type = "scripture-intro";
-    selectedItem.scriptureId = exactScripture.id;
+    if (exactScripture) selectedItem.scriptureId = exactScripture.id;
   }
 
   currentPath.push(selectedItem);
@@ -1474,9 +1478,10 @@ function renderScriptureIntro(item) {
       return name && (normalize(s.title) === name || normalize(s.slug) === name);
     });
 
+  const content = introductions[item.name] || introductions[scripture?.title] || null;
   const title = scripture?.title || item.name;
-  const description = scripture?.description || item.description ||
-    "A work preserved within the diverse textual traditions of Hindu learning.";
+  const description = content?.overview || scripture?.description ||
+    item.description || "This catalogue entry is being prepared for a dedicated, text-based introduction.";
   const sections = scripture
     ? db.sections.filter(section =>
         section.scripture_id === scripture.id && !section.parent_section_id
@@ -1486,29 +1491,31 @@ function renderScriptureIntro(item) {
     ? `<ul>${sections.map(section =>
         `<li><strong>${escapeHTML(section.title || section.section_type || "Section")}</strong>${section.section_number ? " — " + escapeHTML(section.section_number) : ""}</li>`
       ).join("")}</ul>`
-    : "<p>The text's detailed divisions are presented in the Explore view wherever they are available in the library.</p>";
+    : "<p>The detailed divisions will appear here as the text is added to the library.</p>";
 
   main.innerHTML = `
     ${renderBreadcrumb()}
     <div class="browse-title">
-      <p>DHARMAJNANA · SCRIPTURE INTRODUCTION</p>
+      <p>DHARMAJNANA · ${escapeHTML(content?.kind || "SCRIPTURE")} INTRODUCTION</p>
       <h1>${escapeHTML(title)}</h1>
       <p>${escapeHTML(description)}</p>
     </div>
     <article class="about-content" style="line-height:1.8">
-      <h2>About this text</h2>
-      <p>${escapeHTML(title)} belongs to the broad and internally diverse corpus of Hindu sacred and literary traditions. Its place in the tradition, mode of transmission, textual form and interpretation should be understood in relation to its own historical and religious context.</p>
-      <p>Hindu traditions preserve texts through different modes, including śruti, remembered tradition, narrative composition, philosophical exposition, ritual instruction and devotional poetry. The authority and interpretation assigned to a work can differ across sampradāyas, philosophical schools and commentarial lineages.</p>
+      <h2>Overview and textual identity</h2>
+      <p>${escapeHTML(description)}</p>
 
-      <h2>Textual organisation</h2>
+      <h2>Textual structure</h2>
+      <p>${escapeHTML(content?.structure || "The organisation of this work will be described from its textual divisions and recognised recensions.")}</p>
       ${sectionList}
 
-      <h2>Study and interpretation</h2>
-      <p>A careful study of this work considers its language, genre, internal structure, historical setting and reception. Traditional commentaries and living recitation or teaching lineages offer important interpretive perspectives. Modern textual, historical and linguistic scholarship may approach the same material through different methods and questions.</p>
-      <p>Where interpretations differ, they should be identified with the relevant tradition, school or scholar rather than presented as a single universally accepted reading. Historical dates, authorship and textual development should likewise be treated according to the evidence available for this particular work.</p>
+      <h2>Principal themes and teachings</h2>
+      <p>${escapeHTML(content?.themes || "Its principal themes will be established from the work itself and its recognised interpretive traditions.")}</p>
 
-      <h2>Its place in DharmaJñāna</h2>
-      <p>This introduction is a guide to the work, not a substitute for the text itself. The Explore section presents the scripture's available divisions and language versions as organised in the library. Content availability may vary as the collection continues to develop.</p>
+      <h2>Historical and intellectual significance</h2>
+      <p>${escapeHTML(content?.significance || "Its historical significance will be discussed with reference to its textual history, reception and place within the relevant tradition.")}</p>
+
+      <h2>Interpretive approach</h2>
+      <p>DharmaJñāna distinguishes the claims made within a religious tradition, the evidence available from the text and its transmission, and interpretations developed by modern scholarship. Where schools, recensions or commentarial lineages disagree, those differences should be identified rather than presented as a single consensus.</p>
     </article>
     <div style="text-align:center;margin:30px 0 50px">
       <button class="primary-btn" id="exploreScriptureBtn" style="padding:14px 28px;font-size:16px">Explore ${escapeHTML(title)} →</button>
