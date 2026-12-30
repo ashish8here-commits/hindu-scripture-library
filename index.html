@@ -939,7 +939,7 @@ footer strong {
       <button data-nav="scriptures">Scriptures</button>
       <button data-nav="about">About</button>
       <button data-nav="contact">Contact</button>
-      <a class="account-nav" href="./account/">Login</a>
+      <a class="account-nav" id="accountNavLink" href="./account/">My Account</a>
     </nav>
   </div>
 </header>
@@ -974,6 +974,15 @@ import introductions from "./scripture-introductions.js";
 const SUPABASE_URL = "https://kkwhudsghnyfwotyyjiy.supabase.co";
 const SUPABASE_KEY = "sb_publishable_l_D_xbYG3qgO9oYWs7GhMA_MVwyrH42";
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const accountNavLink = document.getElementById("accountNavLink");
+async function refreshAccountNav() {
+  if (!accountNavLink) return;
+  const { data: { session } } = await supabase.auth.getSession();
+  accountNavLink.textContent = session ? "My Account" : "My Account";
+}
+void refreshAccountNav();
+supabase.auth.onAuthStateChange(() => { void refreshAccountNav(); });
 
 const catalogue = [
   {
@@ -2314,6 +2323,27 @@ async function fetchSectionQueryWithTimeout(query, label) {
   }
 }
 
+async function recordReadingHistory(section, item, scripture, language) {
+  try {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session?.user?.id || !scripture?.id || !section?.id) return;
+
+    const { error } = await supabase.from("reading_history").upsert({
+      user_id: session.user.id,
+      scripture_id: scripture.id,
+      section_id: section.id,
+      scripture_title: scripture.title || "Scripture",
+      section_title: section.title || item.name || "Section",
+      language: language || "all",
+      last_read_at: new Date().toISOString()
+    }, { onConflict: "user_id,section_id,language" });
+
+    if (error) console.error("Reading history could not be saved:", error.message);
+  } catch (error) {
+    console.error("Reading history could not be saved:", error);
+  }
+}
+
 async function renderSection(item) {
   const section = db.sections.find(s => s.id === item.sectionId);
 
@@ -2579,6 +2609,7 @@ async function renderSection(item) {
     `;
 
     bindBreadcrumbs();
+    void recordReadingHistory(section, item, currentScripture, puranaLanguage);
 
   } catch (err) {
     console.error("Section loading error:", err);
@@ -3013,7 +3044,26 @@ nav.querySelectorAll("[data-nav]").forEach(btn => {
 });
 
 await loadDatabase();
-renderHome();
+
+const requestedSectionId = new URLSearchParams(location.search).get("section");
+if (requestedSectionId) {
+  const requestedSection = db.sections.find(section => section.id === requestedSectionId);
+  if (requestedSection) {
+    const requestedScripture = db.scriptures.find(scripture => scripture.id === requestedSection.scripture_id);
+    currentPath = [{
+      name: requestedSection.title || "Section",
+      type: "section",
+      sectionId: requestedSection.id,
+      scriptureId: requestedSection.scripture_id
+    }];
+    hero.style.display = "none";
+    renderCurrent();
+  } else {
+    renderHome();
+  }
+} else {
+  renderHome();
+}
 </script>
 </body>
 </html>
