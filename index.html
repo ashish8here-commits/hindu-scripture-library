@@ -1343,29 +1343,63 @@ function showCategories() {
   hero.style.display = "none";
   renderHome();
 }
+function normalizeAvailabilityName(value) {
+  return String(value || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, "");
+}
+
+const availabilityAliases = {
+  "ramayana": ["valmikiramayana", "ramayanam"],
+  "valmikiramayana": ["ramayana", "ramayanam"],
+  "bhagavatapurana": ["srimadbhagavatam", "bhagavatam"],
+  "srimadbhagavatam": ["bhagavatapurana", "bhagavatam"],
+  "shivapurana": ["sivapurana"],
+  "vishnupurana": ["visnupurana"],
+  "brahmandapurana": ["brahmandapurana"]
+};
+
+function findAvailabilityScripture(itemName) {
+  const name = normalizeAvailabilityName(itemName);
+  if (!name) return null;
+
+  const candidates = [name, ...(availabilityAliases[name] || [])];
+  const exact = db.scriptures.find(record => {
+    const title = normalizeAvailabilityName(record.title);
+    const slug = normalizeAvailabilityName(record.slug);
+    return candidates.includes(title) || candidates.includes(slug);
+  });
+  if (exact) return exact;
+
+  // Match a catalogue's shorter conventional name to a fuller database title,
+  // but only when the shorter name is sufficiently distinctive.
+  if (name.length >= 7) {
+    return db.scriptures.find(record => {
+      const title = normalizeAvailabilityName(record.title);
+      const slug = normalizeAvailabilityName(record.slug);
+      return title.includes(name) || slug.includes(name) ||
+        candidates.some(candidate =>
+          candidate.length >= 7 && (title.includes(candidate) || slug.includes(candidate))
+        );
+    }) || null;
+  }
+  return null;
+}
+
 function hasPublishedContent(item, visited = new Set()) {
   if (!item || visited.has(item)) return false;
   visited.add(item);
 
-  const normalize = value => String(value || "")
-    .normalize("NFD")
-    .replace(/[\\u0300-\\u036f]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]/g, "");
+  const scripture = findAvailabilityScripture(item.name);
 
-  const name = normalize(item.name);
-  const scripture = db.scriptures.find(record =>
-    name && (
-      normalize(record.title) === name ||
-      normalize(record.slug) === name
-    )
-  );
-
-  // A scripture is available only when its database record has actual
-  // textual divisions; a title or introduction alone does not count.
+  // A scripture is marked available when its database record has at least
+  // one non-language textual section. Parent catalogue entries inherit the
+  // indicator from any descendant with published content.
   if (scripture && db.sections.some(section =>
     section.scripture_id === scripture.id &&
-    (section.section_type || "").toLowerCase() !== "language"
+    String(section.section_type || "").toLowerCase() !== "language"
   )) return true;
 
   return (item.children || []).some(child =>
