@@ -69,13 +69,42 @@ label{display:block;margin:13px 0 6px;font:13px Arial,sans-serif;color:var(--mut
 import{createClient}from"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 const sb=createClient("https://kkwhudsghnyfwotyyjiy.supabase.co","sb_publishable_l_D_xbYG3qgO9oYWs7GhMA_MVwyrH42");
 const $=id=>document.getElementById(id);let mode="login",currentUser=null,profile=null;
+
+// Register deletion before unrelated page initialization.
+const oldDelete=$("deleteAccount");
+oldDelete.addEventListener("click",async()=>{
+  const confirmation=$("deleteConfirmation").value,otp=$("deleteOtp").value.trim(),kind=$("deleteMethod").value,contact=kind==="email"?currentUser?.email:currentUser?.phone;
+  if(confirmation!=="DELETE"){$("deleteMessage").textContent='Type DELETE exactly to confirm.';return}
+  if(!/^\d{6}$/.test(otp)){$("deleteMessage").textContent="Enter the six-digit verification code.";return}
+  if(!contact){$("deleteMessage").textContent="No verified contact is linked to this account.";return}
+  oldDelete.disabled=true;$("deleteMessage").textContent="Submitting account deletion request...";
+  try{
+    const {data:{session},error:sessionError}=await sb.auth.getSession();
+    if(sessionError)throw sessionError;
+    if(!session?.access_token)throw new Error("Your sign-in session has expired. Sign in again.");
+    const {data,error}=await sb.functions.invoke("delete-account",{
+      body:{confirmation:"DELETE",contact,contact_type:kind,otp},
+      headers:{apikey:"sb_publishable_l_D_xbYG3qgO9oYWs7GhMA_MVwyrH42",Authorization:"Bearer "+session.access_token}
+    });
+    if(error){
+      const context=error.context;
+      let detail=error.message||"The deletion request failed.";
+      if(context instanceof Response){try{const body=await context.clone().json();detail=body.error||body.message||detail}catch{}}
+      throw new Error(detail);
+    }
+    if(!data?.success)throw new Error(data?.error||"The server did not confirm account deletion.");
+    await sb.auth.signOut();location.href="../";
+  }catch(error){
+    $("deleteMessage").textContent="Account deletion failed: "+(error?.message||String(error));
+    oldDelete.disabled=false;
+  }
+});
 const params=new URLSearchParams(location.search),requested=params.get("next")||"../";
 function safeNext(value){try{const u=new URL(value,location.href);return u.origin===location.origin?u.href:"../"}catch{return "../"}}
 function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function setMode(next){mode=next;$("submit").textContent=next==="login"?"Sign In":"Create Account";$("loginTab").classList.toggle("active",next==="login");$("registerTab").classList.toggle("active",next==="register");$("password").autocomplete=next==="login"?"current-password":"new-password";$("authMessage").textContent=""}
 $("loginTab").onclick=()=>setMode("login");$("registerTab").onclick=()=>setMode("register");
-$("forgotPassword").onclick=async()=>{const email=$("email").value.trim();if(!email){$("authMessage").textContent="Enter your registered email address first.";return}$("forgotPassword").disabled=true;const{error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});$("forgotPassword").disabled=false;$("authMessage").textContent=error?error.message:"If an account exists for that email, a password-reset link has been sent. Check your inbox and spam folder.";};
-
+// Password-reset handler is defined once below, with email and phone support.
 function showTab(name){document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));document.querySelectorAll(".account-tab").forEach(el=>el.classList.toggle("hidden",el.id!=="tab-"+name));if(name==="history")loadHistory();if(name==="activity")loadActivity()}
 document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
 function avatarFallback(){ $("avatar").src="data:image/svg+xml;charset=UTF-8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120"><rect width="120" height="120" rx="60" fill="#f0ede6"/><circle cx="60" cy="42" r="21" fill="#aaa69e"/><path d="M20 112c2-25 18-39 40-39s38 14 40 39" fill="#aaa69e"/></svg>') }
@@ -92,7 +121,7 @@ async function loadHistory(){$("historyStatus").textContent="Loading reading his
 async function loadActivity(){$("activityStatus").textContent="Loading your comments...";$("activityList").innerHTML="";const{data,error}=await sb.from("opinion_comments").select("id,article_id,body,status,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(50);if(error){$("activityStatus").textContent="Could not load activity: "+error.message;return}if(!data?.length){$("activityStatus").textContent="No comments yet.";return}const ids=[...new Set(data.map(x=>x.article_id))];const{data:articles}=await sb.from("opinion_articles").select("id,title,slug").in("id",ids);const titles=Object.fromEntries((articles||[]).map(a=>[a.id,a]));$("activityStatus").textContent=data.length+" recent comment"+(data.length===1?"":"s")+".";$("activityList").innerHTML=data.map(c=>{const a=titles[c.article_id];return '<article class="activity-item"><div><strong>'+escapeHTML(a?.title||"Opinion article")+'</strong><small>'+escapeHTML(c.body.slice(0,260))+(c.body.length>260?"…":"")+'</small><small>'+escapeHTML(new Date(c.created_at).toLocaleString())+" · "+escapeHTML(c.status)+'</small></div>'+(a?.slug?'<a href="../opinion/article.html?slug='+encodeURIComponent(a.slug)+'">Open</a>':"")+'</article>'}).join("")}
 $("changePassword").onclick=async()=>{const p=$("newPassword").value,c=$("confirmPassword").value;if(p.length<8){$("securityMessage").textContent="Password must contain at least 8 characters.";return}if(p!==c){$("securityMessage").textContent="The passwords do not match.";return}$("changePassword").disabled=true;const{error}=await sb.auth.updateUser({password:p});$("changePassword").disabled=false;$("securityMessage").textContent=error?"Password update failed: "+error.message:"Password updated successfully.";$("newPassword").value="";$("confirmPassword").value=""};
 async function refresh(){const{data:{session}}=await sb.auth.getSession();currentUser=session?.user||null;$("visitorPanel").classList.toggle("hidden",!!currentUser);$("memberPanel").classList.toggle("hidden",!currentUser);if(!currentUser)return;await loadProfile();await loadHistory()}
-$("submit").onclick=async()=>{const email=$("email").value.trim(),password=$("password").value;if(!email||!password){$("authMessage").textContent="Enter your email address and password.";return}if(password.length<8){$("authMessage").textContent="Password must contain at least 8 characters.";return}$("submit").disabled=true;const result=mode==="login"?await sb.auth.signInWithPassword({email,password}):await sb.auth.signUp({email,password,options:{data:{display_name:email.split("@")[0].replace(/[._+-]+/g," ").trim()}}});$("submit").disabled=false;if(result.error){$("authMessage").textContent=result.error.message;return}if(mode==="register"&&!result.data.session){$("authMessage").textContent="Account created. Confirm your email, then sign in.";return}if(result.data.session){location.href=safeNext(requested);return}await refresh()};
+// Login/register handler is defined once below, with email and phone support.
 $("openDeleteProcess").onclick=()=>{$("openDeleteProcess").classList.add("hidden");$("openDeleteProcess").nextElementSibling.classList.remove("hidden")};
 // Account deletion is handled by the OTP-verified handler below.
 $("signOut").onclick=async()=>{const{error}=await sb.auth.signOut();if(error){$("authMessage").textContent=error.message;return}location.reload()};
@@ -123,35 +152,7 @@ const deleteBox=document.querySelector(".delete-account");
 deleteBox.querySelector('label[for="deletePassword"]').remove();$("deletePassword").remove();
 deleteBox.querySelector('label[for="deleteConfirmation"]').insertAdjacentHTML("beforebegin",'<label for="deleteMethod">Send verification code to</label><select id="deleteMethod"></select><button class="action" id="sendDeleteOtp" type="button">Send verification code</button><label for="deleteOtp">Verification code</label><input id="deleteOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="6">');
 $("sendDeleteOtp").onclick=async()=>{const button=$("sendDeleteOtp"),kind=$("deleteMethod").value,contact=kind==="email"?currentUser?.email:kind==="phone"?currentUser?.phone:null;if(!contact){$("deleteMessage").textContent="No verified email or phone number is linked to this account.";return}button.disabled=true;$("deleteMessage").textContent="Sending verification code...";try{const r=kind==="email"?await sb.auth.signInWithOtp({email:contact,options:{shouldCreateUser:false}}):await sb.auth.signInWithOtp({phone:contact,options:{shouldCreateUser:false}});if(r.error)throw r.error;$("deleteMessage").textContent="Verification code sent to "+contact+". Check your inbox or SMS.";}catch(error){$("deleteMessage").textContent="Could not send verification code: "+(error?.message||String(error));}finally{button.disabled=false}};
-const oldDelete=$("deleteAccount");
-oldDelete.onclick=async()=>{
-  const confirmation=$("deleteConfirmation").value,otp=$("deleteOtp").value.trim(),kind=$("deleteMethod").value,contact=kind==="email"?currentUser?.email:currentUser?.phone;
-  if(confirmation!=="DELETE"){$("deleteMessage").textContent='Type DELETE exactly to confirm.';return}
-  if(!/^\d{6}$/.test(otp)){$("deleteMessage").textContent="Enter the six-digit verification code.";return}
-  if(!contact){$("deleteMessage").textContent="No verified contact is linked to this account.";return}
-  if(!confirm("Permanently delete this account and its associated data? This cannot be undone."))return;
-  oldDelete.disabled=true;$("deleteMessage").textContent="Submitting account deletion request...";
-  try{
-    const {data:{session},error:sessionError}=await sb.auth.getSession();
-    if(sessionError)throw sessionError;
-    if(!session?.access_token)throw new Error("Your sign-in session has expired. Sign in again.");
-    const {data,error}=await sb.functions.invoke("delete-account",{
-      body:{confirmation:"DELETE",contact,contact_type:kind,otp},
-      headers:{apikey:"sb_publishable_l_D_xbYG3qgO9oYWs7GhMA_MVwyrH42",Authorization:"Bearer "+session.access_token}
-    });
-    if(error){
-      const context=error.context;
-      let detail=error.message||"The deletion request failed.";
-      if(context instanceof Response){try{const body=await context.clone().json();detail=body.error||body.message||detail}catch{}}
-      throw new Error(detail);
-    }
-    if(!data?.success)throw new Error(data?.error||"The server did not confirm account deletion.");
-    await sb.auth.signOut();location.href="../";
-  }catch(error){
-    $("deleteMessage").textContent="Account deletion failed: "+(error?.message||String(error));
-    oldDelete.disabled=false;
-  }
-};
+
 const oldRefresh=refresh;
 refresh=async()=>{await oldRefresh();if(currentUser){$("contactSummary").textContent="Email: "+(currentUser.email||"Not linked")+" | Phone: "+(currentUser.phone||"Not linked");$("linkEmail").value=currentUser.email||"";$("linkPhone").value=currentUser.phone||"";$("deleteMethod").innerHTML=[currentUser.email?'<option value="email">'+escapeHTML(currentUser.email)+'</option>':"",currentUser.phone?'<option value="phone">'+escapeHTML(currentUser.phone)+'</option>':""].join("")}};
 await refresh();
