@@ -1207,7 +1207,7 @@ async function loadDatabase() {
   dbStatus.textContent = "Connecting to scripture library...";
 
   try {
-    async function fetchAllRows(table, filters = []) {
+    async function fetchAllRows(table, columns, filters = []) {
       const pageSize = 1000;
       let allRows = [];
       let from = 0;
@@ -1215,7 +1215,7 @@ async function loadDatabase() {
       while (true) {
         let query = supabase
           .from(table)
-          .select("*")
+          .select(columns)
           .order("id", { ascending: true })
           .range(from, from + pageSize - 1);
 
@@ -1243,8 +1243,8 @@ async function loadDatabase() {
 
     // Load navigation data only.
     const [scriptures, sections] = await Promise.all([
-      fetchAllRows("scriptures"),
-      fetchAllRows("text_sections")
+      fetchAllRows("scriptures", "id,title,title_hindi,slug,description"),
+      fetchAllRows("text_sections", "id,scripture_id,parent_section_id,title,section_type,section_number")
     ]);
 
     db.scriptures = scriptures || [];
