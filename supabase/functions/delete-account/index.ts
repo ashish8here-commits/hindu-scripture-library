@@ -53,11 +53,10 @@ Deno.serve(async (req) => {
   // Administrators may delete regular users without that user's OTP.
   // An administrator cannot use this endpoint to delete another administrator.
   if (targetUserId && targetUserId !== caller.id) {
-    const { data: targetAdmin, error: targetAdminError } = await admin
-      .from("opinion_admins")
-      .select("user_id")
-      .eq("user_id", targetUserId)
-      .maybeSingle();
+    const { data: targetIsAdmin, error: targetAdminError } =
+      await userClient.rpc("is_opinion_admin_user", {
+        check_user_id: targetUserId,
+      });
 
     if (targetAdminError) {
       console.error("TARGET ADMIN CHECK FAILED:", {
@@ -72,7 +71,11 @@ Deno.serve(async (req) => {
         code: targetAdminError.code,
       });
     }
-    if (targetAdmin) return json(403, { error: "Administrators cannot delete other administrator accounts." });
+    if (targetIsAdmin === true) {
+      return json(403, {
+        error: "Administrators cannot delete other administrator accounts.",
+      });
+    }
 
     const { data: target, error: targetError } = await admin.auth.admin.getUserById(targetUserId);
     if (targetError || !target.user) return json(404, { error: "The selected user account was not found." });
