@@ -180,7 +180,7 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(177,138,69,.42);outl
 <div class="panel admin-hero"><div><p class="eyebrow">DHARMAJÑĀNA · CONTROL CENTRE</p><h1>Website Administration</h1><p class="muted">Manage the content, community and operations of your website.</p></div><button class="btn secondary" id="logout">Sign out</button><div id="message"></div></div><nav class="admin-nav" aria-label="Administration sections"><button class="nav-item active" type="button" data-admin-view="overview" aria-pressed="true"><span>01</span>Overview</button><button class="nav-item" type="button" data-admin-view="scriptures" aria-pressed="false"><span>02</span>Scriptures</button><button class="nav-item" type="button" data-admin-view="shastrarth" aria-pressed="false"><span>03</span>Shastrarth</button><button class="nav-item" type="button" data-admin-view="reader-opinions" aria-pressed="false"><span>04</span>Reader Opinions</button><button class="nav-item" type="button" data-admin-view="my-opinions" aria-pressed="false"><span>05</span>DharmaJñāna Opinions</button><button class="nav-item" type="button" data-admin-view="requests" aria-pressed="false"><span>06</span>Requests</button><button class="nav-item" type="button" data-admin-view="users" aria-pressed="false"><span>07</span>Users</button></nav><div class="admin-view" data-admin-section="overview"><div class="section-heading"><div><p class="eyebrow">SITE-WIDE SUMMARY</p><h2>Overview</h2><p class="muted">Quick access to all administration areas.</p></div></div><div class="overview-grid"><article class="overview-card"><span class="card-number">01</span><h3>Scripture Library</h3><p>Manage scriptures, divisions, passages and translations.</p><button class="text-action" type="button" data-go-view="scriptures">Open section →</button></article><article class="overview-card"><span class="card-number">02</span><h3>Shastrarth</h3><p>Manage debates and structured discussions.</p><button class="text-action" type="button" data-go-view="shastrarth">Open section →</button></article><article class="overview-card"><span class="card-number">03</span><h3>Reader Opinions</h3><p>Review and moderate visitor-submitted opinions.</p><button class="text-action" type="button" data-go-view="reader-opinions">Open section →</button></article><article class="overview-card"><span class="card-number">04</span><h3>DharmaJñāna Opinions</h3><p>Create and manage your own articles.</p><button class="text-action" type="button" data-go-view="my-opinions">Open section →</button></article><article class="overview-card"><span class="card-number">05</span><h3>Visitor Requests</h3><p>Review requests for scriptures and website additions.</p><button class="text-action" type="button" data-go-view="requests">Open section →</button></article><article class="overview-card"><span class="card-number">06</span><h3>Registered Users</h3><p>View and manage registered accounts.</p><button class="text-action" type="button" data-go-view="users">Open section →</button></article></div><section class="panel"><h2>Available statistics</h2><div id="analytics" class="muted">Loading statistics...</div><p class="muted small-note">Current statistics reflect the existing Opinion module only.</p></section></div>
 <div class="admin-view hidden" data-admin-section="my-opinions"><div class="section-heading"><div><p class="eyebrow">YOUR PUBLICATIONS</p><h2>DharmaJñāna Opinions</h2><p class="muted">Create, edit, publish and manage your own articles.</p><button class="btn" id="newArticle">Write a new opinion</button></div></div><section class="panel hidden" id="editorPanel"><h2 id="formTitle">New opinion</h2><input type="hidden" id="articleId"><div class="row"><div><label>Article title</label><input id="title" maxlength="180"></div><div><label>URL slug (English letters, numbers and hyphens)</label><input id="slug"></div></div><div class="row"><div><label>Category</label><select id="category"><option>Philosophy</option><option>Society</option><option>Religion & Spirituality</option><option>History</option><option>Politics & Governance</option><option>Education</option><option>Science & Knowledge</option><option>Personal Reflections</option></select></div><div><label>Publication status</label><select id="status"><option value="draft">Draft</option><option value="published">Published</option><option value="archived">Archived</option></select></div></div><label>Short introduction / excerpt</label><textarea id="excerpt" maxlength="500"></textarea><label>Optional cover image URL</label><input id="cover" type="url" placeholder="https://..."><label>Article language</label><select id="language"><option value="en">English</option><option value="hi">Hindi</option></select><label>Article content</label><div class="toolbar"><button data-cmd="bold"><b>B</b></button><button data-cmd="italic"><i>I</i></button><button data-cmd="underline"><u>U</u></button><button data-block="h2">Heading</button><button data-block="h3">Subheading</button><button data-block="blockquote">Quote</button><button data-cmd="insertUnorderedList">• List</button><button data-cmd="insertOrderedList">1. List</button><button id="linkBtn">Link</button><button id="imageBtn">Image</button></div><div id="content" class="editor" contenteditable="true" spellcheck="true"></div><div><button class="btn" id="save">Save article</button><button class="btn secondary" id="cancel">Cancel</button></div><section id="articleCommentsPanel" class="hidden" style="margin-top:24px;padding-top:18px;border-top:1px solid var(--line)"><h2>Comments on this article</h2><p class="muted">Review comments belonging to this opinion. You can permanently delete any comment here.</p><div id="articleCommentsList" class="muted">Loading comments...</div></section></section>
 <section class="panel" id="articleListPanel"><h2>All opinions</h2><div id="articleList" class="muted">Loading...</div></section></div><div class="admin-view hidden" data-admin-section="scriptures">
- <div class="section-heading scripture-heading"><div><p class="eyebrow">DHARMAJÑĀNA · DIGITAL LIBRARY</p><h2>Explore the Scriptures</h2><p class="muted">Browse the library just like the public website. Select a text to view its divisions and passages.</p></div><button class="btn secondary" id="scriptureBackToLibrary" type="button">All scriptures</button></div>
+ <div class="section-heading scripture-heading"><div><p class="eyebrow">DHARMAJÑĀNA · DIGITAL LIBRARY</p><h2>Explore the Scriptures</h2><p class="muted">Browse the library just like the public website. Select a text to view its divisions and passages.</p></div><button class="btn secondary hidden" id="scriptureBackToLibrary" type="button">All scriptures</button></div>
  <section class="scripture-browser" id="scriptureBrowser">
   <div class="scripture-search-wrap"><input id="scriptureSearch" type="search" placeholder="Search scriptures by title..." aria-label="Search scriptures"><span>⌕</span></div>
   <div id="scriptureCategoryGrid" class="category-grid"></div>
@@ -345,18 +345,42 @@ const fillSelect=(el,rows,placeholder,selected)=>{el.innerHTML='<option value=""
 function selectedScripture(){return scriptureState.scriptures.find(x=>x.id===$("scriptureSelect").value)}
 function selectedSection(){return scriptureState.sections.find(x=>x.id===$("sectionSelect").value)}
 const scriptureCategories=[
- {name:"Vedas",description:"The four Vedas and their textual traditions.",match:/veda|samhita|saṃhitā/i},
- {name:"Upanishads",description:"Principal and other Upanishadic texts.",match:/upanishad/i},
- {name:"Epics (Itihasa)",description:"The Ramayana and Mahabharata traditions.",match:/ramayana|ramāyaṇa|mahabharata|mahābhārata|itihasa/i},
- {name:"Bhagavad Gita",description:"The eighteen chapters of the Bhagavad Gita.",match:/bhagavad.?gita|bhagavadgita/i},
- {name:"Puranas",description:"The Mahapuranas and related Purana literature.",match:/purana|purāṇa/i},
- {name:"Vedangas and Upavedas",description:"Auxiliary Vedic disciplines and knowledge systems.",match:/vedanga|upaveda|shiksha|vyakarana|chandas|nirukta|jyotisha|kalpa|ayurveda|dhanurveda/i},
- {name:"Dharmashastras and Smritis",description:"Texts on dharma, law and social duties.",match:/smriti|smṛti|manusmriti|dharmashastra|yajnavalkya/i},
- {name:"Darshanas and Yoga",description:"Classical Indian philosophy, Yoga and Vedanta.",match:/darshana|nyaya|vaisheshika|samkhya|sāṃkhya|yoga|vedanta|brahma.?sutra/i},
- {name:"Agamas, Tantras and Stotras",description:"Agamic, Tantric and devotional traditions.",match:/agama|āgama|tantra|stotra|sahasranama|sukta/i},
- {name:"Other Traditions",description:"Regional and other Indian knowledge traditions.",match:/.*/}
+ {name:"Vedas",description:"The four Vedas and their textual traditions."},
+ {name:"Upanishads",description:"Principal and other Upanishadic texts."},
+ {name:"Epics (Itihasa)",description:"The Ramayana and Mahabharata traditions."},
+ {name:"Bhagavad Gita",description:"The eighteen chapters of the Bhagavad Gita."},
+ {name:"Puranas",description:"The Mahapuranas and related Purana literature."},
+ {name:"Vedangas",description:"The six auxiliary disciplines of Vedic study."},
+ {name:"Upavedas",description:"Traditional auxiliary knowledge systems."},
+ {name:"Shrauta and Grihya Sutras",description:"Vedic ritual and domestic traditions."},
+ {name:"Dharmashastras and Smritis",description:"Texts on dharma, law and social duties."},
+ {name:"Agamas and Tantras",description:"Shaiva, Vaishnava and Shakta traditions."},
+ {name:"Darshanas",description:"The classical Indian philosophical systems."},
+ {name:"Yoga and Vedanta Texts",description:"Major works of yoga and Vedantic philosophy."},
+ {name:"Stotras and Devotional Literature",description:"Hymns, prayers and devotional compositions."},
+ {name:"Regional Hindu Literary Traditions",description:"Hindu literary works in regional languages."},
+ {name:"Other Indian Traditions",description:"Separate collections of other Indian knowledge traditions."}
 ];
-function categoryForScripture(row){const label=(row.title||"")+" "+(row.slug||"");return scriptureCategories.find((c,i)=>i<scriptureCategories.length-1&&c.match.test(label))?.name||"Other Traditions"}
+function categoryForScripture(row){
+ const value=((row.title||"")+" "+(row.slug||"")).normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase();
+ const has=(...terms)=>terms.some(term=>value.includes(term));
+ if(has("upanishad"))return "Upanishads";
+ if(has("ramayana","ramayan","mahabharata","itihasa"))return "Epics (Itihasa)";
+ if(has("bhagavadgita","bhagavad-gita","bhagavad gita"))return "Bhagavad Gita";
+ if(has("purana","puranam"))return "Puranas";
+ if(has("vedanga","shiksha","vyakarana","chandas","nirukta","jyotisha","kalpa"))return "Vedangas";
+ if(has("upaveda","ayurveda","dhanurveda","gandharvaveda","sthaptyaveda"))return "Upavedas";
+ if(has("shrauta","grihya","dharma sutra","shulba"))return "Shrauta and Grihya Sutras";
+ if(has("smriti","smrti","manusmriti","yajnavalkya","dharmashastra","parashara"))return "Dharmashastras and Smritis";
+ if(has("agama","agamas","tantra"))return "Agamas and Tantras";
+ if(has("nyaya","vaisheshika","samkhya","mimamsa","vedanta","darshana"))return "Darshanas";
+ if(has("yoga sutra","brahma sutra","hatha yoga","vedanta prakarana"))return "Yoga and Vedanta Texts";
+ if(has("stotra","sahasranama","vedic sukta","bhajan"))return "Stotras and Devotional Literature";
+ if(has("tamil","telugu","kannada","malayalam","bengali","marathi","odia","regional"))return "Regional Hindu Literary Traditions";
+ if(has("buddhist","jain","sikh"))return "Other Indian Traditions";
+ if(has("rigveda","yajurveda","samaveda","atharvaveda","veda"))return "Vedas";
+ return "Other Indian Traditions";
+}
 function showScriptureBrowser(){
  $("scriptureWorkspace").classList.add("hidden");$("scriptureBrowser").classList.remove("hidden");
  $("scriptureBackToLibrary").classList.add("hidden");
