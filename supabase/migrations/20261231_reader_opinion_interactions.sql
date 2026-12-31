@@ -68,16 +68,33 @@ create policy "Signed-in readers comment on approved opinions"
       select 1 from public.reader_opinions r
       where r.id = reader_opinion_id and r.status = 'approved'
     )
-    and (
-      parent_id is null
-      or exists (
-        select 1 from public.reader_opinion_comments p
-        where p.id = parent_id
-          and p.reader_opinion_id = reader_opinion_id
-          and p.status = 'approved'
-      )
-    )
+
   );
+
+create or replace function public.guard_reader_opinion_comment_parent()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $
+begin
+  if new.parent_id is not null and not exists (
+    select 1 from public.reader_opinion_comments p
+    where p.id = new.parent_id
+      and p.reader_opinion_id = new.reader_opinion_id
+      and p.status = 'approved'
+  ) then
+    raise exception 'A reply must reference an approved comment on the same reader opinion';
+  end if;
+  return new;
+end;
+$;
+
+drop trigger if exists reader_opinion_comment_parent_guard on public.reader_opinion_comments;
+create trigger reader_opinion_comment_parent_guard
+before insert or update of parent_id, reader_opinion_id
+on public.reader_opinion_comments
+for each row execute function public.guard_reader_opinion_comment_parent();
 
 create or replace function public.guard_reader_opinion_comment_updates()
 returns trigger
