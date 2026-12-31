@@ -91,7 +91,14 @@ Deno.serve(async (req) => {
 
     const { error: deleteError } = await admin.auth.admin.deleteUser(targetUserId);
     if (deleteError) return json(500, { error: "Account deletion failed: " + deleteError.message });
-    return json(200, { success: true, deleted_user_id: targetUserId, deleted_by_admin: true });
+    const { error: activityError } = await admin.from("admin_activity_logs").insert({
+      admin_user_id: caller.id,
+      action: "delete",
+      target_type: "auth.users",
+      target_id: targetUserId,
+    });
+    if (activityError) console.error("ADMIN ACTIVITY LOG INSERT FAILED:", activityError.message);
+    return json(200, { success: true, deleted_user_id: targetUserId, deleted_by_admin: true, activity_log_recorded: !activityError });
   }
 
   // Regular users may delete only their own account after OTP verification.
@@ -133,8 +140,18 @@ Deno.serve(async (req) => {
     if (storageError) return json(500, { error: "Could not remove profile photo. Account was not deleted." });
   }
 
+  const { data: callerIsAdmin } = await userClient.rpc("is_opinion_admin");
   const { error: deleteError } = await admin.auth.admin.deleteUser(caller.id);
   if (deleteError) return json(500, { error: "Account deletion failed: " + deleteError.message });
+  if (callerIsAdmin === true) {
+    const { error: activityError } = await admin.from("admin_activity_logs").insert({
+      admin_user_id: caller.id,
+      action: "delete",
+      target_type: "auth.users",
+      target_id: caller.id,
+    });
+    if (activityError) console.error("ADMIN SELF-DELETION LOG INSERT FAILED:", activityError.message);
+  }
 
   return json(200, { success: true, deleted_by_admin: false });
 });
