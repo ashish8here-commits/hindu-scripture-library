@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Read and share perspectives from the DharmaJñāna community.">
+<title>Reader Opinions · DharmaJñāna</title>
+<style>
+:root{--ink:#29251f;--muted:#746d62;--red:#702d28;--gold:#a47b3c;--paper:#faf7f0;--line:#e8dfd0}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Georgia,serif}header{padding:18px max(6vw,20px);background:#fffdf9;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;align-items:center}header strong{letter-spacing:2px;color:var(--red)}a{color:var(--red)}.hero{text-align:center;padding:55px 20px 40px;background:linear-gradient(130deg,#f4ead9,#fffaf1)}.hero h1{font-size:clamp(32px,5vw,48px);margin:8px 0;color:var(--red)}.hero p{color:var(--muted);max-width:650px;margin:auto}.wrap{max-width:1000px;margin:35px auto;padding:0 18px}.panel{background:#fffdf9;border:1px solid var(--line);border-radius:15px;padding:24px;margin-bottom:25px}.panel h2{margin-top:0;color:var(--red)}label{display:block;font-weight:bold;margin:13px 0 5px}input,select,textarea{width:100%;padding:12px;border:1px solid #d8cebd;border-radius:8px;background:white;font:15px Georgia;color:var(--ink)}textarea{min-height:190px;resize:vertical}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.btn{display:inline-block;border:0;border-radius:8px;background:var(--red);color:white;padding:12px 20px;font-weight:bold;cursor:pointer;margin-top:15px}.btn:disabled{opacity:.6;cursor:wait}.muted{color:var(--muted);font-size:14px}.status{margin-top:12px;min-height:24px}.opinions{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.opinion{background:#fffdf9;border:1px solid var(--line);border-radius:12px;padding:20px}.opinion h3{margin:8px 0;color:var(--red)}.tag{font:700 11px Arial;letter-spacing:1px;text-transform:uppercase;color:var(--gold)}.opinion p{white-space:pre-wrap;overflow-wrap:anywhere}.honeypot{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}@media(max-width:600px){.grid{grid-template-columns:1fr}.panel{padding:18px}}
+</style>
+</head>
+<body>
+<header><strong>DHARMAJÑĀNA</strong><nav><a href="../">Scripture Library</a> · <a href="./">DharmaJñāna Opinion</a></nav></header>
+<section class="hero"><div>✦ ॐ ✦</div><h1>Reader Opinions</h1><p>A space for readers to share thoughtful perspectives on philosophy, society, history, education and life. Submissions are reviewed before publication.</p></section>
+<main class="wrap">
+<section class="panel"><h2>Share your opinion</h2><p class="muted">You do not need an account. Your submission will remain private until it is reviewed and approved. Please do not include private or sensitive personal information.</p>
+<form id="submitForm">
+<div class="grid"><div><label for="name">Display name</label><input id="name" maxlength="80" minlength="2" required autocomplete="name"></div><div><label for="title">Opinion title</label><input id="title" maxlength="180" minlength="5" required></div></div>
+<div class="grid"><div><label for="category">Category</label><select id="category"><option>Philosophy</option><option>Society</option><option>Religion & Spirituality</option><option>History</option><option>Politics & Governance</option><option>Education</option><option>Science & Knowledge</option><option>Personal Reflections</option><option>Other</option></select></div><div><label for="language">Language</label><select id="language"><option value="en">English</option><option value="hi">Hindi</option></select></div></div>
+<label for="body">Your opinion</label><textarea id="body" minlength="30" maxlength="12000" required placeholder="Write your opinion here (30–12,000 characters)..."></textarea>
+<div class="honeypot" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" tabindex="-1" autocomplete="off"></div>
+<input type="hidden" id="started">
+<button class="btn" id="send" type="submit">Submit for review</button><div class="status" id="formStatus" role="status" aria-live="polite"></div>
+</form></section>
+<section><h2>Published reader opinions</h2><p class="muted">Only submissions approved by the editorial administrator appear here.</p><div id="opinions" class="opinions"><p class="muted">Loading published opinions…</p></div></section>
+</main>
+<script type="module">
+import{createClient}from"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+const db=createClient("https://kkwhudsghnyfwotyyjiy.supabase.co","sb_publishable_l_D_xbYG3qgO9oYWs7GhMA_MVwyrH42");
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+$("started").value=String(Date.now());
+async function load(){const{data,error}=await db.from("reader_opinions").select("id,display_name,title,category,language,body,created_at").eq("status","approved").order("created_at",{ascending:false}).limit(60);if(error){$("opinions").textContent="Published opinions are temporarily unavailable.";return} $("opinions").innerHTML=(data||[]).map(x=>'<article class="opinion"><div class="tag">'+esc(x.category)+' · '+(x.language==="hi"?"हिन्दी":"English")+'</div><h3>'+esc(x.title)+'</h3><p>'+esc(x.body)+'</p><div class="muted">By '+esc(x.display_name)+' · '+new Date(x.created_at).toLocaleDateString()+'</div></article>').join("")||'<p class="muted">No reader opinions have been published yet.</p>'}
+$("submitForm").addEventListener("submit",async e=>{e.preventDefault();const name=$("name").value.trim(),title=$("title").value.trim(),body=$("body").value.trim();if($("website").value||Date.now()-Number($("started").value)<2500){$("formStatus").textContent="Submission could not be accepted.";return}if(name.length<2||title.length<5||body.length<30){$("formStatus").textContent="Please complete all fields and check the minimum lengths.";return}const btn=$("send");btn.disabled=true;$("formStatus").textContent="Submitting…";const{error}=await db.from("reader_opinions").insert({display_name:name,title,category:$("category").value,language:$("language").value,body,status:"pending"});btn.disabled=false;if(error){$("formStatus").textContent="Submission failed. Please try again later.";return}$("formStatus").textContent="Your opinion has been submitted for review. It will appear publicly only if approved.";e.target.reset();$("started").value=String(Date.now())});
+load();
+</script>
+</body></html>
