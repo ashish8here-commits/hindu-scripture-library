@@ -59,7 +59,19 @@ Deno.serve(async (req) => {
       .eq("user_id", targetUserId)
       .maybeSingle();
 
-    if (targetAdminError) return json(500, { error: "Could not verify target account permissions." });
+    if (targetAdminError) {
+      console.error("TARGET ADMIN CHECK FAILED:", {
+        message: targetAdminError.message,
+        code: targetAdminError.code,
+        details: targetAdminError.details,
+        hint: targetAdminError.hint,
+      });
+      return json(500, {
+        error: "Could not verify target account permissions.",
+        details: targetAdminError.message,
+        code: targetAdminError.code,
+      });
+    }
     if (targetAdmin) return json(403, { error: "Administrators cannot delete other administrator accounts." });
 
     const { data: target, error: targetError } = await admin.auth.admin.getUserById(targetUserId);
