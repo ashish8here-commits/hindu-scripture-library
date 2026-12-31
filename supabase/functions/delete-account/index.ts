@@ -91,7 +91,7 @@ Deno.serve(async (req) => {
   const contactType = body.contact_type;
   const otp = typeof body.otp === "string" ? body.otp.trim() : "";
 
-  if (!contact || !/^\\d{6}$/.test(otp) || (contactType !== "email" && contactType !== "phone")) {
+  if (!contact || !/^\d{6}$/.test(otp) || (contactType !== "email" && contactType !== "phone")) {
     return json(400, { error: "A valid contact and six-digit verification code are required." });
   }
 
