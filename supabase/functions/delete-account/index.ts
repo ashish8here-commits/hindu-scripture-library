@@ -102,7 +102,7 @@ Deno.serve(async (req) => {
 
   const verifier = createClient(url, anonKey);
   const verified = contactType === "email"
-    ? await verifier.auth.verifyOtp({ email: contact, token: otp, type: "email" })
+    ? await verifier.auth.verifyOtp({ email: contact, token: otp, type: "recovery" })
     : await verifier.auth.verifyOtp({ phone: contact, token: otp, type: "sms" });
 
   if (verified.error || !verified.data.user || verified.data.user.id !== caller.id) {
