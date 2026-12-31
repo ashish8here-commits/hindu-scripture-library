@@ -208,7 +208,7 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(177,138,69,.42);outl
 <script type="module">
 import{createClient}from"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 import DOMPurify from "https://cdn.jsdelivr.net/npm/dompurify@3.2.6/+esm";
-const sb=createClient("https://kkwhudsghnyfwotyyjiy.supabase.co","sb_publishable_l_D_xbYG3qgO9oYWs7GhMA_MVwyrH42",{auth:{detectSessionInUrl:false,persistSession:true,autoRefreshToken:true}});
+const sb=createClient("https://kkwhudsghnyfwotyyjiy.supabase.co","sb_publishable_l_D_xbYG3qgO9oYWs7GhMA_MVwyrH42",{auth:{detectSessionInUrl:false,persistSession:false,autoRefreshToken:true}});
 const $=id=>document.getElementById(id);let user=null;
 
 function msg(t){$("message").textContent=t}function slugify(t){return t.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
