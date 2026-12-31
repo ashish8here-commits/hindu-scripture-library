@@ -28,6 +28,9 @@ create index if not exists reader_opinion_comments_opinion_idx
 create index if not exists reader_opinion_comments_parent_idx
   on public.reader_opinion_comments(parent_id);
 
+-- The admin-check helper is used by policies evaluated for anonymous readers.
+grant execute on function public.is_opinion_admin() to anon, authenticated;
+
 alter table public.reader_opinion_likes enable row level security;
 alter table public.reader_opinion_comments enable row level security;
 
