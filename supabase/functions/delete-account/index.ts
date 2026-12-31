@@ -37,19 +37,15 @@ Deno.serve(async (req) => {
   const admin = createClient(url, serviceKey);
   const targetUserId = typeof body.target_user_id === "string" ? body.target_user_id.trim() : "";
 
-  // Only check administrator permissions when deleting a different user's account.
-  // Self-deletion must never depend on the opinion_admins table.
+  // Verify the caller through the existing SECURITY DEFINER admin policy function.
+  // This avoids a direct opinion_admins lookup while keeping server-side authorization.
   if (targetUserId && targetUserId !== caller.id) {
-    const { data: callerAdmin, error: callerAdminError } = await admin
-      .from("opinion_admins")
-      .select("user_id")
-      .eq("user_id", caller.id)
-      .maybeSingle();
+    const { data: callerIsAdmin, error: callerAdminError } = await userClient.rpc("is_opinion_admin");
 
     if (callerAdminError) {
-      return json(500, { error: "Could not verify administrator permissions." });
+      return json(500, { error: "Could not verify administrator permissions: " + callerAdminError.message });
     }
-    if (!callerAdmin) {
+    if (callerIsAdmin !== true) {
       return json(403, { error: "You can only delete your own account." });
     }
   }
@@ -57,10 +53,6 @@ Deno.serve(async (req) => {
   // Administrators may delete regular users without that user's OTP.
   // An administrator cannot use this endpoint to delete another administrator.
   if (targetUserId && targetUserId !== caller.id) {
-    if (targetUserId === caller.id) {
-      return json(400, { error: "Use the account's own deletion process to delete your account." });
-    }
-
     const { data: targetAdmin, error: targetAdminError } = await admin
       .from("opinion_admins")
       .select("user_id")
@@ -99,7 +91,7 @@ Deno.serve(async (req) => {
   const contactType = body.contact_type;
   const otp = typeof body.otp === "string" ? body.otp.trim() : "";
 
-  if (!contact || !/^\d{6}$/.test(otp) || (contactType !== "email" && contactType !== "phone")) {
+  if (!contact || !/^\\d{6}$/.test(otp) || (contactType !== "email" && contactType !== "phone")) {
     return json(400, { error: "A valid contact and six-digit verification code are required." });
   }
 
