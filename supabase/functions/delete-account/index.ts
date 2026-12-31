@@ -35,20 +35,28 @@ Deno.serve(async (req) => {
   if (callerError || !caller) return json(401, { error: "Session is invalid. Sign in again." });
 
   const admin = createClient(url, serviceKey);
-  const { data: callerAdmin, error: callerAdminError } = await admin
-    .from("opinion_admins")
-    .select("user_id")
-    .eq("user_id", caller.id)
-    .maybeSingle();
-
-  if (callerAdminError) return json(500, { error: "Could not verify administrator permissions." });
-
-  const isAdmin = !!callerAdmin;
   const targetUserId = typeof body.target_user_id === "string" ? body.target_user_id.trim() : "";
+
+  // Only check administrator permissions when deleting a different user's account.
+  // Self-deletion must never depend on the opinion_admins table.
+  if (targetUserId && targetUserId !== caller.id) {
+    const { data: callerAdmin, error: callerAdminError } = await admin
+      .from("opinion_admins")
+      .select("user_id")
+      .eq("user_id", caller.id)
+      .maybeSingle();
+
+    if (callerAdminError) {
+      return json(500, { error: "Could not verify administrator permissions." });
+    }
+    if (!callerAdmin) {
+      return json(403, { error: "You can only delete your own account." });
+    }
+  }
 
   // Administrators may delete regular users without that user's OTP.
   // An administrator cannot use this endpoint to delete another administrator.
-  if (isAdmin && targetUserId) {
+  if (targetUserId && targetUserId !== caller.id) {
     if (targetUserId === caller.id) {
       return json(400, { error: "Use the account's own deletion process to delete your account." });
     }
