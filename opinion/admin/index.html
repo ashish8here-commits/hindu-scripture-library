@@ -117,7 +117,61 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(177,138,69,.42);outl
  *,*::before,*::after{transition:none!important;animation:none!important}
 }
 
-.admin-hero{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:linear-gradient(120deg,#fffdf9,#f4ecdd)}.eyebrow{margin:0 0 8px;color:var(--gold);font:700 10px Inter,system-ui,sans-serif;letter-spacing:2px}.admin-hero #message{flex-basis:100%;margin:0}.admin-nav{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 15px;margin-bottom:15px}.nav-item{flex:0 0 auto;padding:12px 15px;border:1px solid var(--line);border-radius:10px;background:#fffdf9;color:var(--ink);font:600 12px Inter,system-ui,sans-serif;cursor:pointer}.nav-item span{color:var(--gold);margin-right:8px}.nav-item.active{background:var(--red-deep);border-color:var(--red-deep);color:white}.nav-item.active span{color:#e8c98d}.section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;flex-wrap:wrap;margin:12px 2px 18px}.section-heading h2{border:0;padding:0;margin:0 0 7px}.overview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}.overview-card{padding:20px;border:1px solid var(--line);border-radius:14px;background:#fffdf9;min-height:170px}.card-number{display:block;color:var(--gold);font:700 10px Inter,system-ui,sans-serif;margin-bottom:14px}.overview-card h3,.module-placeholder h3{margin:0 0 8px;color:var(--red-deep);font:600 18px Georgia,serif}.overview-card p,.module-placeholder p{color:var(--muted);font:13px/1.7 Inter,system-ui,sans-serif}.text-action{border:0;background:none;color:var(--red);font:700 12px Inter,system-ui,sans-serif;cursor:pointer;padding:0}.module-placeholder{min-height:240px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}.module-status{padding:7px 11px;border-radius:30px;background:#f3eee5;color:#78684d;font:600 11px Inter,system-ui,sans-serif}.small-note{margin-top:12px}@media(max-width:850px){.overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.overview-grid{grid-template-columns:1fr}.overview-card{min-height:0}.nav-item{padding:11px 12px}}</style></head><body>
+.admin-hero{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:linear-gradient(120deg,#fffdf9,#f4ecdd)}.eyebrow{margin:0 0 8px;color:var(--gold);font:700 10px Inter,system-ui,sans-serif;letter-spacing:2px}.admin-hero #message{flex-basis:100%;margin:0}.admin-nav{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 15px;margin-bottom:15px}.nav-item{flex:0 0 auto;padding:12px 15px;border:1px solid var(--line);border-radius:10px;background:#fffdf9;color:var(--ink);font:600 12px Inter,system-ui,sans-serif;cursor:pointer}.nav-item span{color:var(--gold);margin-right:8px}.nav-item.active{background:var(--red-deep);border-color:var(--red-deep);color:white}.nav-item.active span{color:#e8c98d}.section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;flex-wrap:wrap;margin:12px 2px 18px}.section-heading h2{border:0;padding:0;margin:0 0 7px}.overview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}.overview-card{padding:20px;border:1px solid var(--line);border-radius:14px;background:#fffdf9;min-height:170px}.card-number{display:block;color:var(--gold);font:700 10px Inter,system-ui,sans-serif;margin-bottom:14px}.overview-card h3,.module-placeholder h3{margin:0 0 8px;color:var(--red-deep);font:600 18px Georgia,serif}.overview-card p,.module-placeholder p{color:var(--muted);font:13px/1.7 Inter,system-ui,sans-serif}.text-action{border:0;background:none;color:var(--red);font:700 12px Inter,system-ui,sans-serif;cursor:pointer;padding:0}.module-placeholder{min-height:240px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}.module-status{padding:7px 11px;border-radius:30px;background:#f3eee5;color:#78684d;font:600 11px Inter,system-ui,sans-serif}.small-note{margin-top:12px}@media(max-width:850px){.overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.overview-grid{grid-template-columns:1fr}.overview-card{min-height:0}.nav-item{padding:11px 12px}}
+/* Scripture browser: visual language adapted from the public library homepage */
+.scripture-browser,.scripture-workspace{--lib-gold:#b58a38;--lib-red:#8c2929;--lib-muted:#716b62;--lib-border:#e9e0cf}
+.scripture-heading{margin-top:18px}
+.scripture-search-wrap{position:relative;max-width:650px;margin:8px auto 28px}
+.scripture-search-wrap input{padding:15px 48px 15px 17px;border:1px solid #d8c49d;border-radius:10px;background:#fffefa;font:15px Arial,sans-serif;box-shadow:0 7px 24px rgba(94,69,16,.07)}
+.scripture-search-wrap span{position:absolute;right:17px;top:7px;color:var(--lib-gold);font-size:27px;pointer-events:none}
+.scripture-browser .category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 34px}
+.scripture-browser .category-card{position:relative;overflow:hidden;min-height:126px;padding:21px 19px;border:1px solid var(--lib-border);border-radius:8px;background:#fff;text-align:left;cursor:pointer;transition:.22s ease}
+.scripture-browser .category-card:after{content:"ॐ";position:absolute;right:12px;bottom:-16px;color:#b58a3817;font-size:75px;pointer-events:none}
+.scripture-browser .category-card:hover,.scripture-browser .category-card.active{border-color:var(--lib-gold);transform:translateY(-2px);box-shadow:0 8px 22px rgba(73,50,13,.08);background:#fffdf8}
+.scripture-browser .category-card .symbol{font-size:23px;color:var(--lib-gold);margin-bottom:8px}
+.scripture-browser .category-card h3{position:relative;z-index:1;margin:0 0 6px;color:var(--lib-red);font:600 18px Georgia,serif}
+.scripture-browser .category-card p{position:relative;z-index:1;margin:0;color:var(--lib-muted);font:12px/1.6 Arial,sans-serif}
+.scripture-library-head,.scripture-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.scripture-library-head{border-bottom:1px solid var(--lib-gold-light);padding:0 2px 15px;margin-bottom:18px}
+.scripture-library-head h3,.scripture-panel-heading h3{margin:0 0 5px;color:var(--lib-red);font:600 21px Georgia,serif}
+.scripture-library-head p,.scripture-panel-heading p{margin:0}
+.scripture-browser .item-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.scripture-browser .item-card{display:flex;align-items:center;justify-content:space-between;gap:15px;width:100%;padding:17px 18px;border:1px solid var(--lib-border);border-radius:7px;background:#fff;color:var(--ink);text-align:left;cursor:pointer;transition:.2s ease}
+.scripture-browser .item-card:hover{border-color:var(--lib-gold);background:#fffdf8;transform:translateY(-2px);box-shadow:0 5px 15px rgba(73,50,13,.06)}
+.scripture-browser .item-card strong{color:var(--lib-red);font:600 17px Georgia,serif}
+.scripture-browser .item-card small{display:block;margin-top:6px;color:var(--lib-muted);font:12px Arial,sans-serif}
+.scripture-browser .item-arrow{color:var(--lib-gold);font-size:22px}
+.scripture-status{padding:13px 2px}
+.scripture-workspace{margin-top:16px}
+.scripture-breadcrumb{display:flex;align-items:center;gap:9px;margin:0 0 20px;color:var(--lib-muted);font:13px Arial,sans-serif}
+.scripture-breadcrumb button{border:0;background:none;padding:0;color:var(--lib-red);cursor:pointer}
+.scripture-detail-head{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:23px 25px;margin-bottom:18px;border:1px solid var(--lib-border);border-radius:8px;background:radial-gradient(ellipse at top left,#f5ead5 0%,transparent 75%),#fffefa}
+.scripture-detail-head h2{margin:0 0 7px;padding:0;border:0;color:var(--lib-red);font-size:29px}
+.scripture-detail-head p{margin:0}
+.scripture-actions{display:flex;gap:8px;flex-wrap:wrap}
+.scripture-edit-banner{display:flex;gap:12px;align-items:center;padding:13px 17px;margin-bottom:17px;border:1px solid #e5d2a5;border-left:3px solid var(--lib-gold);border-radius:7px;background:#fff8e9;color:#5e4b2d;font:13px/1.5 Arial,sans-serif}
+.scripture-content-grid{display:grid;grid-template-columns:minmax(240px,.85fr) minmax(0,1.6fr);gap:17px;align-items:start}
+.scripture-content-grid .panel{margin:0;padding:21px}
+.scripture-panel-heading{margin-bottom:15px}
+.scripture-panel-heading .btn{margin:0 0 0 5px}
+.scripture-section-list{display:grid;gap:8px}
+.scripture-section-item{display:flex;align-items:center;gap:8px;width:100%;padding:11px 12px;border:1px solid var(--lib-border);border-radius:6px;background:#fff;text-align:left;color:var(--ink);cursor:pointer;font:13px/1.45 Arial,sans-serif}
+.scripture-section-item:hover,.scripture-section-item.active{border-color:var(--lib-gold);background:#fff9ed}
+.scripture-section-item strong{color:var(--lib-red);font-family:Georgia,serif}
+.scripture-section-item .section-depth{color:var(--lib-gold);font-weight:bold}
+.scripture-section-item .section-number{margin-left:auto;color:var(--lib-muted);font-size:11px}
+.scripture-verse-card{padding:18px;margin:0 0 12px;border:1px solid #e5d5b5;border-left:3px solid var(--lib-gold);border-radius:8px;background:linear-gradient(145deg,#fffefa,#fbf6e9);box-shadow:0 4px 15px rgba(75,48,25,.04)}
+.scripture-verse-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:9px;color:var(--lib-gold);font:700 12px Arial,sans-serif}
+.scripture-verse-top .btn{margin:0}
+.scripture-verse-sanskrit{color:#542433;text-align:center;white-space:pre-line;font:22px/2 "Noto Serif Devanagari",Georgia,serif;padding:8px 4px}
+.scripture-verse-iaST{color:#65564c;text-align:center;white-space:pre-line;font:italic 14px/1.8 Georgia,serif;margin:5px 0 10px}
+.scripture-translation{padding-top:10px;margin-top:10px;border-top:1px solid #eee3d0;font:14px/1.75 Georgia,serif;white-space:pre-line}
+.scripture-translation strong{display:block;margin-bottom:4px;color:var(--lib-red);font:700 11px Arial,sans-serif;letter-spacing:.4px}
+.scripture-workspace #scriptureFormPanel,.scripture-workspace #sectionFormPanel,.scripture-workspace #verseFormPanel{margin:17px 0}
+@media(max-width:850px){.scripture-browser .category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.scripture-content-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.scripture-browser .category-grid,.scripture-browser .item-list{grid-template-columns:1fr}.scripture-detail-head{padding:19px}.scripture-edit-banner{align-items:flex-start;flex-direction:column}.scripture-browser .category-card{min-height:0}}
+
+</style></head><body>
 <header><strong>DHARMAJÑĀNA · WEBSITE ADMINISTRATION</strong><a href="../../" style="color:var(--red);font:13px Arial">View public website</a></header>
 <main class="wrap">
 <section class="panel" id="loginPanel"><h1>Administrator Login</h1><p class="muted">Sign in with the authorised administrator account.</p><label>Email</label><input id="email" type="email" autocomplete="username"><label>Password</label><input id="password" type="password" autocomplete="current-password"><button class="btn" id="login">Sign in</button><button class="btn secondary" type="button" id="forgotPassword">Forgot password?</button><div id="loginMessage" class="muted"></div></section>
@@ -126,13 +180,30 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(177,138,69,.42);outl
 <div class="panel admin-hero"><div><p class="eyebrow">DHARMAJÑĀNA · CONTROL CENTRE</p><h1>Website Administration</h1><p class="muted">Manage the content, community and operations of your website.</p></div><button class="btn secondary" id="logout">Sign out</button><div id="message"></div></div><nav class="admin-nav" aria-label="Administration sections"><button class="nav-item active" type="button" data-admin-view="overview" aria-pressed="true"><span>01</span>Overview</button><button class="nav-item" type="button" data-admin-view="scriptures" aria-pressed="false"><span>02</span>Scriptures</button><button class="nav-item" type="button" data-admin-view="shastrarth" aria-pressed="false"><span>03</span>Shastrarth</button><button class="nav-item" type="button" data-admin-view="reader-opinions" aria-pressed="false"><span>04</span>Reader Opinions</button><button class="nav-item" type="button" data-admin-view="my-opinions" aria-pressed="false"><span>05</span>DharmaJñāna Opinions</button><button class="nav-item" type="button" data-admin-view="requests" aria-pressed="false"><span>06</span>Requests</button><button class="nav-item" type="button" data-admin-view="users" aria-pressed="false"><span>07</span>Users</button></nav><div class="admin-view" data-admin-section="overview"><div class="section-heading"><div><p class="eyebrow">SITE-WIDE SUMMARY</p><h2>Overview</h2><p class="muted">Quick access to all administration areas.</p></div></div><div class="overview-grid"><article class="overview-card"><span class="card-number">01</span><h3>Scripture Library</h3><p>Manage scriptures, divisions, passages and translations.</p><button class="text-action" type="button" data-go-view="scriptures">Open section →</button></article><article class="overview-card"><span class="card-number">02</span><h3>Shastrarth</h3><p>Manage debates and structured discussions.</p><button class="text-action" type="button" data-go-view="shastrarth">Open section →</button></article><article class="overview-card"><span class="card-number">03</span><h3>Reader Opinions</h3><p>Review and moderate visitor-submitted opinions.</p><button class="text-action" type="button" data-go-view="reader-opinions">Open section →</button></article><article class="overview-card"><span class="card-number">04</span><h3>DharmaJñāna Opinions</h3><p>Create and manage your own articles.</p><button class="text-action" type="button" data-go-view="my-opinions">Open section →</button></article><article class="overview-card"><span class="card-number">05</span><h3>Visitor Requests</h3><p>Review requests for scriptures and website additions.</p><button class="text-action" type="button" data-go-view="requests">Open section →</button></article><article class="overview-card"><span class="card-number">06</span><h3>Registered Users</h3><p>View and manage registered accounts.</p><button class="text-action" type="button" data-go-view="users">Open section →</button></article></div><section class="panel"><h2>Available statistics</h2><div id="analytics" class="muted">Loading statistics...</div><p class="muted small-note">Current statistics reflect the existing Opinion module only.</p></section></div>
 <div class="admin-view hidden" data-admin-section="my-opinions"><div class="section-heading"><div><p class="eyebrow">YOUR PUBLICATIONS</p><h2>DharmaJñāna Opinions</h2><p class="muted">Create, edit, publish and manage your own articles.</p><button class="btn" id="newArticle">Write a new opinion</button></div></div><section class="panel hidden" id="editorPanel"><h2 id="formTitle">New opinion</h2><input type="hidden" id="articleId"><div class="row"><div><label>Article title</label><input id="title" maxlength="180"></div><div><label>URL slug (English letters, numbers and hyphens)</label><input id="slug"></div></div><div class="row"><div><label>Category</label><select id="category"><option>Philosophy</option><option>Society</option><option>Religion & Spirituality</option><option>History</option><option>Politics & Governance</option><option>Education</option><option>Science & Knowledge</option><option>Personal Reflections</option></select></div><div><label>Publication status</label><select id="status"><option value="draft">Draft</option><option value="published">Published</option><option value="archived">Archived</option></select></div></div><label>Short introduction / excerpt</label><textarea id="excerpt" maxlength="500"></textarea><label>Optional cover image URL</label><input id="cover" type="url" placeholder="https://..."><label>Article language</label><select id="language"><option value="en">English</option><option value="hi">Hindi</option></select><label>Article content</label><div class="toolbar"><button data-cmd="bold"><b>B</b></button><button data-cmd="italic"><i>I</i></button><button data-cmd="underline"><u>U</u></button><button data-block="h2">Heading</button><button data-block="h3">Subheading</button><button data-block="blockquote">Quote</button><button data-cmd="insertUnorderedList">• List</button><button data-cmd="insertOrderedList">1. List</button><button id="linkBtn">Link</button><button id="imageBtn">Image</button></div><div id="content" class="editor" contenteditable="true" spellcheck="true"></div><div><button class="btn" id="save">Save article</button><button class="btn secondary" id="cancel">Cancel</button></div><section id="articleCommentsPanel" class="hidden" style="margin-top:24px;padding-top:18px;border-top:1px solid var(--line)"><h2>Comments on this article</h2><p class="muted">Review comments belonging to this opinion. You can permanently delete any comment here.</p><div id="articleCommentsList" class="muted">Loading comments...</div></section></section>
 <section class="panel" id="articleListPanel"><h2>All opinions</h2><div id="articleList" class="muted">Loading...</div></section></div><div class="admin-view hidden" data-admin-section="scriptures">
-<div class="section-heading"><div><p class="eyebrow">WEBSITE MANAGEMENT</p><h2>Scripture Library</h2><p class="muted">Manage scripture records, divisions, verses and translations.</p></div></div>
-<section class="panel"><div class="row"><div><label for="scriptureSelect">Select scripture</label><select id="scriptureSelect"><option value="">Loading scriptures…</option></select></div><div style="align-self:end"><button class="btn secondary" id="newScripture">Add scripture</button><button class="btn secondary" id="editScripture">Edit selected</button><button class="btn danger" id="deleteScripture">Delete selected</button></div></div><div id="scriptureMessage" class="muted" role="status"></div></section>
-<section class="panel hidden" id="scriptureFormPanel"><h3 id="scriptureFormHeading">Add scripture</h3><input type="hidden" id="scriptureId"><div class="row"><div><label for="scriptureTitle">Title</label><input id="scriptureTitle"></div><div><label for="scriptureTitleHindi">Hindi title</label><input id="scriptureTitleHindi"></div></div><div class="row"><div><label for="scriptureSlug">Slug</label><input id="scriptureSlug"></div><div><label for="scripturePublished">Publication</label><select id="scripturePublished"><option value="true">Published</option><option value="false">Unpublished</option></select></div></div><label for="scriptureDescription">Description</label><textarea id="scriptureDescription"></textarea><button class="btn" id="saveScripture">Save scripture</button><button class="btn secondary" id="cancelScripture">Cancel</button></section>
-<section class="panel"><div class="row"><div><label for="sectionSelect">Select division / section</label><select id="sectionSelect"><option value="">Select a scripture first</option></select></div><div style="align-self:end"><button class="btn secondary" id="newSection">Add section</button><button class="btn secondary" id="editSection">Edit selected</button><button class="btn danger" id="deleteSection">Delete selected</button></div></div><div id="sectionMessage" class="muted"></div></section>
-<section class="panel hidden" id="sectionFormPanel"><h3 id="sectionFormHeading">Add section</h3><input type="hidden" id="sectionId"><div class="row"><div><label for="sectionTitle">Section title</label><input id="sectionTitle"></div><div><label for="sectionType">Section type</label><input id="sectionType" placeholder="e.g. adhyaya, mandala, khanda"></div></div><div class="row"><div><label for="sectionNumber">Section number</label><input id="sectionNumber"></div><div><label for="sectionParent">Parent section (optional)</label><select id="sectionParent"><option value="">Top-level section</option></select></div></div><button class="btn" id="saveSection">Save section</button><button class="btn secondary" id="cancelSection">Cancel</button></section>
-<section class="panel"><div class="row"><div><h3>Verses and translations</h3><p class="muted">Choose a section to view and edit its verses.</p></div><div style="align-self:end"><button class="btn secondary" id="newVerse">Add verse</button></div></div><div id="verseList" class="muted">Select a section to load its verses.</div></section>
-<section class="panel hidden" id="verseFormPanel"><h3 id="verseFormHeading">Add verse</h3><input type="hidden" id="verseId"><div class="row"><div><label for="verseNumber">Verse number</label><input id="verseNumber"></div><div><label for="verseStatus">Status</label><select id="verseStatus"><option value="published">Published</option><option value="draft">Draft</option></select></div></div><label for="verseSanskrit">Sanskrit</label><textarea id="verseSanskrit" rows="4"></textarea><label for="verseTransliteration">IAST / transliteration</label><textarea id="verseTransliteration" rows="3"></textarea><div id="translationEditor"></div><button class="btn" id="saveVerse">Save verse and translations</button><button class="btn secondary" id="cancelVerse">Cancel</button></section>
+ <div class="section-heading scripture-heading"><div><p class="eyebrow">DHARMAJÑĀNA · DIGITAL LIBRARY</p><h2>Explore the Scriptures</h2><p class="muted">Browse the library just like the public website. Select a text to view its divisions and passages.</p></div><button class="btn secondary" id="scriptureBackToLibrary" type="button">All scriptures</button></div>
+ <section class="scripture-browser" id="scriptureBrowser">
+  <div class="scripture-search-wrap"><input id="scriptureSearch" type="search" placeholder="Search scriptures by title..." aria-label="Search scriptures"><span>⌕</span></div>
+  <div id="scriptureCategoryGrid" class="category-grid"></div>
+  <div class="scripture-library-head"><div><h3 id="scriptureBrowseTitle">All Scriptures</h3><p id="scriptureBrowseDescription" class="muted">Choose a category or search the complete library.</p></div><button class="btn" id="newScripture" type="button">+ Add scripture</button></div>
+  <div id="scriptureBrowseList" class="item-list"><p class="muted">Loading scriptures…</p></div>
+  <div id="scriptureMessage" class="muted scripture-status" role="status" aria-live="polite"></div>
+ </section>
+ <section class="scripture-workspace hidden" id="scriptureWorkspace">
+  <div class="scripture-breadcrumb"><button type="button" id="scriptureBreadcrumbAll">Scriptures</button><span>›</span><strong id="selectedScriptureName"></strong></div>
+  <div class="scripture-detail-head">
+   <div><p class="eyebrow">SELECTED TEXT</p><h2 id="selectedScriptureTitle"></h2><p id="selectedScriptureDescription" class="muted"></p></div>
+   <div class="scripture-actions"><button class="btn" id="toggleScriptureEdit" type="button">Edit</button><button class="btn secondary scripture-edit-only hidden" id="editScripture" type="button">Edit scripture details</button><button class="btn danger scripture-edit-only hidden" id="deleteScripture" type="button">Delete scripture</button></div>
+  </div>
+  <section class="scripture-edit-banner hidden" id="scriptureEditBanner"><strong>Editing mode</strong><span>Choose a section or passage to edit. Your changes are saved only when you select “Save Changes”.</span></section>
+  <section class="panel hidden" id="scriptureFormPanel"><h3 id="scriptureFormHeading">Edit scripture</h3><input type="hidden" id="scriptureId"><div class="row"><div><label for="scriptureTitle">Title</label><input id="scriptureTitle"></div><div><label for="scriptureTitleHindi">Hindi title</label><input id="scriptureTitleHindi"></div></div><div class="row"><div><label for="scriptureSlug">Slug</label><input id="scriptureSlug"></div><div><label for="scripturePublished">Publication</label><select id="scripturePublished"><option value="true">Published</option><option value="false">Unpublished</option></select></div></div><label for="scriptureDescription">Description</label><textarea id="scriptureDescription"></textarea><button class="btn" id="saveScripture" type="button">Save Changes</button><button class="btn secondary" id="cancelScripture" type="button">Cancel</button></section>
+  <div class="scripture-content-grid">
+   <section class="panel scripture-sections-panel"><div class="scripture-panel-heading"><div><h3>Textual divisions</h3><p class="muted">Select a division to view its passages.</p></div><div class="scripture-edit-only hidden"><button class="btn secondary" id="newSection" type="button">+ Add section</button><button class="btn secondary" id="editSection" type="button">Edit selected</button><button class="btn danger" id="deleteSection" type="button">Delete</button></div></div><div id="scriptureSectionsList" class="scripture-section-list"><p class="muted">Select a scripture to load its divisions.</p></div><div id="sectionMessage" class="muted"></div></section>
+   <section class="panel scripture-passages-panel"><div class="scripture-panel-heading"><div><h3>Passages and translations</h3><p class="muted">Sanskrit, IAST, Hindi and English.</p></div><button class="btn secondary scripture-edit-only hidden" id="newVerse" type="button">+ Add passage</button></div><div id="verseList" class="scripture-verse-list"><p class="muted">Select a division to view its passages.</p></div></section>
+  </div>
+  <section class="panel hidden" id="sectionFormPanel"><h3 id="sectionFormHeading">Edit section</h3><input type="hidden" id="sectionId"><div class="row"><div><label for="sectionTitle">Section title</label><input id="sectionTitle"></div><div><label for="sectionType">Section type</label><input id="sectionType" placeholder="e.g. adhyaya, mandala, khanda"></div></div><div class="row"><div><label for="sectionNumber">Section number</label><input id="sectionNumber"></div><div><label for="sectionParent">Parent section (optional)</label><select id="sectionParent"><option value="">Top-level section</option></select></div></div><button class="btn" id="saveSection" type="button">Save Changes</button><button class="btn secondary" id="cancelSection" type="button">Cancel</button></section>
+  <section class="panel hidden" id="verseFormPanel"><h3 id="verseFormHeading">Edit passage</h3><input type="hidden" id="verseId"><div class="row"><div><label for="verseNumber">Passage number</label><input id="verseNumber"></div><div><label for="verseStatus">Status</label><select id="verseStatus"><option value="published">Published</option><option value="draft">Draft</option></select></div></div><label for="verseSanskrit">Sanskrit</label><textarea id="verseSanskrit" rows="4"></textarea><label for="verseTransliteration">IAST / transliteration</label><textarea id="verseTransliteration" rows="3"></textarea><div id="translationEditor"></div><button class="btn" id="saveVerse" type="button">Save Changes</button><button class="btn secondary" id="cancelVerse" type="button">Cancel</button></section>
+ </section>
+ <div class="hidden" aria-hidden="true"><select id="scriptureSelect"><option value="">Choose a scripture</option></select><select id="sectionSelect"><option value="">Choose a section</option></select></div>
 </div><div class="admin-view hidden" data-admin-section="shastrarth"><div class="section-heading"><div><p class="eyebrow">WEBSITE MANAGEMENT</p><h2>Shastrarth</h2><p class="muted">Manage structured debates and discussions.</p></div></div><section class="panel module-placeholder"><h3>Shastrarth management is being prepared</h3><p>This section will connect to the Shastrarth content and discussion system when its data structure and public-facing features are implemented.</p><span class="module-status">Not connected yet</span></section></div><div class="admin-view hidden" data-admin-section="reader-opinions"><div class="section-heading"><div><p class="eyebrow">WEBSITE MANAGEMENT</p><h2>Reader Opinions</h2><p class="muted">Review and manage visitor-submitted opinions.</p></div></div><section class="panel module-placeholder"><h3>Reader Opinions management is being prepared</h3><p>This will be a separate workflow from your own DharmaJñāna Opinions, with tools for reviewing and moderating reader submissions.</p><span class="module-status">Not connected yet</span></section></div><div class="admin-view hidden" data-admin-section="requests"><div class="section-heading"><div><p class="eyebrow">WEBSITE MANAGEMENT</p><h2>Visitor Requests</h2><p class="muted">Review requests for scriptures and other website additions.</p></div></div><section class="panel module-placeholder"><h3>Visitor Requests management is being prepared</h3><p>This area will display visitor requests and tools to review their status and respond.</p><span class="module-status">Not connected yet</span></section></div><div class="admin-view hidden" data-admin-section="users"><div class="section-heading"><div><p class="eyebrow">ACCOUNT MANAGEMENT</p><h2>Registered Users</h2><p class="muted">Accounts registered across the DharmaJñāna website.</p></div><button class="btn secondary" id="refreshUsers">Refresh list</button></div><section class="panel" id="registeredUsersPanel"><input id="userSearch" type="search" placeholder="Search by email or display name"><div id="registeredUsersList" class="muted">Loading registered users...</div></section></div></section></main>
 <script type="module">
 import{createClient}from"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
@@ -268,68 +339,152 @@ try{
  $("loginPanel").classList.remove("hidden");
 }
 
-const scriptureState={scriptures:[],sections:[],verses:[],translations:[]};
-const scriptureMsg=(id,message)=>$(id).textContent=message;
-function fillSelect(el,rows,placeholder,selected){el.innerHTML='<option value="">'+safe(placeholder)+'</option>'+rows.map(x=>'<option value="'+safe(x.id)+'">'+safe(x.title||x.section_type||x.id)+'</option>').join('');if(selected)el.value=selected}
+const scriptureState={scriptures:[],sections:[],verses:[],translations:[],selectedCategory:"all",selectedSectionId:null,editMode:false};
+const scriptureMsg=(id,message)=>{const el=$(id);if(el)el.textContent=message};
+const fillSelect=(el,rows,placeholder,selected)=>{el.innerHTML='<option value="">'+safe(placeholder)+'</option>'+rows.map(x=>'<option value="'+safe(x.id)+'">'+safe(x.title||x.section_type||x.id)+'</option>').join('');if(selected)el.value=selected};
 function selectedScripture(){return scriptureState.scriptures.find(x=>x.id===$("scriptureSelect").value)}
 function selectedSection(){return scriptureState.sections.find(x=>x.id===$("sectionSelect").value)}
+const scriptureCategories=[
+ {name:"Vedas",description:"The four Vedas and their textual traditions.",match:/veda|samhita|saṃhitā/i},
+ {name:"Upanishads",description:"Principal and other Upanishadic texts.",match:/upanishad/i},
+ {name:"Epics (Itihasa)",description:"The Ramayana and Mahabharata traditions.",match:/ramayana|ramāyaṇa|mahabharata|mahābhārata|itihasa/i},
+ {name:"Bhagavad Gita",description:"The eighteen chapters of the Bhagavad Gita.",match:/bhagavad.?gita|bhagavadgita/i},
+ {name:"Puranas",description:"The Mahapuranas and related Purana literature.",match:/purana|purāṇa/i},
+ {name:"Vedangas and Upavedas",description:"Auxiliary Vedic disciplines and knowledge systems.",match:/vedanga|upaveda|shiksha|vyakarana|chandas|nirukta|jyotisha|kalpa|ayurveda|dhanurveda/i},
+ {name:"Dharmashastras and Smritis",description:"Texts on dharma, law and social duties.",match:/smriti|smṛti|manusmriti|dharmashastra|yajnavalkya/i},
+ {name:"Darshanas and Yoga",description:"Classical Indian philosophy, Yoga and Vedanta.",match:/darshana|nyaya|vaisheshika|samkhya|sāṃkhya|yoga|vedanta|brahma.?sutra/i},
+ {name:"Agamas, Tantras and Stotras",description:"Agamic, Tantric and devotional traditions.",match:/agama|āgama|tantra|stotra|sahasranama|sukta/i},
+ {name:"Other Traditions",description:"Regional and other Indian knowledge traditions.",match:/.*/}
+];
+function categoryForScripture(row){const label=(row.title||"")+" "+(row.slug||"");return scriptureCategories.find((c,i)=>i<scriptureCategories.length-1&&c.match.test(label))?.name||"Other Traditions"}
+function showScriptureBrowser(){
+ $("scriptureWorkspace").classList.add("hidden");$("scriptureBrowser").classList.remove("hidden");
+ $("scriptureBackToLibrary").classList.add("hidden");
+ $("scriptureSearch").value="";scriptureState.selectedCategory="all";
+ renderScriptureBrowser();
+}
+function renderScriptureBrowser(){
+ const search=($("scriptureSearch").value||"").trim().toLowerCase();
+ const category=scriptureState.selectedCategory;
+ const matches=scriptureState.scriptures.filter(row=>{
+  const name=(row.title||"")+" "+(row.title_hindi||"")+" "+(row.slug||"");
+  return (!search||name.toLowerCase().includes(search))&&(category==="all"||categoryForScripture(row)===category);
+ });
+ $("scriptureCategoryGrid").innerHTML=scriptureCategories.map(c=>{
+  const count=scriptureState.scriptures.filter(x=>categoryForScripture(x)===c.name).length;
+  return '<button type="button" class="category-card'+(category===c.name?" active":"")+'" data-scripture-category="'+safe(c.name)+'"><div class="symbol">✧</div><h3>'+safe(c.name)+'</h3><p>'+safe(c.description)+' · '+count+' texts</p></button>';
+ }).join("");
+ $("scriptureBrowseTitle").textContent=category==="all"?"All Scriptures":category;
+ $("scriptureBrowseDescription").textContent=search?"Search results across the library.":category==="all"?"Choose a category or search the complete library.":"Select a scripture to open its textual divisions.";
+ $("scriptureBrowseList").innerHTML=matches.map(row=>'<button type="button" class="item-card" data-open-scripture="'+safe(row.id)+'"><span><strong>'+safe(row.title)+'</strong><small>'+safe(row.title_hindi||row.description||row.slug||"Open scripture library")+'</small></span><span class="item-arrow">›</span></button>').join("")||'<p class="muted">No matching scriptures found. Try another search or category.</p>';
+ document.querySelectorAll("[data-scripture-category]").forEach(b=>b.onclick=()=>{scriptureState.selectedCategory=b.dataset.scriptureCategory;$("scriptureSearch").value="";renderScriptureBrowser()});
+ document.querySelectorAll("[data-open-scripture]").forEach(b=>b.onclick=()=>openSelectedScripture(b.dataset.openScripture));
+}
+async function withScriptureTimeout(promise,label){
+ let timer;try{return await Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(label+" timed out. Check the Supabase connection and try again.")),15000)})])}finally{clearTimeout(timer)}
+}
 async function loadScriptureAdmin(){
- scriptureMsg("scriptureMessage","Loading scripture records…");
- const {data,error}=await sb.from("scriptures").select("*").order("title");
- if(error){scriptureMsg("scriptureMessage","Could not load scriptures. Apply supabase/migrations/20261231_scripture_admin_access.sql in Supabase SQL Editor. Details: "+error.message);return}
- scriptureState.scriptures=data||[];
- $("scriptureSelect").innerHTML='<option value="">Choose a scripture</option>'+scriptureState.scriptures.map(x=>'<option value="'+safe(x.id)+'">'+safe(x.title)+'</option>').join('');
- scriptureMsg("scriptureMessage",scriptureState.scriptures.length+" scripture records loaded.");
+ scriptureMsg("scriptureMessage","Connecting to the scripture library…");
+ try{
+  const {data,error}=await withScriptureTimeout(sb.from("scriptures").select("*").order("title"),"Loading scriptures");
+  if(error)throw error;
+  scriptureState.scriptures=data||[];
+  $("scriptureSelect").innerHTML='<option value="">Choose a scripture</option>'+scriptureState.scriptures.map(x=>'<option value="'+safe(x.id)+'">'+safe(x.title)+'</option>').join('');
+  renderScriptureBrowser();
+  scriptureMsg("scriptureMessage",scriptureState.scriptures.length+" scriptures available.");
+ }catch(error){$("scriptureBrowseList").innerHTML='<p class="muted">The scripture list could not be loaded.</p>';scriptureMsg("scriptureMessage","Could not load scriptures: "+error.message)}
+}
+async function openSelectedScripture(id){
+ const row=scriptureState.scriptures.find(x=>String(x.id)===String(id));if(!row)return;
+ $("scriptureSelect").value=row.id;$("scriptureBrowser").classList.add("hidden");$("scriptureWorkspace").classList.remove("hidden");$("scriptureBackToLibrary").classList.remove("hidden");
+ $("selectedScriptureName").textContent=row.title;$("selectedScriptureTitle").textContent=row.title;$("selectedScriptureDescription").textContent=row.description||row.title_hindi||"Browse the original divisions and passages.";
+ $("scriptureId").value=row.id;setScriptureEditMode(false);await loadSectionsAdmin();
+}
+function renderSectionTree(){
+ const list=$("scriptureSectionsList");const rows=scriptureState.sections;
+ if(!rows.length){list.innerHTML='<p class="muted">No divisions have been added to this scripture yet.</p>';return}
+ const childrenOf=parent=>rows.filter(x=>(x.parent_section_id||null)===(parent||null)).sort((a,b)=>String(a.section_number||"").localeCompare(String(b.section_number||""),undefined,{numeric:true})||String(a.title||"").localeCompare(String(b.title||"")));
+ const flattened=[];const walk=(parent,depth)=>childrenOf(parent).forEach(x=>{flattened.push({row:x,depth});walk(x.id,depth+1)});walk(null,0);
+ // Include orphaned or cyclically detached records rather than hiding them.
+ rows.forEach(x=>{if(!flattened.some(y=>y.row.id===x.id))flattened.push({row:x,depth:0})});
+ list.innerHTML=flattened.map(({row,depth})=>'<button type="button" class="scripture-section-item'+(scriptureState.selectedSectionId===row.id?" active":"")+'" data-open-section="'+safe(row.id)+'" style="padding-left:'+(12+depth*15)+'px"><span class="section-depth">'+(depth?"↳":"✧")+'</span><strong>'+safe(row.title||row.section_type||"Section")+'</strong><span class="section-number">'+safe(row.section_number||"")+'</span></button>').join("");
+ list.querySelectorAll("[data-open-section]").forEach(b=>b.onclick=()=>{scriptureState.selectedSectionId=b.dataset.openSection;$("sectionSelect").value=b.dataset.openSection;renderSectionTree();void loadVersesAdmin()});
 }
 async function loadSectionsAdmin(keepId){
- const scripture=selectedScripture();scriptureState.sections=[];scriptureState.verses=[];scriptureState.translations=[];
- $("verseList").textContent="Select a section to load its verses.";
- if(!scripture){fillSelect($("sectionSelect"),[],"Select a scripture first");fillSelect($("sectionParent"),[],"Top-level section");return}
- const {data,error}=await sb.from("text_sections").select("*").eq("scripture_id",scripture.id);
- if(error){scriptureMsg("sectionMessage","Could not load sections: "+error.message);return}
- scriptureState.sections=data||[];
- const sorted=[...scriptureState.sections].sort((a,b)=>String(a.section_number||"").localeCompare(String(b.section_number||""),undefined,{numeric:true})||String(a.title||"").localeCompare(String(b.title||"")));
- fillSelect($("sectionSelect"),sorted.map(x=>({...x,title:(x.parent_section_id?"↳ ":"")+(x.title||x.section_type||"Section")+(x.section_number?" · "+x.section_number:"")})),"Choose a section",keepId);
- fillSelect($("sectionParent"),sorted,"Top-level section");
- scriptureMsg("sectionMessage",sorted.length+" sections loaded.");
- if(keepId && $("sectionSelect").value) await loadVersesAdmin();
+ const scripture=selectedScripture();scriptureState.sections=[];scriptureState.verses=[];scriptureState.translations=[];scriptureState.selectedSectionId=keepId||null;
+ $("verseList").innerHTML='<p class="muted">Select a division to view its passages.</p>';
+ if(!scripture){$("scriptureSectionsList").innerHTML='<p class="muted">Select a scripture first.</p>';return}
+ $("scriptureSectionsList").innerHTML='<p class="muted">Loading divisions…</p>';
+ try{
+  const {data,error}=await withScriptureTimeout(sb.from("text_sections").select("*").eq("scripture_id",scripture.id),"Loading divisions");
+  if(error)throw error;scriptureState.sections=data||[];
+  const sorted=[...scriptureState.sections].sort((a,b)=>String(a.section_number||"").localeCompare(String(b.section_number||""),undefined,{numeric:true}));
+  fillSelect($("sectionSelect"),sorted,"Choose a section",keepId);fillSelect($("sectionParent"),sorted,"Top-level section");
+  renderSectionTree();scriptureMsg("sectionMessage",sorted.length+" divisions loaded.");
+  if(keepId&&$("sectionSelect").value)await loadVersesAdmin();
+ }catch(error){$("scriptureSectionsList").innerHTML='<p class="muted">Could not load divisions: '+safe(error.message)+'</p>'}
 }
 async function loadVersesAdmin(){
- const section=selectedSection();if(!section){$("verseList").textContent="Select a section to load its verses.";return}
- $("verseList").textContent="Loading verses…";
- const {data:verses,error}=await sb.from("verses").select("*").eq("section_id",section.id).order("verse_number");
- if(error){$("verseList").textContent="Could not load verses: "+error.message;return}
- scriptureState.verses=verses||[];
- const ids=scriptureState.verses.map(v=>v.id);scriptureState.translations=[];
- if(ids.length){const {data,error:te}=await sb.from("translations").select("*").in("verse_id",ids);if(te){$("verseList").textContent="Could not load translations: "+te.message;return}scriptureState.translations=data||[]}
- $("verseList").innerHTML=scriptureState.verses.map(v=>'<div class="article-row"><div><strong>'+safe(v.verse_number)+'</strong><div class="muted">'+safe((v.sanskrit||"").slice(0,180))+'</div><div class="muted">'+scriptureState.translations.filter(t=>t.verse_id===v.id).map(t=>safe(t.language)+": "+safe((t.translation||"").slice(0,90))).join(" · ")+'</div><div class="muted">Status: '+safe(v.status||"—")+'</div></div><div><button class="btn secondary" data-edit-verse="'+safe(v.id)+'">Edit</button><button class="btn danger" data-delete-verse="'+safe(v.id)+'">Delete</button></div></div>').join("")||"No verses in this section yet.";
- document.querySelectorAll("[data-edit-verse]").forEach(b=>b.onclick=()=>editVerse(b.dataset.editVerse));
- document.querySelectorAll("[data-delete-verse]").forEach(b=>b.onclick=()=>deleteVerse(b.dataset.deleteVerse));
+ const section=selectedSection();if(!section){$("verseList").innerHTML='<p class="muted">Select a division to view its passages.</p>';return}
+ $("verseList").innerHTML='<p class="muted">Loading passages…</p>';
+ try{
+  const {data:verses,error}=await withScriptureTimeout(sb.from("verses").select("*").eq("section_id",section.id).order("verse_number"),"Loading passages");
+  if(error)throw error;scriptureState.verses=verses||[];
+  const ids=scriptureState.verses.map(v=>v.id);scriptureState.translations=[];
+  if(ids.length){const {data,error:te}=await withScriptureTimeout(sb.from("translations").select("*").in("verse_id",ids),"Loading translations");if(te)throw te;scriptureState.translations=data||[]}
+  $("verseList").innerHTML=scriptureState.verses.map(v=>{
+   const trs=scriptureState.translations.filter(t=>t.verse_id===v.id);
+   const translation=(langs)=>trs.filter(t=>langs.includes(String(t.language||"").toLowerCase())).map(t=>'<div class="scripture-translation"><strong>'+safe(String(t.language).toLowerCase()==="hi"||String(t.language).toLowerCase()==="hindi"?"HINDI":"ENGLISH")+'</strong>'+safe(t.translation)+'</div>').join("");
+   return '<article class="scripture-verse-card"><div class="scripture-verse-top"><span>PASSAGE '+safe(v.verse_number)+'</span><span>'+safe(v.status||"")+'</span>'+(scriptureState.editMode?'<span><button type="button" class="btn secondary" data-edit-verse="'+safe(v.id)+'">Edit</button><button type="button" class="btn danger" data-delete-verse="'+safe(v.id)+'">Delete</button></span>':"")+'</div><div class="scripture-verse-sanskrit">'+safe(v.sanskrit||"")+'</div>'+(v.transliteration?'<div class="scripture-verse-iaST">'+safe(v.transliteration)+'</div>':"")+translation(["hi","hindi"])+translation(["en","english"])+'</article>';
+  }).join("")||'<p class="muted">No passages in this division yet.</p>';
+  $("verseList").querySelectorAll("[data-edit-verse]").forEach(b=>b.onclick=()=>editVerse(b.dataset.editVerse));
+  $("verseList").querySelectorAll("[data-delete-verse]").forEach(b=>b.onclick=()=>deleteVerse(b.dataset.deleteVerse));
+ }catch(error){$("verseList").innerHTML='<p class="muted">Could not load passages: '+safe(error.message)+'</p>'}
 }
-function openScriptureForm(row){$("scriptureFormPanel").classList.remove("hidden");$("scriptureFormHeading").textContent=row?"Edit scripture":"Add scripture";$("scriptureId").value=row?.id||"";$("scriptureTitle").value=row?.title||"";$("scriptureTitleHindi").value=row?.title_hindi||"";$("scriptureSlug").value=row?.slug||"";$("scriptureDescription").value=row?.description||"";$("scripturePublished").value=String(row?.published??true)}
-function openSectionForm(row){const scripture=selectedScripture();if(!scripture){scriptureMsg("sectionMessage","Select a scripture first.");return}$("sectionFormPanel").classList.remove("hidden");$("sectionFormHeading").textContent=row?"Edit section":"Add section";$("sectionId").value=row?.id||"";$("sectionTitle").value=row?.title||"";$("sectionType").value=row?.section_type||"";$("sectionNumber").value=row?.section_number||"";fillSelect($("sectionParent"),scriptureState.sections.filter(x=>x.id!==row?.id),"Top-level section",row?.parent_section_id||"")}
+function setScriptureEditMode(enabled){
+ scriptureState.editMode=!!enabled;
+ $("toggleScriptureEdit").textContent=enabled?"Finish editing":"Edit";
+ $("scriptureEditBanner").classList.toggle("hidden",!enabled);
+ document.querySelectorAll(".scripture-edit-only").forEach(el=>el.classList.toggle("hidden",!enabled));
+ if(!enabled){closeForm("scriptureFormPanel");closeForm("sectionFormPanel");closeForm("verseFormPanel")}
+ if(scriptureState.selectedSectionId)void loadVersesAdmin();
+}
+function openScriptureForm(row){if(!scriptureState.editMode)return;$("scriptureFormPanel").classList.remove("hidden");$("scriptureFormHeading").textContent=row?"Edit scripture details":"Add scripture";$("scriptureId").value=row?.id||"";$("scriptureTitle").value=row?.title||"";$("scriptureTitleHindi").value=row?.title_hindi||"";$("scriptureSlug").value=row?.slug||"";$("scriptureDescription").value=row?.description||"";$("scripturePublished").value=String(row?.published??true)}
+function openSectionForm(row){if(!scriptureState.editMode)return;const scripture=selectedScripture();if(!scripture){scriptureMsg("sectionMessage","Select a scripture first.");return}$("sectionFormPanel").classList.remove("hidden");$("sectionFormHeading").textContent=row?"Edit section":"Add section";$("sectionId").value=row?.id||"";$("sectionTitle").value=row?.title||"";$("sectionType").value=row?.section_type||"";$("sectionNumber").value=row?.section_number||"";fillSelect($("sectionParent"),scriptureState.sections.filter(x=>x.id!==row?.id),"Top-level section",row?.parent_section_id||"")}
 function closeForm(id){$(id).classList.add("hidden")}
 function slugFromTitle(value){return value.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
+$("scriptureSearch").addEventListener("input",()=>{scriptureState.selectedCategory="all";renderScriptureBrowser()});
+$("scriptureBackToLibrary").onclick=showScriptureBrowser;$("scriptureBreadcrumbAll").onclick=showScriptureBrowser;
 $("scriptureTitle").addEventListener("input",()=>{if(!$("scriptureId").value)$("scriptureSlug").value=slugFromTitle($("scriptureTitle").value)});
-$("scriptureSelect").addEventListener("change",()=>{void loadSectionsAdmin()});
-$("sectionSelect").addEventListener("change",()=>{void loadVersesAdmin()});
-$("newScripture").onclick=()=>openScriptureForm(null);
-$("editScripture").onclick=()=>{const row=selectedScripture();if(!row){scriptureMsg("scriptureMessage","Select a scripture first.");return}openScriptureForm(row)};
+$("toggleScriptureEdit").onclick=()=>setScriptureEditMode(!scriptureState.editMode);
+$("newScripture").onclick=()=>{setScriptureEditMode(true);$("scriptureWorkspace").classList.remove("hidden");$("scriptureBrowser").classList.add("hidden");$("scriptureBackToLibrary").classList.remove("hidden");$("selectedScriptureName").textContent="New scripture";$("selectedScriptureTitle").textContent="Add a scripture";$("selectedScriptureDescription").textContent="Create a new entry in the library.";scriptureState.selectedSectionId=null;openScriptureForm(null)};
+$("editScripture").onclick=()=>{const row=selectedScripture();if(row)openScriptureForm(row)};
 $("cancelScripture").onclick=()=>closeForm("scriptureFormPanel");
-$("saveScripture").onclick=async()=>{const title=$("scriptureTitle").value.trim(),slug=$("scriptureSlug").value.trim();if(!title||!slug){scriptureMsg("scriptureMessage","Title and slug are required.");return}const row={title,title_hindi:$("scriptureTitleHindi").value.trim()||null,slug,description:$("scriptureDescription").value.trim()||null,published:$("scripturePublished").value==="true"};const id=$("scriptureId").value;const q=id?sb.from("scriptures").update(row).eq("id",id):sb.from("scriptures").insert(row);const {error}=await q;if(error){scriptureMsg("scriptureMessage",error.message);return}closeForm("scriptureFormPanel");await loadScriptureAdmin();if(id)$("scriptureSelect").value=id;await loadSectionsAdmin();scriptureMsg("scriptureMessage","Scripture saved.")};
-$("deleteScripture").onclick=async()=>{const row=selectedScripture();if(!row)return;if(!confirm("Permanently delete "+row.title+" and its linked sections, verses and translations where cascading rules apply? This cannot be undone."))return;const {error}=await sb.from("scriptures").delete().eq("id",row.id);if(error){scriptureMsg("scriptureMessage",error.message);return}await loadScriptureAdmin();await loadSectionsAdmin();scriptureMsg("scriptureMessage","Scripture deleted.")};
+$("saveScripture").onclick=async()=>{
+ const title=$("scriptureTitle").value.trim(),slug=$("scriptureSlug").value.trim();if(!title||!slug){scriptureMsg("scriptureMessage","Title and slug are required.");return}
+ const row={title,title_hindi:$("scriptureTitleHindi").value.trim()||null,slug,description:$("scriptureDescription").value.trim()||null,published:$("scripturePublished").value==="true"};const id=$("scriptureId").value;
+ const q=id?sb.from("scriptures").update(row).eq("id",id):sb.from("scriptures").insert(row).select("*").single();
+ const result=await q;if(result.error){scriptureMsg("scriptureMessage",result.error.message);return}
+ const saved=result.data||{...row,id};closeForm("scriptureFormPanel");await loadScriptureAdmin();
+ if(id){await openSelectedScripture(id);setScriptureEditMode(true)}else{await openSelectedScripture(saved.id);setScriptureEditMode(true)}
+ scriptureMsg("scriptureMessage","Scripture changes saved.");
+};
+$("deleteScripture").onclick=async()=>{const row=selectedScripture();if(!row)return;if(!confirm("Permanently delete "+row.title+" and its linked sections, passages and translations where cascading rules apply? This cannot be undone."))return;const {error}=await sb.from("scriptures").delete().eq("id",row.id);if(error){scriptureMsg("scriptureMessage",error.message);return}scriptureState.selectedSectionId=null;await loadScriptureAdmin();showScriptureBrowser();scriptureMsg("scriptureMessage","Scripture deleted.")};
 $("newSection").onclick=()=>openSectionForm(null);
-$("editSection").onclick=()=>{const row=selectedSection();if(!row){scriptureMsg("sectionMessage","Select a section first.");return}openSectionForm(row)};
+$("editSection").onclick=()=>{const row=selectedSection();if(!row){scriptureMsg("sectionMessage","Select a division first.");return}openSectionForm(row)};
 $("cancelSection").onclick=()=>closeForm("sectionFormPanel");
-$("saveSection").onclick=async()=>{const scripture=selectedScripture(),title=$("sectionTitle").value.trim(),type=$("sectionType").value.trim();if(!scripture||!title||!type){scriptureMsg("sectionMessage","Select a scripture and enter a section title and type.");return}const row={scripture_id:scripture.id,parent_section_id:$("sectionParent").value||null,title,section_type:type,section_number:$("sectionNumber").value.trim()||null};const id=$("sectionId").value;const q=id?sb.from("text_sections").update(row).eq("id",id):sb.from("text_sections").insert(row);const {error}=await q;if(error){scriptureMsg("sectionMessage",error.message);return}closeForm("sectionFormPanel");await loadSectionsAdmin(id||undefined);scriptureMsg("sectionMessage","Section saved.")};
-$("deleteSection").onclick=async()=>{const row=selectedSection();if(!row)return;if(!confirm("Permanently delete this section? Depending on database relationships, its child sections, verses and translations may also be deleted. This cannot be undone."))return;const {error}=await sb.from("text_sections").delete().eq("id",row.id);if(error){scriptureMsg("sectionMessage",error.message);return}await loadSectionsAdmin();scriptureMsg("sectionMessage","Section deleted.")};
-function openVerseForm(row){const section=selectedSection();if(!section){$("verseList").textContent="Select a section first.";return}$("verseFormPanel").classList.remove("hidden");$("verseFormHeading").textContent=row?"Edit verse":"Add verse";$("verseId").value=row?.id||"";$("verseNumber").value=row?.verse_number||"";$("verseStatus").value=row?.status||"published";$("verseSanskrit").value=row?.sanskrit||"";$("verseTransliteration").value=row?.transliteration||"";const translations=scriptureState.translations.filter(t=>t.verse_id===row?.id);$("translationEditor").innerHTML=["hi","en"].map(lang=>{const t=translations.find(x=>[lang,lang==="hi"?"hindi":"english"].includes(String(x.language).toLowerCase()));return '<label for="translation-'+lang+'">'+(lang==="hi"?"Hindi translation":"English translation")+'</label><textarea id="translation-'+lang+'" data-translation-id="'+safe(t?.id||"")+'" rows="3">'+safe(t?.translation||"")+'</textarea>'}).join("")}
-$("newVerse").onclick=()=>openVerseForm(null);
-$("cancelVerse").onclick=()=>closeForm("verseFormPanel");
-async function editVerse(id){const row=scriptureState.verses.find(v=>v.id===id);if(row)openVerseForm(row)}
-$("saveVerse").onclick=async()=>{const section=selectedSection(),number=$("verseNumber").value.trim();if(!section||!number){scriptureMsg("sectionMessage","Select a section and enter the verse number.");return}const row={section_id:section.id,verse_number:number,sanskrit:$("verseSanskrit").value,transliteration:$("verseTransliteration").value,status:$("verseStatus").value};const id=$("verseId").value;let verseId=id;if(id){const {error}=await sb.from("verses").update(row).eq("id",id);if(error){scriptureMsg("sectionMessage",error.message);return}}else{const {data,error}=await sb.from("verses").insert(row).select("id").single();if(error){scriptureMsg("sectionMessage",error.message);return}verseId=data.id}
- for(const lang of ["hi","en"]){const field=$("translation-"+lang);const value=field.value.trim(),translationId=field.dataset.translationId;if(!value){if(translationId){const {error}=await sb.from("translations").delete().eq("id",translationId);if(error){scriptureMsg("sectionMessage",error.message);return}}continue}const tr={verse_id:verseId,language:lang,translation:value};const result=translationId?await sb.from("translations").update(tr).eq("id",translationId):await sb.from("translations").insert(tr);if(result.error){scriptureMsg("sectionMessage",result.error.message);return}}
- closeForm("verseFormPanel");await loadVersesAdmin();scriptureMsg("sectionMessage","Verse and translations saved.")};
-async function deleteVerse(id){if(!confirm("Permanently delete this verse and its translations where cascading rules apply?"))return;const {error}=await sb.from("verses").delete().eq("id",id);if(error){scriptureMsg("sectionMessage",error.message);return}await loadVersesAdmin()}
-
+$("saveSection").onclick=async()=>{const scripture=selectedScripture(),title=$("sectionTitle").value.trim(),type=$("sectionType").value.trim();if(!scripture||!title||!type){scriptureMsg("sectionMessage","Enter a section title and type.");return}const row={scripture_id:scripture.id,parent_section_id:$("sectionParent").value||null,title,section_type:type,section_number:$("sectionNumber").value.trim()||null};const id=$("sectionId").value;const q=id?sb.from("text_sections").update(row).eq("id",id):sb.from("text_sections").insert(row);const {error}=await q;if(error){scriptureMsg("sectionMessage",error.message);return}closeForm("sectionFormPanel");await loadSectionsAdmin(id||undefined);scriptureMsg("sectionMessage","Section changes saved.")};
+$("deleteSection").onclick=async()=>{const row=selectedSection();if(!row)return;if(!confirm("Permanently delete this section? Depending on database relationships, child sections, passages and translations may also be deleted. This cannot be undone."))return;const {error}=await sb.from("text_sections").delete().eq("id",row.id);if(error){scriptureMsg("sectionMessage",error.message);return}scriptureState.selectedSectionId=null;await loadSectionsAdmin();scriptureMsg("sectionMessage","Section deleted.")};
+function openVerseForm(row){if(!scriptureState.editMode)return;const section=selectedSection();if(!section){scriptureMsg("sectionMessage","Select a division first.");return}$("verseFormPanel").classList.remove("hidden");$("verseFormHeading").textContent=row?"Edit passage":"Add passage";$("verseId").value=row?.id||"";$("verseNumber").value=row?.verse_number||"";$("verseStatus").value=row?.status||"published";$("verseSanskrit").value=row?.sanskrit||"";$("verseTransliteration").value=row?.transliteration||"";const translations=scriptureState.translations.filter(t=>t.verse_id===row?.id);$("translationEditor").innerHTML=["hi","en"].map(lang=>{const t=translations.find(x=>[lang,lang==="hi"?"hindi":"english"].includes(String(x.language).toLowerCase()));return '<label for="translation-'+lang+'">'+(lang==="hi"?"Hindi translation":"English translation")+'</label><textarea id="translation-'+lang+'" data-translation-id="'+safe(t?.id||"")+'" rows="3">'+safe(t?.translation||"")+'</textarea>'}).join("")}
+$("newVerse").onclick=()=>openVerseForm(null);$("cancelVerse").onclick=()=>closeForm("verseFormPanel");
+async function editVerse(id){const row=scriptureState.verses.find(v=>String(v.id)===String(id));if(row)openVerseForm(row)}
+$("saveVerse").onclick=async()=>{
+ const section=selectedSection(),number=$("verseNumber").value.trim();if(!section||!number){scriptureMsg("sectionMessage","Enter a passage number.");return}
+ const row={section_id:section.id,verse_number:number,sanskrit:$("verseSanskrit").value,transliteration:$("verseTransliteration").value,status:$("verseStatus").value};const id=$("verseId").value;let verseId=id;
+ if(id){const {error}=await sb.from("verses").update(row).eq("id",id);if(error){scriptureMsg("sectionMessage",error.message);return}}
+ else{const {data,error}=await sb.from("verses").insert(row).select("id").single();if(error){scriptureMsg("sectionMessage",error.message);return}verseId=data.id}
+ for(const lang of ["hi","en"]){const field=$("translation-"+lang),value=field.value.trim(),translationId=field.dataset.translationId;if(!value){if(translationId){const {error}=await sb.from("translations").delete().eq("id",translationId);if(error){scriptureMsg("sectionMessage",error.message);return}}continue}const tr={verse_id:verseId,language:lang,translation:value};const result=translationId?await sb.from("translations").update(tr).eq("id",translationId):await sb.from("translations").insert(tr);if(result.error){scriptureMsg("sectionMessage",result.error.message);return}}
+ closeForm("verseFormPanel");await loadVersesAdmin();scriptureMsg("sectionMessage","Passage and translations saved.");
+};
+async function deleteVerse(id){if(!confirm("Permanently delete this passage and its translations where cascading rules apply?"))return;const {error}=await sb.from("verses").delete().eq("id",id);if(error){scriptureMsg("sectionMessage",error.message);return}await loadVersesAdmin()}
 </script></body></html>
