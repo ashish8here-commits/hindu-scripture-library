@@ -2041,10 +2041,62 @@ function showAbout() {
   closeMenu();
   hero.style.display = "none";
   main.innerHTML = `
-    <div class="section-heading"><h2>About DharmaJnana</h2></div>
-    <div class="about-content">
-      <p>DharmaJnana is a digital library dedicated to the preservation, organisation and study of Hindu scriptures and Indian knowledge traditions.</p>
-      <p>Its purpose is to make traditional texts accessible through Sanskrit originals, transliteration, Hindi translations, English translations and word-by-word meanings.</p>
+    <div class="section-heading">
+      <h2>About DharmaJnana</h2>
+      <p>A digital space for the study, preservation and exploration of Hindu scriptures and Indian knowledge traditions.</p>
+    </div>
+    <div class="about-content" style="line-height:1.85">
+      <section>
+        <h3>About the Initiative</h3>
+        <p>DharmaJnana is an independent digital knowledge initiative created to make the textual heritage of Hindu traditions easier to access, read and explore. It brings together scriptural texts and learning resources in one place, with an emphasis on thoughtful presentation, clarity and respect for the depth and diversity of Indian philosophical traditions.</p>
+        <p>The name DharmaJnana brings together two ideas: <em>dharma</em>, which concerns right conduct, responsibility and the principles that sustain life and society; and <em>jnana</em>, meaning knowledge or understanding. The initiative aims to encourage the study of texts and ideas that have shaped India's intellectual, spiritual and cultural life.</p>
+      </section>
+
+      <section>
+        <h3>Our Purpose</h3>
+        <p>Many important works of the Indian tradition are distributed across different editions, languages and sources. Finding, reading and comparing them can be difficult for students and general readers. DharmaJnana seeks to reduce that difficulty by organising texts and supporting material in an accessible digital format.</p>
+        <p>Its purpose is not simply to make texts available, but to encourage readers to engage with them, examine their ideas and develop an informed understanding through study.</p>
+      </section>
+
+      <section>
+        <h3>The Scripture Library</h3>
+        <p>The library is being developed as a structured collection of Hindu scriptures and related works. Depending on the text and the material available, readers may find Sanskrit originals, IAST transliteration, Hindi and English translations, word meanings, introductions and explanatory resources.</p>
+        <p>Texts are organised to help readers navigate their original divisions and sequence. The aim is to make sustained reading and reference easier while retaining the structure of the source works.</p>
+      </section>
+
+      <section>
+        <h3>Our Vision</h3>
+        <p>We envision a digital space where traditional knowledge can be approached with both respect and critical inquiry. Indian philosophical and scriptural traditions contain diverse schools of thought, interpretations and methods of reasoning. Their study benefits from careful reading, comparison and open-minded discussion.</p>
+        <p>DharmaJnana hopes to support students, researchers, practitioners and curious readers in exploring these traditions at their own pace.</p>
+      </section>
+
+      <section>
+        <h3>DharmaJnana Opinion</h3>
+        <p>DharmaJnana Opinion is a space for longer reflections and considered perspectives on subjects connected with society, culture, philosophy, education and public life. It provides room to present arguments, examine questions and engage with ideas beyond the presentation of scriptural texts.</p>
+      </section>
+
+      <section>
+        <h3>Reader Opinions</h3>
+        <p>Knowledge grows through exchange. The Reader Opinions section gives visitors an opportunity to submit their own views and reflections. It is intended to make space for a range of perspectives and encourage constructive, thoughtful engagement among readers.</p>
+      </section>
+
+      <section>
+        <h3>Daily Mantra Sadhna</h3>
+        <p>Daily Mantra Sadhna offers a simple space for personal mantra practice. It is designed to help readers maintain a regular practice and, for registered users, keep track of recent practice history and cumulative repetition counts.</p>
+      </section>
+
+      <section>
+        <h3>Our Approach</h3>
+        <p>DharmaJnana aims to follow a careful and balanced approach to presenting traditional knowledge:</p>
+        <ul>
+          <li><strong>Respect for source texts:</strong> preserve the structure and wording of original works as accurately as possible.</li>
+          <li><strong>Clarity and accessibility:</strong> organise material so that readers can navigate and understand it more easily.</li>
+          <li><strong>Intellectual openness:</strong> recognise that texts may have different interpretations and that complex questions deserve careful examination.</li>
+          <li><strong>Research-oriented presentation:</strong> distinguish source material, translation and interpretation wherever possible.</li>
+          <li><strong>Continuous development:</strong> improve and expand the library as texts and resources are prepared.</li>
+        </ul>
+        <p>DharmaJnana is an evolving independent initiative. It does not claim to represent every Hindu tradition or to provide the final interpretation of any scripture. Readers are encouraged to consult source texts, compare translations and form considered conclusions through their own study.</p>
+      </section>
     </div>
   `;
 }
