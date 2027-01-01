@@ -2105,8 +2105,18 @@ function showContact() {
   closeMenu();
   hero.style.display = "none";
   main.innerHTML = `
-    <div class="section-heading"><h2>Contact</h2><p>For enquiries and contributions to DharmaJnana.</p></div>
-    <div class="about-content"><p>Contact information will be added here.</p></div>
+    <div class="section-heading">
+      <h2>Contact Us</h2>
+      <p>For enquiries, suggestions, corrections and contributions to DharmaJnana.</p>
+    </div>
+    <div class="about-content" style="line-height:1.85">
+      <p>For any questions or to get in touch with us, you can email:</p>
+      <p style="margin:22px 0;font-size:1.1rem">
+        <strong>Email:</strong>
+        <a href="mailto:dharmajnana.in@gmail.com">dharmajnana.in@gmail.com</a>
+      </p>
+      <p>We welcome thoughtful feedback, scripture-related queries and suggestions that can help improve the library.</p>
+    </div>
   `;
 }
 
