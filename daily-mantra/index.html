@@ -37,6 +37,8 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .week{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.day{background:#faf7f1;border:1px solid var(--line);border-radius:8px;padding:10px 3px;text-align:center;font:10px Arial,sans-serif;color:var(--muted)}.day.done{background:#f4ead5;border-color:#d8c39d;color:var(--red-dark)}.day b{display:block;font-size:15px;margin-top:5px}
 .history{display:grid;gap:8px}.history-item{display:flex;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--line);border-radius:9px;font:13px Arial,sans-serif}.history-item small{display:block;color:var(--muted);margin-top:4px}
 .empty{font:13px/1.6 Arial,sans-serif;color:var(--muted)}
+.guest-benefits{border:1px solid #ddc99f;background:linear-gradient(135deg,#fffaf0,#f8f0df)}.guest-benefits h2{margin-bottom:8px}.guest-benefits p{font:13px/1.65 Arial,sans-serif;color:var(--muted);margin:0 0 12px}.benefit-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 18px;margin:14px 0 18px;padding:0;list-style:none}.benefit-list li{font:13px/1.5 Arial,sans-serif}.benefit-list li:before{content:"✓";color:var(--gold);font-weight:bold;margin-right:8px}.guest-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.guest-actions a{font:600 13px Arial,sans-serif}.guest-signup{display:inline-block;padding:11px 16px;background:var(--red);color:white;text-decoration:none;border-radius:8px}.guest-login{color:var(--red-dark)}
+[hidden]{display:none!important}
 @media(max-width:700px){main{margin-top:23px}.practice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.workspace{grid-template-columns:1fr}.lamp-area{min-height:210px}.stats{grid-template-columns:1fr 1fr}.panel{padding:18px}}
 @media(max-width:420px){.practice-grid{grid-template-columns:1fr 1fr;gap:8px}.practice{padding:12px;min-height:100px}.week{gap:3px}.day{padding:8px 1px}.history-item{flex-direction:column}}
 </style>
@@ -70,6 +72,19 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <audio id="recitation" preload="none"></audio>
 </div>
 </div>
+</section>
+<section class="panel guest-benefits" id="guestBenefits" hidden>
+<h2>Save your spiritual practice journey</h2>
+<p>You can practise freely as a guest. Create a free DharmaJñāna account to keep a personal record of your sādhanā.</p>
+<ul class="benefit-list">
+<li>Save every completed practice session</li>
+<li>Track your daily and longest streaks</li>
+<li>See your weekly practice calendar</li>
+<li>View lifetime totals for each mantra</li>
+<li>Revisit your recent practice history</li>
+<li>Access your record whenever you sign in</li>
+</ul>
+<div class="guest-actions"><a class="guest-signup" href="../account/?next=..%2Fdaily-mantra%2F">Create a free account</a><a class="guest-login" href="../account/?next=..%2Fdaily-mantra%2F">Already registered? Sign in</a></div>
 </section>
 <section class="panel">
 <h2>Your practice record</h2>
@@ -111,7 +126,7 @@ async function loadHistory(){if(!user)return;let rows=[],offset=0;while(true){co
 $("totalSessions").textContent=rows.length;$("currentStreak").textContent=streak;$("longestStreak").textContent=longestStreak(dates);$("practiceTotals").innerHTML=Object.entries(practices).map(([id,p])=>'<div class="practice-total"><span>'+p.title+'</span><strong>'+rows.filter(r=>r.practice_id===id).length+'</strong></div>').join("");
 const days=[];for(let i=6;i>=0;i--){const d=new Date(today);d.setDate(today.getDate()-i);const s=[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");days.push({s,label:d.toLocaleDateString(undefined,{weekday:"short"}),num:d.getDate(),done:dates.includes(s)})}$("weekCalendar").innerHTML=days.map(d=>'<div class="day '+(d.done?"done":"")+'">'+d.label+'<b>'+d.num+'</b></div>').join("");
 $("historyList").innerHTML=rows.length?rows.slice(0,12).map(r=>'<div class="history-item"><div><strong>'+practices[r.practice_id].title+'</strong><small>'+new Date(r.completed_at).toLocaleString()+'</small></div><div>'+r.repetition_count+' '+(r.practice_id==="hanuman-chalisa"?"complete recitation":r.repetition_count===1?"repetition":"repetitions")+'</div></div>').join(""):'<p class="empty">No completed sessions yet. Your practice history will appear here.</p>'}
-async function init(){const{data:{session}}=await supabase.auth.getSession();user=session?.user||null;if(user){$("accountStatus").textContent="Your sessions are private to your account.";$("historyList").innerHTML='<p class="empty">Loading your practice history…</p>';await loadHistory()}else{$("accountStatus").innerHTML='You are browsing as a guest. <a href="../account/?next='+encodeURIComponent("../daily-mantra/")+'">Sign in</a> to save your practice record.'}supabase.auth.onAuthStateChange((_event,session)=>{user=session?.user||null;if(user){$("accountStatus").textContent="Your sessions are private to your account.";void loadHistory()}else{$("totalSessions").textContent="—";$("currentStreak").textContent="—";$("longestStreak").textContent="—";$("practiceTotals").innerHTML="";$("historyList").innerHTML='<p class="empty">Sign in to see your saved practice history.</p>';renderWeekEmpty();$("accountStatus").textContent="Sign in to save your practice record."}})}
+async function init(){const{data:{session}}=await supabase.auth.getSession();user=session?.user||null;if(user){$("guestBenefits").hidden=true;$("accountStatus").textContent="Your sessions are private to your account.";$("historyList").innerHTML='<p class="empty">Loading your practice history…</p>';await loadHistory()}else{$("guestBenefits").hidden=false;$("accountStatus").innerHTML='You are browsing as a guest. <a href="../account/?next='+encodeURIComponent("../daily-mantra/")+'">Sign in</a> to save your practice record.'}supabase.auth.onAuthStateChange((_event,session)=>{user=session?.user||null;if(user){$("guestBenefits").hidden=true;$("accountStatus").textContent="Your sessions are private to your account.";void loadHistory()}else{$("guestBenefits").hidden=false;$("totalSessions").textContent="—";$("currentStreak").textContent="—";$("longestStreak").textContent="—";$("practiceTotals").innerHTML="";$("historyList").innerHTML='<p class="empty">Sign in to see your saved practice history.</p>';renderWeekEmpty();$("accountStatus").textContent="Sign in to save your practice record."}})}
 function renderWeekEmpty(){const today=new Date(localDate()+"T00:00:00");const a=[];for(let i=6;i>=0;i--){const d=new Date(today);d.setDate(today.getDate()-i);a.push('<div class="day">'+d.toLocaleDateString(undefined,{weekday:"short"})+'<b>'+d.getDate()+'</b></div>')}$("weekCalendar").innerHTML=a.join("")}
 renderWeekEmpty();selectPractice("gayatri");void init();
 </script>
