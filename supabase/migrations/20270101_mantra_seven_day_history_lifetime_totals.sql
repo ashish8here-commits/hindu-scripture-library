@@ -72,3 +72,21 @@ delete from public.mantra_practice_sessions
 where practice_date < ((now() at time zone 'Asia/Kolkata')::date - 6);
 
 revoke all on function public.record_mantra_practice_and_prune_history() from public;
+
+
+-- Run cleanup daily at 00:00 India time (18:30 UTC), including for
+-- users who have not started a new session recently.
+create extension if not exists pg_cron with schema pg_catalog;
+
+select cron.unschedule(jobid)
+from cron.job
+where jobname = 'prune-old-mantra-practice-history';
+
+select cron.schedule(
+  'prune-old-mantra-practice-history',
+  '30 18 * * *',
+  $job$
+    delete from public.mantra_practice_sessions
+    where practice_date < ((now() at time zone 'Asia/Kolkata')::date - 6);
+  $job$
+);
