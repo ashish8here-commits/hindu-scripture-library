@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily Mantra Path | DharmaJñāna</title>
+<meta name="description" content="A quiet space for daily mantra practice and devotional recitation.">
+<style>
+:root{--red:#702b32;--red-dark:#512128;--gold:#b18a45;--gold-light:#eadfc9;--ink:#29231f;--muted:#777067;--paper:#fffdf9;--cream:#f5f1e9;--line:#e8dfd1}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#faf8f3,#f2eee6);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+header{background:rgba(255,253,249,.95);border-bottom:1px solid var(--line);padding:15px max(18px,calc((100vw - 1100px)/2));display:flex;justify-content:space-between;align-items:center;gap:15px;position:sticky;top:0;z-index:3}
+.brand{color:var(--red-dark);font-weight:bold;letter-spacing:2px;text-decoration:none;font-size:15px}.back{color:var(--red);font:13px Arial,sans-serif;text-decoration:none}
+main{max-width:1050px;margin:35px auto 70px;padding:0 18px}.intro{text-align:center;margin-bottom:28px}.eyebrow{font:11px Arial,sans-serif;letter-spacing:2px;color:var(--gold);text-transform:uppercase}.intro h1{font-size:clamp(30px,5vw,43px);color:var(--red-dark);margin:8px 0}.intro p{font:14px/1.7 Arial,sans-serif;color:var(--muted);max-width:620px;margin:auto}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 10px 30px #3826160b;margin-bottom:20px}
+h2{font-size:22px;color:var(--red-dark);margin:0 0 17px}.practice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.practice{border:1px solid var(--line);background:#fffefa;border-radius:12px;padding:17px;text-align:left;cursor:pointer;min-height:112px;transition:.2s}
+.practice:hover,.practice.selected{border-color:var(--gold);background:#fbf7ef;box-shadow:0 4px 14px #8d6d3212}
+.practice strong{display:block;color:var(--red-dark);font-size:16px;margin-bottom:6px}.practice span{font:12px/1.5 Arial,sans-serif;color:var(--muted)}
+.workspace{display:grid;grid-template-columns:250px 1fr;gap:25px;align-items:center}.lamp-area{min-height:260px;border:1px solid var(--line);border-radius:14px;background:radial-gradient(ellipse at 50% 70%,#f5ead5,transparent 65%),#fffefa;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px}
+.diya{width:128px;height:115px;position:relative;display:grid;place-items:end center;margin:4px auto 16px}
+.bowl{width:118px;height:48px;background:linear-gradient(#d8a34e,#8f4c22);border-radius:12px 12px 60px 60px;border:2px solid #9a632c;box-shadow:inset 0 6px 8px #ffe5a0,0 9px 14px #74421d35;position:relative;z-index:1}
+.wick{position:absolute;bottom:40px;width:5px;height:25px;background:#493024;border-radius:5px;z-index:2}
+.flame{position:absolute;bottom:59px;width:27px;height:42px;background:radial-gradient(ellipse at 50% 70%,#fff5a8 0 20%,#ffc34b 42%,#ef762b 72%,transparent 74%);border-radius:55% 45% 55% 45%;transform:rotate(5deg) scale(.2);opacity:0;filter:drop-shadow(0 0 10px #f7a52a);transition:.35s}
+.lit .flame{opacity:1;transform:rotate(5deg) scale(1);animation:flicker 1.3s infinite alternate}
+@keyframes flicker{from{transform:rotate(4deg) scale(1)}to{transform:rotate(-5deg) scale(.91,1.08)}}
+.lamp-caption{font:12px Arial,sans-serif;color:var(--muted);text-align:center}
+.practice-controls label{display:block;font:12px Arial,sans-serif;color:var(--muted);margin:14px 0 7px}
+select{width:100%;max-width:220px;padding:11px;border:1px solid var(--line);border-radius:8px;background:white;font:14px Arial,sans-serif;color:var(--ink)}
+.primary,.secondary{border:0;border-radius:8px;padding:12px 18px;font:600 13px Arial,sans-serif;cursor:pointer;margin:8px 7px 0 0}
+.primary{background:var(--red);color:white}.secondary{background:#f3eee5;color:var(--red);border:1px solid var(--line)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.selected-title{font-size:22px;color:var(--red-dark);margin:0 0 5px}.instruction{font:13px/1.65 Arial,sans-serif;color:var(--muted);margin:0 0 12px}
+.progress-wrap{height:9px;background:#eee8dc;border-radius:99px;overflow:hidden;margin:18px 0 8px}.progress{height:100%;width:0;background:linear-gradient(90deg,var(--gold),#d7ad65);transition:width .25s}
+.counter{font-size:36px;color:var(--red-dark);font-variant-numeric:tabular-nums}.counter small{font:12px Arial,sans-serif;color:var(--muted)}
+.status{font:12px/1.6 Arial,sans-serif;color:var(--muted);min-height:20px;margin-top:10px;white-space:pre-wrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{background:#faf7f1;border:1px solid var(--line);border-radius:11px;padding:15px}.stat strong{display:block;font-size:27px;color:var(--red-dark)}.stat span{font:11px Arial,sans-serif;color:var(--muted)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.day{background:#faf7f1;border:1px solid var(--line);border-radius:8px;padding:10px 3px;text-align:center;font:10px Arial,sans-serif;color:var(--muted)}.day.done{background:#f4ead5;border-color:#d8c39d;color:var(--red-dark)}.day b{display:block;font-size:15px;margin-top:5px}
+.history{display:grid;gap:8px}.history-item{display:flex;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--line);border-radius:9px;font:13px Arial,sans-serif}.history-item small{display:block;color:var(--muted);margin-top:4px}
+.empty{font:13px/1.6 Arial,sans-serif;color:var(--muted)}
+@media(max-width:700px){main{margin-top:23px}.practice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.workspace{grid-template-columns:1fr}.lamp-area{min-height:210px}.stats{grid-template-columns:1fr 1fr}.panel{padding:18px}}
+@media(max-width:420px){.practice-grid{grid-template-columns:1fr 1fr;gap:8px}.practice{padding:12px;min-height:100px}.week{gap:3px}.day{padding:8px 1px}.history-item{flex-direction:column}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="../">DHARMAJÑĀNA</a><a class="back" href="../">Back to library</a></header>
+<main>
+<section class="intro"><div class="eyebrow">A daily devotional practice</div><h1>Daily Mantra Path</h1><p>Choose a practice, light the diya, and give a few quiet moments to recitation. Your completed sessions and daily practice record will be saved to your account.</p></section>
+<section class="panel">
+<h2>Choose your practice</h2>
+<div class="practice-grid" id="practiceGrid">
+<button class="practice selected" data-id="gayatri"><strong>Gāyatrī Mantra</strong><span>For clarity and illumination</span></button>
+<button class="practice" data-id="mahamrityunjaya"><strong>Mahāmṛtyuñjaya Mantra</strong><span>A prayer for healing and well-being</span></button>
+<button class="practice" data-id="om"><strong>Om Chanting</strong><span>Repetition of the primordial sound</span></button>
+<button class="practice" data-id="hare-krishna"><strong>Hare Krishna Mahāmantra</strong><span>Hare Rāma Hare Kṛṣṇa</span></button>
+<button class="practice" data-id="hanuman-chalisa"><strong>Hanumān Cālīsā</strong><span>One complete recitation</span></button>
+</div>
+</section>
+<section class="panel">
+<div class="workspace">
+<div class="lamp-area" id="lampArea"><div class="diya" id="diya"><div class="flame"></div><div class="wick"></div><div class="bowl"></div></div><div class="lamp-caption" id="lampCaption">Light the diya to begin</div></div>
+<div class="practice-controls">
+<h2 class="selected-title" id="selectedTitle">Gāyatrī Mantra</h2>
+<p class="instruction" id="selectedDescription">A traditional Vedic mantra recited for illumination and clarity.</p>
+<label for="repeatCount">Number of repetitions</label>
+<select id="repeatCount"><option value="1">1 repetition</option><option value="7">7 repetitions</option><option value="21">21 repetitions</option><option value="108">108 repetitions</option></select>
+<div><button class="primary" id="lightButton">Light diya & begin</button><button class="secondary" id="pauseButton" disabled>Pause</button><button class="secondary" id="restartButton" disabled>Restart</button></div>
+<div class="progress-wrap"><div class="progress" id="progress"></div></div>
+<div class="counter"><span id="currentCount">0</span><small> / <span id="targetCount">1</span></small></div>
+<div class="status" id="playerStatus">Authentic recitation audio will be available here once the recordings are added.</div>
+<audio id="recitation" preload="none"></audio>
+</div>
+</div>
+</section>
+<section class="panel">
+<h2>Your practice record</h2>
+<div class="stats"><div class="stat"><strong id="totalSessions">—</strong><span>COMPLETED SESSIONS</span></div><div class="stat"><strong id="currentStreak">—</strong><span>CURRENT STREAK</span></div><div class="stat"><strong id="longestStreak">—</strong><span>LONGEST STREAK</span></div></div>
+<h2 style="margin-top:25px">This week</h2><div class="week" id="weekCalendar"></div>
+<h2 style="margin-top:25px">Recent sessions</h2><div class="history" id="historyList"><p class="empty">Sign in to see your saved practice history.</p></div>
+<p class="status" id="accountStatus"></p>
+</section>
+</main>
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+const supabase=createClient("https://kkwhudsghnyfwotyyjiy.supabase.co","sb_publishable_l_D_xbYG3qgO9oYWs7GhMA_MVwyrH42");
+const practices={
+ gayatri:{title:"Gāyatrī Mantra",description:"A traditional Vedic mantra recited for illumination and clarity.",audio:"audio/gayatri.mp3"},
+ mahamrityunjaya:{title:"Mahāmṛtyuñjaya Mantra",description:"A prayer traditionally associated with healing, protection and well-being.",audio:"audio/mahamrityunjaya.mp3"},
+ om:{title:"Om Chanting",description:"A quiet repetition of the sacred syllable Om.",audio:"audio/om.mp3"},
+ "hare-krishna":{title:"Hare Krishna Mahāmantra",description:"The devotional mahāmantra of Hare Rāma and Hare Kṛṣṇa.",audio:"audio/hare-krishna.mp3"},
+ "hanuman-chalisa":{title:"Hanumān Cālīsā",description:"Listen to one complete recitation of the Hanumān Cālīsā.",audio:"audio/hanuman-chalisa.mp3",single:true}
+};
+let selected="gayatri",user=null,completed=0,target=1,startedAt=null,active=false,paused=false;
+const $=id=>document.getElementById(id),audio=$("recitation");
+const localDate=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")};
+function setStatus(s){$("playerStatus").textContent=s}
+function setCount(){ $("currentCount").textContent=completed;$("targetCount").textContent=target;$("progress").style.width=(completed/target*100)+"%"}
+function selectPractice(id){if(active)return;selected=id;document.querySelectorAll(".practice").forEach(b=>b.classList.toggle("selected",b.dataset.id===id));$("selectedTitle").textContent=practices[id].title;$("selectedDescription").textContent=practices[id].description;$("repeatCount").disabled=!!practices[id].single;$("repeatCount").value="1";target=1;completed=0;setCount();setStatus("Select a repetition count, then light the diya to begin.");}
+document.querySelectorAll(".practice").forEach(b=>b.addEventListener("click",()=>selectPractice(b.dataset.id)));
+$("repeatCount").addEventListener("change",()=>{target=practices[selected].single?1:Number($("repeatCount").value);$("targetCount").textContent=target});
+function resetPlayer(){audio.pause();audio.currentTime=0;completed=0;active=false;paused=false;startedAt=null;$("diya").classList.remove("lit");$("lampCaption").textContent="Light the diya to begin";$("pauseButton").textContent="Pause";$("pauseButton").disabled=true;$("restartButton").disabled=true;$("lightButton").disabled=false;$("lightButton").textContent="Light diya & begin";setCount()}
+async function begin(){if(active)return;target=practices[selected].single?1:Number($("repeatCount").value);completed=0;startedAt=Date.now();active=true;paused=false;$("diya").classList.add("lit");$("lampCaption").textContent="The diya is lit";$("pauseButton").disabled=false;$("restartButton").disabled=false;$("lightButton").disabled=true;setCount();audio.src=practices[selected].audio;audio.loop=false;audio.currentTime=0;setStatus("Loading recitation…");try{await audio.play()}catch(e){active=false;$("lightButton").disabled=false;$("pauseButton").disabled=true;$("restartButton").disabled=true;setStatus("The audio recording is not installed yet. Add the properly licensed recording to "+practices[selected].audio+" to enable this practice.");}}
+$("lightButton").addEventListener("click",begin);
+$("pauseButton").addEventListener("click",()=>{if(!active)return;if(paused){audio.play();paused=false;$("pauseButton").textContent="Pause";setStatus("Recitation resumed.")}else{audio.pause();paused=true;$("pauseButton").textContent="Resume";setStatus("Recitation paused.")}});
+$("restartButton").addEventListener("click",()=>{resetPlayer();begin()});
+audio.addEventListener("ended",async()=>{if(!active||paused)return;completed++;setCount();if(completed>=target){active=false;$("pauseButton").disabled=true;$("lightButton").disabled=false;$("lightButton").textContent="Practice completed";$("lampCaption").textContent="Practice completed";setStatus("Your practice is complete.");await saveSession();return}audio.currentTime=0;try{await audio.play()}catch(e){active=false;setStatus("Playback stopped. Check the audio file and try again.")}});
+audio.addEventListener("error",()=>{if(active){active=false;$("lightButton").disabled=false;$("pauseButton").disabled=true;$("restartButton").disabled=true;$("diya").classList.remove("lit");$("lampCaption").textContent="Audio unavailable";setStatus("The recitation audio could not be loaded. Confirm that the recording exists at "+practices[selected].audio+".")}});
+async function saveSession(){if(!user){$("accountStatus").textContent="Sign in to your DharmaJñāna account to save this completed session and build your practice record.";return}const duration=Math.max(0,Math.round((Date.now()-startedAt)/1000));const{error}=await supabase.from("mantra_practice_sessions").insert({user_id:user.id,practice_id:selected,repetition_count:target,duration_seconds:duration,practice_date:localDate()});if(error){$("accountStatus").textContent="Practice completed, but could not save the session: "+error.message;return}$("accountStatus").textContent="Your completed session has been saved.";await loadHistory()}
+function longestStreak(dates){let best=0,run=0,prev=null;for(const s of [...dates].sort()){const d=new Date(s+"T00:00:00");if(prev&&((d-prev)/86400000)===1)run++;else run=1;best=Math.max(best,run);prev=d}return best}
+async function loadHistory(){if(!user)return;const{data,error}=await supabase.from("mantra_practice_sessions").select("practice_id,repetition_count,practice_date,completed_at,duration_seconds").eq("user_id",user.id).order("completed_at",{ascending:false}).limit(365);if(error){$("accountStatus").textContent="Could not load practice history: "+error.message;return}const rows=data||[],dates=[...new Set(rows.map(r=>r.practice_date))].sort(),today=new Date(localDate()+"T00:00:00");let streak=0;for(let i=0;i<366;i++){const d=new Date(today);d.setDate(today.getDate()-i);const s=[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");if(dates.includes(s))streak++;else if(i===0)continue;else break}
+$("totalSessions").textContent=rows.length;$("currentStreak").textContent=streak;$("longestStreak").textContent=longestStreak(dates);
+const days=[];for(let i=6;i>=0;i--){const d=new Date(today);d.setDate(today.getDate()-i);const s=[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");days.push({s,label:d.toLocaleDateString(undefined,{weekday:"short"}),num:d.getDate(),done:dates.includes(s)})}$("weekCalendar").innerHTML=days.map(d=>'<div class="day '+(d.done?"done":"")+'">'+d.label+'<b>'+d.num+'</b></div>').join("");
+$("historyList").innerHTML=rows.length?rows.slice(0,12).map(r=>'<div class="history-item"><div><strong>'+practices[r.practice_id].title+'</strong><small>'+new Date(r.completed_at).toLocaleString()+'</small></div><div>'+r.repetition_count+' '+(r.practice_id==="hanuman-chalisa"?"complete recitation":r.repetition_count===1?"repetition":"repetitions")+'</div></div>').join(""):'<p class="empty">No completed sessions yet. Your practice history will appear here.</p>'}
+async function init(){const{data:{session}}=await supabase.auth.getSession();user=session?.user||null;if(user){$("accountStatus").textContent="Your sessions are private to your account.";$("historyList").innerHTML='<p class="empty">Loading your practice history…</p>';await loadHistory()}else{$("accountStatus").innerHTML='You are browsing as a guest. <a href="../account/?next='+encodeURIComponent("../daily-mantra/")+'">Sign in</a> to save your practice record.'}supabase.auth.onAuthStateChange((_event,session)=>{user=session?.user||null;if(user)void loadHistory()})}
+function renderWeekEmpty(){const today=new Date(localDate()+"T00:00:00");const a=[];for(let i=6;i>=0;i--){const d=new Date(today);d.setDate(today.getDate()-i);a.push('<div class="day">'+d.toLocaleDateString(undefined,{weekday:"short"})+'<b>'+d.getDate()+'</b></div>')}$("weekCalendar").innerHTML=a.join("")}
+renderWeekEmpty();selectPractice("gayatri");void init();
+</script>
+</body>
+</html>
