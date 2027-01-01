@@ -2116,6 +2116,19 @@ function showContact() {
         <a href="mailto:dharmajnana.in@gmail.com">dharmajnana.in@gmail.com</a>
       </p>
       <p>We welcome thoughtful feedback, scripture-related queries and suggestions that can help improve the library.</p>
+
+      <section style="margin-top:28px">
+        <h3>Complaints and Grievances</h3>
+        <p>If you wish to report content or raise a concern relating to DharmaJnana, please email us at the address above. You may contact us about:</p>
+        <ul>
+          <li>Copyright or intellectual property concerns.</li>
+          <li>Content that may be unlawful or inappropriate.</li>
+          <li>Privacy or personal information concerns.</li>
+          <li>Reader submissions, comments or account-related issues.</li>
+        </ul>
+        <p>Please include the relevant page or content link and a clear description of your concern so that it can be reviewed.</p>
+        <p>We will review complaints and respond as appropriate.</p>
+      </section>
     </div>
   `;
 }
