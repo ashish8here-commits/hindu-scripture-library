@@ -84,11 +84,11 @@ button:disabled{opacity:.45;cursor:not-allowed}
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 const supabase=createClient("https://kkwhudsghnyfwotyyjiy.supabase.co","sb_publishable_l_D_xbYG3qgO9oYWs7GhMA_MVwyrH42");
 const practices={
- gayatri:{title:"Gāyatrī Mantra",description:"A traditional Vedic mantra recited for illumination and clarity.",audio:"audio/gayatri.mp3"},
- mahamrityunjaya:{title:"Mahāmṛtyuñjaya Mantra",description:"A prayer traditionally associated with healing, protection and well-being.",audio:"audio/mahamrityunjaya.mp3"},
- om:{title:"Om Chanting",description:"A quiet repetition of the sacred syllable Om.",audio:"audio/om.mp3"},
- "hare-krishna":{title:"Hare Krishna Mahāmantra",description:"The devotional mahāmantra of Hare Rāma and Hare Kṛṣṇa.",audio:"audio/hare-krishna.mp3"},
- "hanuman-chalisa":{title:"Hanumān Cālīsā",description:"Listen to one complete recitation of the Hanumān Cālīsā.",audio:"audio/hanuman-chalisa.mp3",single:true}
+ gayatri:{title:"Gāyatrī Mantra",description:"A traditional Vedic mantra recited for illumination and clarity.",audio:"https://kkwhudsghnyfwotyyjiy.supabase.co/storage/v1/object/public/mantra-audio/gayatri.mp3"},
+ mahamrityunjaya:{title:"Mahāmṛtyuñjaya Mantra",description:"A prayer traditionally associated with healing, protection and well-being.",audio:"https://kkwhudsghnyfwotyyjiy.supabase.co/storage/v1/object/public/mantra-audio/mahamrityunjaya.mp3"},
+ om:{title:"Om Chanting",description:"A quiet repetition of the sacred syllable Om.",audio:"https://kkwhudsghnyfwotyyjiy.supabase.co/storage/v1/object/public/mantra-audio/om.mp3"},
+ "hare-krishna":{title:"Hare Krishna Mahāmantra",description:"The devotional mahāmantra of Hare Rāma and Hare Kṛṣṇa.",audio:"https://kkwhudsghnyfwotyyjiy.supabase.co/storage/v1/object/public/mantra-audio/hare-krishna.mp3"},
+ "hanuman-chalisa":{title:"Hanumān Cālīsā",description:"Listen to one complete recitation of the Hanumān Cālīsā.",audio:"https://kkwhudsghnyfwotyyjiy.supabase.co/storage/v1/object/public/mantra-audio/hanuman-chalisa.mp3",single:true}
 };
 let selected="gayatri",user=null,completed=0,target=1,startedAt=null,active=false,paused=false;
 const $=id=>document.getElementById(id),audio=$("recitation");
