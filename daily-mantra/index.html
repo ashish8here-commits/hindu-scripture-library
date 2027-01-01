@@ -52,7 +52,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <button class="practice" data-id="mahamrityunjaya"><strong>Mahāmṛtyuñjaya Mantra</strong><span>A prayer for healing and well-being</span></button>
 <button class="practice" data-id="om"><strong>Om Chanting</strong><span>Repetition of the primordial sound</span></button>
 <button class="practice" data-id="hare-krishna"><strong>Hare Krishna Mahāmantra</strong><span>Hare Rāma Hare Kṛṣṇa</span></button>
-<button class="practice" data-id="hanuman-chalisa"><strong>Hanumān Cālīsā</strong><span>One complete recitation</span></button>
+<button class="practice" data-id="hanuman-chalisa"><strong>Hanumān Cālīsā</strong><span>Repeat complete recitations, up to 100</span></button>
 </div>
 </section>
 <section class="panel">
@@ -88,16 +88,16 @@ const practices={
  mahamrityunjaya:{title:"Mahāmṛtyuñjaya Mantra",description:"A prayer traditionally associated with healing, protection and well-being.",audio:"https://kkwhudsghnyfwotyyjiy.supabase.co/storage/v1/object/public/mantra-audio/mahamrityunjaya.mp3"},
  om:{title:"Om Chanting",description:"A quiet repetition of the sacred syllable Om.",audio:"https://kkwhudsghnyfwotyyjiy.supabase.co/storage/v1/object/public/mantra-audio/om.mp3"},
  "hare-krishna":{title:"Hare Krishna Mahāmantra",description:"The devotional mahāmantra of Hare Rāma and Hare Kṛṣṇa.",audio:"https://kkwhudsghnyfwotyyjiy.supabase.co/storage/v1/object/public/mantra-audio/hare-krishna.mp3"},
- "hanuman-chalisa":{title:"Hanumān Cālīsā",description:"Listen to one complete recitation of the Hanumān Cālīsā.",audio:"https://kkwhudsghnyfwotyyjiy.supabase.co/storage/v1/object/public/mantra-audio/hanuman-chalisa.mp3",single:true}
+ "hanuman-chalisa":{title:"Hanumān Cālīsā",description:"Choose how many complete recitations you wish to listen to.",audio:"https://kkwhudsghnyfwotyyjiy.supabase.co/storage/v1/object/public/mantra-audio/hanuman-chalisa.mp3",counts:[1,7,21,100]}
 };
 let selected="gayatri",user=null,completed=0,target=1,startedAt=null,active=false,paused=false;
 const $=id=>document.getElementById(id),audio=$("recitation");
 const localDate=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")};
 function setStatus(s){$("playerStatus").textContent=s}
 function setCount(){ $("currentCount").textContent=completed;$("targetCount").textContent=target;$("progress").style.width=(completed/target*100)+"%"}
-function selectPractice(id){if(active)return;resetPlayer();selected=id;document.querySelectorAll(".practice").forEach(b=>b.classList.toggle("selected",b.dataset.id===id));$("selectedTitle").textContent=practices[id].title;$("selectedDescription").textContent=practices[id].description;$("repeatCount").disabled=!!practices[id].single;$("repeatCount").value="1";target=1;completed=0;setCount();setStatus("Select a repetition count, then light the diya to begin.");}
+function selectPractice(id){if(active)return;resetPlayer();selected=id;document.querySelectorAll(".practice").forEach(b=>b.classList.toggle("selected",b.dataset.id===id));$("selectedTitle").textContent=practices[id].title;$("selectedDescription").textContent=practices[id].description;const counts=practices[id].counts||[1,7,21,108];$("repeatCount").innerHTML=counts.map(n=>`<option value="${n}">${n} ${id==="hanuman-chalisa"?"complete recitation"+(n===1?"":"s"):"repetition"+(n===1?"":"s")}</option>`).join("");$("repeatCount").disabled=false;$("repeatCount").value="1";target=1;completed=0;setCount();setStatus("Select a repetition count, then light the diya to begin.");}
 document.querySelectorAll(".practice").forEach(b=>b.addEventListener("click",()=>selectPractice(b.dataset.id)));
-$("repeatCount").addEventListener("change",()=>{target=practices[selected].single?1:Number($("repeatCount").value);$("targetCount").textContent=target});
+$("repeatCount").addEventListener("change",()=>{target=Number($("repeatCount").value);$("targetCount").textContent=target});
 function resetPlayer(){audio.pause();audio.currentTime=0;completed=0;active=false;paused=false;startedAt=null;$("diya").classList.remove("lit");$("lampCaption").textContent="Light the diya to begin";$("pauseButton").textContent="Pause";$("pauseButton").disabled=true;$("restartButton").disabled=true;$("lightButton").disabled=false;$("lightButton").textContent="Light diya & begin";setCount()}
 async function begin(){if(active)return;target=practices[selected].single?1:Number($("repeatCount").value);completed=0;startedAt=Date.now();active=true;paused=false;$("diya").classList.add("lit");$("lampCaption").textContent="The diya is lit";$("pauseButton").disabled=false;$("restartButton").disabled=false;$("lightButton").disabled=true;setCount();audio.src=practices[selected].audio;audio.loop=false;audio.currentTime=0;setStatus("Loading recitation…");try{await audio.play()}catch(e){active=false;$("diya").classList.remove("lit");$("lampCaption").textContent="Audio unavailable";$("lightButton").disabled=false;$("pauseButton").disabled=true;$("restartButton").disabled=true;setStatus("The audio recording is not installed yet. Add the properly licensed recording to "+practices[selected].audio+" to enable this practice.");}}
 $("lightButton").addEventListener("click",begin);
